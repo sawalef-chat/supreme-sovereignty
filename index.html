@@ -1,0 +1,3509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>السيادة العليا — الإصدار الإمبراطوري الأسطوري</title>
+<style>
+  :root {
+    --bg-deep: #050811;
+    --bg-main: #0a0f1d;
+    --bg-card: #101728;
+    --bg-card-2: #141e33;
+    --bg-elevated: #1a2642;
+    --border-subtle: rgba(212, 175, 55, 0.18);
+    --border-strong: rgba(212, 175, 55, 0.48);
+    --gold: #d4af37;
+    --gold-light: #f8da78;
+    --gold-dim: rgba(212, 175, 55, 0.14);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --green: #10b981;
+    --green-bg: rgba(16, 185, 129, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.15);
+    --blue: #38bdf8;
+    --blue-bg: rgba(56, 189, 248, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.15);
+    --purple: #a78bfa;
+    --purple-bg: rgba(167, 139, 250, 0.15);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.52);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    background: radial-gradient(circle at top right, #13203d 0%, var(--bg-deep) 65%);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.55;
+  }
+
+  /* الشريط العلوي */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background: rgba(5, 8, 17, 0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 9px 14px;
+  }
+
+  .top-bar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.35), rgba(212,175,55,0.06));
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-weight: 900;
+    font-size: 18px;
+    box-shadow: 0 0 18px rgba(212,175,55,0.22);
+  }
+
+  .brand-text h1 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+
+  .brand-text span {
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: block;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .save-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--green-bg);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .date-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--text-primary);
+  }
+
+  .date-pill strong { color: var(--gold-light); }
+
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--gold-light);
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.16s ease;
+  }
+  .icon-btn:hover { border-color: var(--gold); background: var(--bg-elevated); }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+  }
+
+  .stat-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 5px 7px;
+    min-width: 0;
+  }
+
+  .stat-chip-label {
+    font-size: 9.5px;
+    color: var(--text-secondary);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stat-chip-val {
+    font-size: 12.5px;
+    font-weight: 800;
+    display: block;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+
+  .val-gold { color: var(--gold-light); }
+  .val-green { color: var(--green); }
+  .val-red { color: var(--red); }
+  .val-blue { color: var(--blue); }
+  .val-purple { color: var(--purple); }
+  .val-amber { color: var(--amber); }
+
+  /* شريط التبويبات الـ 12 */
+  .nav-tabs-bar {
+    max-width: 1320px;
+    margin: 8px auto 0;
+    padding: 0 14px;
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs-bar::-webkit-scrollbar { display: none; }
+
+  .main-tab-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.18s ease;
+  }
+
+  .main-tab-btn.active {
+    background: linear-gradient(135deg, rgba(212,175,55,0.26), rgba(212,175,55,0.08));
+    border-color: var(--gold);
+    color: var(--gold-light);
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.18);
+  }
+
+  .tab-badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+
+  /* المحتوى */
+  .main-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 14px 44px;
+  }
+
+  .view-section {
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+  .view-section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* البطاقات */
+  .card {
+    background: linear-gradient(180deg, var(--bg-card) 0%, #0c1220 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    margin-bottom: 13px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 11px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+  }
+
+  .badge-gold { background: var(--gold-dim); border-color: var(--border-strong); color: var(--gold-light); }
+  .badge-green { background: var(--green-bg); border-color: rgba(16, 185, 129, 0.35); color: var(--green); }
+  .badge-red { background: var(--red-bg); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+  .badge-blue { background: var(--blue-bg); border-color: rgba(56, 189, 248, 0.35); color: var(--blue); }
+  .badge-purple { background: var(--purple-bg); border-color: rgba(167, 139, 250, 0.35); color: var(--purple); }
+  .badge-amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.35); color: var(--amber); }
+
+  /* بطاقة الدولة */
+  .hero-country-card {
+    background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.18), transparent 55%),
+                linear-gradient(145deg, #16223d 0%, #0c1323 100%);
+    border: 1px solid var(--border-strong);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .country-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .country-emblem-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(5, 8, 17, 0.72);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .country-name-block h2 { font-size: 21px; font-weight: 900; color: #fff; }
+  .country-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .kpi-box {
+    background: rgba(5, 8, 17, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    padding: 9px 11px;
+  }
+
+  .kpi-box span { font-size: 11px; color: var(--text-secondary); display: block; }
+  .kpi-box strong { font-size: 14.5px; font-weight: 800; margin-top: 2px; display: block; }
+
+  /* الأزرار */
+  .btn {
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #f0ce65 0%, #c4961f 100%);
+    color: #070b14;
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+  }
+  .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+
+  .btn-dark {
+    background: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+  }
+  .btn-dark:hover:not(:disabled) { border-color: var(--border-strong); background: #233356; }
+
+  .btn-danger { background: var(--red-bg); border-color: rgba(239, 68, 68, 0.42); color: #fca5a5; }
+  .btn-success { background: var(--green-bg); border-color: rgba(16, 185, 129, 0.42); color: #6ee7b7; }
+  .btn-purple { background: var(--purple-bg); border-color: rgba(167, 139, 250, 0.42); color: #ddd6fe; }
+
+  .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: var(--radius-sm); }
+  .btn-block { width: 100%; }
+
+  .actions-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+
+  /* السيناريوهات */
+  .scenario-card {
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, #14213a 0%, #0c1323 100%);
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .scenario-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gold-light);
+    background: var(--gold-dim);
+    border: 1px solid var(--border-strong);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .scenario-title { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+
+  .scenario-desc {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    background: rgba(5, 8, 17, 0.55);
+    padding: 11px 13px;
+    border-radius: var(--radius-md);
+    border-right: 3px solid var(--gold);
+  }
+
+  .choices-list { display: flex; flex-direction: column; gap: 9px; }
+
+  .choice-btn {
+    width: 100%;
+    text-align: right;
+    background: var(--bg-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 12px 13px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .choice-btn:hover { border-color: var(--gold); background: #213052; transform: translateX(-2px); }
+
+  .choice-head { font-size: 13.5px; font-weight: 800; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .choice-effects { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .eff-tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .eff-pos { background: var(--green-bg); color: var(--green); }
+  .eff-neg { background: var(--red-bg); color: #fca5a5; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 11px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 11px; }
+
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 0.3s ease; }
+  .progress-fill.red { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .progress-fill.green { background: linear-gradient(90deg, #059669, #34d399); }
+  .progress-fill.purple { background: linear-gradient(90deg, #7c3aed, #c4b5fd); }
+
+  .slider-row {
+    background: rgba(5, 8, 17, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    padding: 11px;
+    margin-bottom: 9px;
+  }
+  .slider-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 12.5px; font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; height: 6px; }
+
+  select, input[type="text"], input[type="number"], textarea {
+    background: #060a14;
+    border: 1px solid var(--border-strong);
+    color: #fff;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+  }
+
+  .sub-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+  .sub-tab {
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .sub-tab.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold-light); }
+
+  /* النوافذ المنبثقة */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(3, 5, 12, 0.88);
+    backdrop-filter: blur(9px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    max-width: 740px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+  }
+
+  .toast-container {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: min(92vw, 460px);
+    pointer-events: none;
+  }
+
+  .toast {
+    background: #172442;
+    border: 1px solid var(--border-strong);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .timeline-item {
+    border-right: 2px solid var(--gold);
+    padding: 7px 11px;
+    margin-bottom: 8px;
+    background: rgba(5, 8, 17, 0.5);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .timeline-date { font-size: 10.5px; color: var(--gold-light); font-weight: 700; }
+  .timeline-text { font-size: 12.5px; color: var(--text-primary); margin-top: 2px; }
+
+  .chart-box {
+    width: 100%;
+    height: 185px;
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    padding: 8px;
+  }
+  .chart-box canvas { width: 100%; height: 100%; display: block; }
+
+  .war-front-card {
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: radial-gradient(circle at top left, rgba(239, 68, 68, 0.14), transparent 60%), linear-gradient(180deg, #1b1424 0%, #0f1423 100%);
+  }
+
+  .nuclear-card {
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    background: radial-gradient(circle at top left, rgba(167, 139, 250, 0.14), transparent 60%), linear-gradient(180deg, #16182e 0%, #0d1221 100%);
+  }
+
+  .country-select-item {
+    background: var(--bg-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 11px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .country-select-item:hover { border-color: var(--gold); background: #233356; }
+
+  @media (max-width: 840px) {
+    .stats-strip { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .stats-strip { grid-template-columns: repeat(4, 1fr); }
+    .country-name-block h2 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- الشريط العلوي مع مؤشر الحفظ الحي -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-row">
+        <div class="brand-title">
+          <div class="brand-emblem">♛</div>
+          <div class="brand-text">
+            <h1>السيادة العليا — الإصدار الأسطوري</h1>
+            <span id="topCountrySubtitle">المملكة العربية السعودية • الولاية 1</span>
+          </div>
+        </div>
+        <div class="top-controls">
+          <div class="save-status-pill" id="liveSaveStatus" title="يُحفظ تقدمك تلقائياً بعد كل قرار وشهر">✓ محفوظ تلقائياً</div>
+          <button class="icon-btn" onclick="manualSaveNow()">💾 حفظ الآن</button>
+          <div class="date-pill">
+            <span id="topDateText">يناير • السنة 1</span>
+            <span>|</span>
+            <strong id="topElectionText">الانتخابات: 48ش</strong>
+          </div>
+          <button class="icon-btn" id="audioToggleBtn" onclick="toggleSound()">🔊</button>
+          <button class="icon-btn" onclick="switchView('saves')">📂 الخانات (6)</button>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-chip">
+          <span class="stat-chip-label">خزينة الدولة</span>
+          <span class="stat-chip-val val-gold" id="statTreasury">$0.0B</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">الشعبية</span>
+          <span class="stat-chip-val val-green" id="statApproval">50%</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">الاستقرار</span>
+          <span class="stat-chip-val val-blue" id="statStability">50%</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">القوة العسكرية</span>
+          <span class="stat-chip-val val-red" id="statMilitary">50</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">النفوذ الدولي</span>
+          <span class="stat-chip-val val-purple" id="statInfluence">50</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">الردع النووي</span>
+          <span class="stat-chip-val val-amber" id="statNuclear">0%</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">المخابرات</span>
+          <span class="stat-chip-val val-blue" id="statIntel">50</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">التقنية والفضاء</span>
+          <span class="stat-chip-val val-purple" id="statTech">10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- شريط التبويبات الـ 12 -->
+    <nav class="nav-tabs-bar" id="mainNavTabs">
+      <button class="main-tab-btn active" id="tab-home" onclick="switchView('home')">🏛️ الرئيسية</button>
+      <button class="main-tab-btn" id="tab-events" onclick="switchView('events')">⚖️ القرارات <span class="tab-badge" id="eventsCountBadge">1</span></button>
+      <button class="main-tab-btn" id="tab-wars" onclick="switchView('wars')">⚔️ الحروب والجيوش <span class="tab-badge" id="warsCountBadge" style="display:none;">0</span></button>
+      <button class="main-tab-btn" id="tab-nuclear" onclick="switchView('nuclear')">☢️ البرنامج النووي</button>
+      <button class="main-tab-btn" id="tab-markets" onclick="switchView('markets')">📈 البورصة والمالية</button>
+      <button class="main-tab-btn" id="tab-space" onclick="switchView('space')">🛰️ الفضاء والتقنية</button>
+      <button class="main-tab-btn" id="tab-regions" onclick="switchView('regions')">🗺️ الأقاليم والأمن</button>
+      <button class="main-tab-btn" id="tab-projects" onclick="switchView('projects')">🌍 المشاريع والتجارة</button>
+      <button class="main-tab-btn" id="tab-diplomacy" onclick="switchView('diplomacy')">🤝 الخارجية والمنظمات</button>
+      <button class="main-tab-btn" id="tab-cabinet" onclick="switchView('cabinet')">👥 الوزراء والحاشية</button>
+      <button class="main-tab-btn" id="tab-legacy" onclick="switchView('legacy')">🏆 الإرث والتحديات</button>
+      <button class="main-tab-btn" id="tab-saves" onclick="switchView('saves')">💾 الحفظ والنسخ</button>
+    </nav>
+  </header>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <main class="main-container">
+
+    <!-- 1. الرئيسية -->
+    <section class="view-section active" id="view-home">
+      <div class="card hero-country-card">
+        <div class="hero-top">
+          <div class="country-identity">
+            <div class="country-emblem-box" id="heroFlagSvg"></div>
+            <div class="country-name-block">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <h2 id="heroCountryName">المملكة العربية السعودية</h2>
+                <span class="badge badge-gold" id="heroRegionBadge">الشرق الأوسط</span>
+                <span class="badge badge-green" id="heroCreditBadge">تصنيف AA+</span>
+                <span class="badge badge-purple" id="heroChallengeBadge" style="display:none;">وضع التحدي</span>
+              </div>
+              <p class="country-meta" id="heroCountryTrait">قوة طاقة عالمية وتحول اقتصادي وصناعي متسارع</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn btn-dark btn-sm" onclick="openWelcomeResumeModal()">شاشة البداية والحفظ 🏠</button>
+            <button class="btn btn-dark btn-sm" onclick="openCountryModal()">دولة / حملة جديدة 🌍</button>
+          </div>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-box"><span>الناتج المحلي (GDP)</span><strong class="val-gold" id="kpiGdp">$1,110B</strong></div>
+          <div class="kpi-box"><span>صافي التدفق الشهري</span><strong id="kpiNetIncome">+$4.2B</strong></div>
+          <div class="kpi-box"><span>التضخم / الفائدة</span><strong id="kpiInflation">2.4% / 4.5%</strong></div>
+          <div class="kpi-box"><span>محفظة البورصة والذهب</span><strong class="val-amber" id="kpiPortfolio">$0.0B</strong></div>
+          <div class="kpi-box"><span>محرك السيناريوهات</span><strong class="val-blue" id="kpiPoolCount">4,800+ سيناريو</strong></div>
+          <div class="kpi-box"><span>الحلفاء / الدول التابعة</span><strong class="val-purple" id="kpiAlliesVassals">1 تحالف • 0 تابع</strong></div>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-gold" style="flex:2;min-width:190px;" onclick="advanceMonths(1)">تقدم شهر واحد ⏭</button>
+          <button class="btn btn-dark" style="flex:1;min-width:135px;" onclick="advanceMonths(3)">تقدم ربع سنة (3 أشهر) ⏩</button>
+          <button class="btn btn-dark" style="flex:1;min-width:135px;" onclick="switchView('events')">غرفة القرارات ⚖️</button>
+        </div>
+      </div>
+
+      <div id="homeWarsAlert"></div>
+      <div class="card" id="homeQuickEventCard"></div>
+
+      <!-- استطلاعات الرأي الفئوية والإعلام -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📺 الإعلام والرأي العام واستطلاعات الفئات</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-dark btn-sm" onclick="mediaOp('globalTv')">إطلاق قناة فضائية دولية ($4B)</button>
+            <button class="btn btn-dark btn-sm" onclick="mediaOp('prCampaign')">حملة علاقات عامة ($3B)</button>
+            <button class="btn btn-dark btn-sm" onclick="mediaOp('pressFreedom')">توسيع حرية الصحافة</button>
+          </div>
+        </div>
+        <div class="grid-3" id="demographicsGrid"></div>
+      </div>
+
+      <!-- منحنى الأداء -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 منحنى الأداء الاستراتيجي للدولة</div>
+          <span class="badge badge-gold">الشعبية (أخضر) • الاستقرار (أزرق) • الجيش (أحمر)</span>
+        </div>
+        <div class="chart-box"><canvas id="perfCanvas"></canvas></div>
+      </div>
+
+      <!-- السجل التاريخي -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 سجل الأحداث والقرارات السيادية</div>
+          <span class="badge" id="timelineCountBadge">0 سجل</span>
+        </div>
+        <div id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- 2. القرارات والسيناريوهات (+4,800 سيناريو) -->
+    <section class="view-section" id="view-events">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">⚖️ غرفة العمليات والسيناريوهات المتشعبة (+4,800 سيناريو)</div>
+            <p style="font-size:12px;color:var(--text-secondary);margin-top:3px;">
+              سلاسل أحداث مترابطة: قراراتك اليوم تولّد تبعات وملفات متابعة بعد عدة أشهر.
+            </p>
+          </div>
+          <button class="btn btn-dark btn-sm" onclick="generateImmediateScenario()">استدعاء ملف طارئ ⚡</button>
+        </div>
+        <div id="activeScenarioContainer"></div>
+      </div>
+
+      <div class="card" id="lastConsequenceCard" style="display:none;">
+        <div class="card-header">
+          <div class="card-title">📋 تقرير العواقب والتداعيات الفورية</div>
+          <span class="badge badge-gold">نشرة رئاسية سرية</span>
+        </div>
+        <p id="lastConsequenceText" style="font-size:13.5px;color:#e2e8f0;line-height:1.75;"></p>
+      </div>
+    </section>
+
+    <!-- 3. الحروب والجيوش -->
+    <section class="view-section" id="view-wars">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚔️ القيادة العامة للقوات المسلحة وغرفة الحرب</div>
+          <button class="btn btn-gold btn-sm" onclick="militaryDrill()">مناورات عسكرية كبرى ($4B)</button>
+        </div>
+        <div class="grid-3" id="arsenalGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔥 الجبهات والمعارك النشطة</div>
+          <span class="badge badge-red" id="activeWarsLabel">0 حروب نشطة</span>
+        </div>
+        <div id="activeWarsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎯 التخطيط لحملة عسكرية جديدة</div>
+          <span class="badge badge-gold">اختر الهدف ونوع الحرب والحلفاء</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;">الدولة المستهدفة:</label>
+            <select id="warTargetSelect" style="width:100%;margin-bottom:9px;"></select>
+            <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;">نوع العملية العسكرية:</label>
+            <select id="warTypeSelect" style="width:100%;margin-bottom:9px;">
+              <option value="total">حرب شاملة (غزو بري وجوي وبحري كامل)</option>
+              <option value="air">حملة قصف جوي وصاروخي استراتيجية</option>
+              <option value="naval">حصار بحري وضرب الموانئ وخطوط التجارة</option>
+              <option value="proxy">حرب بالوكالة ودعم فصائل مسلحة (سرية)</option>
+            </select>
+            <div class="slider-row">
+              <div class="slider-top"><span>نسبة تعبئة القوات</span><span style="color:var(--gold-light);" id="warMobilizeVal">50%</span></div>
+              <input type="range" min="20" max="100" value="50" id="warMobilizeRange" oninput="document.getElementById('warMobilizeVal').textContent=this.value+'%'" />
+            </div>
+          </div>
+          <div style="background:rgba(5,8,17,0.52);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:12px;">
+            <strong style="font-size:13px;color:var(--gold-light);display:block;margin-bottom:8px;">🤝 استدعاء الحلفاء للمشاركة في الحرب:</strong>
+            <div id="warAlliesChecklist" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
+            <button class="btn btn-danger btn-block" onclick="declareNewWar()">إصدار أمر إعلان الحرب وبدء الهجوم 🚀</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👑 الدول الخاضعة للوصاية والجزية الحربية</div>
+          <span class="badge badge-purple" id="vassalsCountBadge">0 دول تابعة</span>
+        </div>
+        <div id="vassalsList"></div>
+      </div>
+    </section>
+
+    <!-- 4. البرنامج النووي -->
+    <section class="view-section" id="view-nuclear">
+      <div class="card nuclear-card">
+        <div class="card-header">
+          <div class="card-title">☢️ البرنامج النووي والردع الاستراتيجي</div>
+          <span class="badge badge-purple" id="nukeStageBadge">المرحلة 0 / 6</span>
+        </div>
+        <div class="hero-kpis" style="margin-bottom:12px;">
+          <div class="kpi-box"><span>التقدم العام</span><strong class="val-purple" id="nukeProgressVal">0%</strong></div>
+          <div class="kpi-box"><span>الرؤوس النووية</span><strong class="val-amber" id="nukeWarheadsVal">0 رأس</strong></div>
+          <div class="kpi-box"><span>السرية والتمويه</span><strong class="val-green" id="nukeStealthVal">85%</strong></div>
+          <div class="kpi-box"><span>الشكوك الدولية</span><strong class="val-red" id="nukeSuspicionVal">0%</strong></div>
+        </div>
+        <div class="actions-row" style="margin-bottom:12px;">
+          <button class="btn btn-purple" onclick="advanceNuclearStage()">تمويل المرحلة النووية التالية ⚛️</button>
+          <button class="btn btn-dark" onclick="buildNuclearWarhead()">تصنيع رأس نووي ($8B)</button>
+          <button class="btn btn-dark" onclick="boostNuclearStealth()">تعزيز التمويه ($5B)</button>
+          <button class="btn btn-danger" onclick="conductNuclearTest()">إجراء تجربة تفجير نووي 💥</button>
+        </div>
+        <div class="grid-3" id="nuclearStagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. البورصة والبنك المركزي والمالية -->
+    <section class="view-section" id="view-markets">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏦 البنك المركزي والعملة الرقمية الوطنية (CBDC)</div>
+          <span class="badge badge-gold" id="creditRatingBadge">التصنيف: AA+</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:11px;">
+          <div class="kpi-box"><span>الإيرادات / النفقات</span><strong class="val-green" id="budRevExp">$0B / $0B</strong></div>
+          <div class="kpi-box"><span>صافي التدفق الشهري</span><strong id="budNet">$0.0B</strong></div>
+          <div class="kpi-box"><span>سعر الفائدة الأساسي</span><strong class="val-gold" id="interestRateVal">4.5%</strong></div>
+          <div class="kpi-box"><span>احتياطي الذهب</span><strong class="val-amber" id="goldReserveVal">320 طن</strong></div>
+          <div class="kpi-box"><span>الدين العام السيادي</span><strong class="val-red" id="publicDebtVal">$45B</strong></div>
+          <div class="kpi-box"><span>العملة الرقمية (CBDC)</span><strong class="val-blue" id="cbdcStatusVal">غير مُطلقة</strong></div>
+        </div>
+        <div class="actions-row" style="margin-bottom:12px;">
+          <button class="btn btn-dark btn-sm" onclick="centralBankOp('rateUp')">رفع الفائدة +0.5%</button>
+          <button class="btn btn-dark btn-sm" onclick="centralBankOp('rateDown')">خفض الفائدة -0.5%</button>
+          <button class="btn btn-gold btn-sm" onclick="centralBankOp('buyGold')">شراء 50 طن ذهب ($3.5B)</button>
+          <button class="btn btn-success btn-sm" onclick="centralBankOp('payDebt')">سداد $15B من الدين</button>
+          <button class="btn btn-dark btn-sm" onclick="centralBankOp('issueBond')">إصدار سندات (+$20B)</button>
+          <button class="btn btn-purple btn-sm" onclick="centralBankOp('launchCbdc')">إطلاق العملة الرقمية ($6B)</button>
+          <button class="btn btn-dark btn-sm" onclick="centralBankOp('amlSweep')">مكافحة غسيل الأموال ($3B)</button>
+        </div>
+        <div id="budgetSlidersContainer"></div>
+      </div>
+
+      <!-- بورصة الأسهم والصناديق السيادية -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📈 بورصة السيادة وصندوق الثروة السيادي (10 أسهم)</div>
+            <p style="font-size:12px;color:var(--text-secondary);">استثمر أموال الخزينة في الأسهم الاستراتيجية وحقق أرباحاً رأسمالية وتوزيعات شهرية.</p>
+          </div>
+          <span class="badge badge-gold" id="stockPortfolioTotalBadge">قيمة المحفظة: $0.0B</span>
+        </div>
+        <div class="grid-2" id="stocksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. الفضاء والأقمار الصناعية وشجرة التكنولوجيا -->
+    <section class="view-section" id="view-space">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🛰️ وكالة الفضاء الوطنية والأقمار الصناعية</div>
+            <p style="font-size:12px;color:var(--text-secondary);">أطلق أقمار التجسس والاتصالات والمحطة المدارية والدفاع الفضائي لتعزيز النفوذ والجيش.</p>
+          </div>
+          <span class="badge badge-purple" id="spaceLevelBadge">نقاط التقنية: 10</span>
+        </div>
+        <div class="grid-3" id="spaceProgramsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧬 شجرة الأبحاث والتقنيات المستقبلية (30 تقنية)</div>
+          <span class="badge badge-blue" id="techUnlockedBadge">0 / 30 مكتشفة</span>
+        </div>
+        <div class="grid-3" id="techTreeGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. الأقاليم والأمن الداخلي والمخابرات -->
+    <section class="view-section" id="view-regions">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🗺️ خريطة الأقاليم والمحافظات وإدارة الطوارئ (6 أقاليم)</div>
+            <p style="font-size:12px;color:var(--text-secondary);">راقب الولاء والازدهار ومستوى المخاطر في كل إقليم، واستثمر في تنميته أو أعلن حالة الطوارئ.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-danger btn-sm" id="emergencyBtn" onclick="toggleEmergencyState()">🚨 إعلان حالة الطوارئ</button>
+            <button class="btn btn-success btn-sm" onclick="antiCrimeOp()">🛡️ مكافحة الجريمة المنظمة ($3B)</button>
+          </div>
+        </div>
+        <div class="grid-3" id="regionsGrid"></div>
+      </div>
+
+      <!-- جهاز الاستخبارات -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🕵️ جهاز الاستخبارات والعمليات السرية</div>
+          <button class="btn btn-gold btn-sm" onclick="upgradeIntelAgency()">تطوير شبكة المخابرات ($6B)</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;">اختر الدولة المستهدفة بالعملية السرية:</label>
+            <select id="intelTargetSelect" style="width:100%;margin-bottom:9px;"></select>
+            <div class="grid-2">
+              <button class="btn btn-dark btn-sm" onclick="runCovertOp('spy')">🔍 سرقة أسرار وتقنيات ($3B)</button>
+              <button class="btn btn-dark btn-sm" onclick="runCovertOp('cyber')">💻 هجوم سيبراني شامل ($4B)</button>
+              <button class="btn btn-danger btn-sm" onclick="runCovertOp('sabotage')">💣 تخريب منشآت حيوية ($5B)</button>
+              <button class="btn btn-purple btn-sm" onclick="runCovertOp('coup')">🎭 تدبير انقلاب موالٍ ($12B)</button>
+            </div>
+          </div>
+          <div class="kpi-box">
+            <span>🛡️ الأمن الوقائي ومكافحة التجسس</span>
+            <p style="font-size:12px;color:var(--text-secondary);margin:6px 0 10px;">حماية مؤسسات الدولة والبرنامج النووي والبورصة من الاختراق الخارجي.</p>
+            <button class="btn btn-success btn-sm btn-block" onclick="counterIntelSweep()">حملة تطهير ومكافحة تجسس ($3B)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. المشاريع الدولية والمحلية والتجارة والموارد -->
+    <section class="view-section" id="view-projects">
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="switchProjTab('intl', this)">🌐 المشاريع الدولية المشتركة (8)</button>
+        <button class="sub-tab" onclick="switchProjTab('local', this)">🏗️ المشاريع القومية (12)</button>
+        <button class="sub-tab" onclick="switchProjTab('trade', this)">🚢 التجارة وسلاسل الإمداد</button>
+        <button class="sub-tab" onclick="switchProjTab('policies', this)">📜 القوانين والتشريعات (24)</button>
+      </div>
+
+      <div id="proj-tab-intl">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌍 المشاريع الدولية المشتركة مع الحلفاء</div>
+            <span class="badge badge-gold" id="intlProjCountBadge">0 / 8 نشطة</span>
+          </div>
+          <div class="grid-2" id="intlProjectsGrid"></div>
+        </div>
+      </div>
+
+      <div id="proj-tab-local" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚀 المشاريع الاستراتيجية الوطنية</div>
+            <span class="badge badge-gold" id="completedProjectsCount">0 / 12 مكتملة</span>
+          </div>
+          <div class="grid-2" id="projectsGrid"></div>
+        </div>
+      </div>
+
+      <div id="proj-tab-trade" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚢 التجارة العالمية وسلاسل الإمداد والموانئ</div>
+            <span class="badge badge-blue" id="tariffBadge">الرسوم الجمركية: 10%</span>
+          </div>
+          <div class="actions-row" style="margin-bottom:12px;">
+            <button class="btn btn-dark btn-sm" onclick="tradeOp('tariffUp')">رفع الجمارك +5% (حماية الصناعة)</button>
+            <button class="btn btn-dark btn-sm" onclick="tradeOp('tariffDown')">خفض الجمارك -5% (تشجيع التجارة)</button>
+            <button class="btn btn-gold btn-sm" onclick="tradeOp('megaPort')">توسعة الموانئ والأسطول التجاري ($7B)</button>
+            <button class="btn btn-success btn-sm" onclick="tradeOp('stockpile')">تعزيز مخزون الغذاء والدواء والوقود ($5B)</button>
+          </div>
+          <div class="grid-3" id="resourcesGrid"></div>
+        </div>
+      </div>
+
+      <div id="proj-tab-policies" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚖️ القوانين والسياسات الوطنية</div>
+            <span class="badge badge-blue" id="activePoliciesCount">0 / 24 مفعّلة</span>
+          </div>
+          <div class="grid-2" id="policiesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. الخارجية والمنظمات الدولية -->
+    <section class="view-section" id="view-diplomacy">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🌐 المنظمات الدولية ومجلس الأمن العالمي</div>
+          <span class="badge badge-gold" id="vetoBadge">عضو فاعل</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="kpi-box">
+            <span>مقعد مجلس الأمن وحق الفيتو</span>
+            <p style="font-size:11px;color:var(--text-secondary);margin:4px 0 8px;">يتطلب 85 نفوذ و$15B لتأمين المقعد الدائم</p>
+            <button class="btn btn-gold btn-sm btn-block" id="vetoActionBtn" onclick="orgAction('veto')">الترشح لمقعد الفيتو</button>
+          </div>
+          <div class="kpi-box">
+            <span>تحالف الدول المصدرة للطاقة</span>
+            <p style="font-size:11px;color:var(--text-secondary);margin:4px 0 8px;">تثبيت أسعار الطاقة وزيادة العوائد +$2.5B/شهر</p>
+            <button class="btn btn-dark btn-sm btn-block" onclick="orgAction('opec')">تنسيق حصص الطاقة ($4B)</button>
+          </div>
+          <div class="kpi-box">
+            <span>وساطة سلام دولية كبرى</span>
+            <p style="font-size:11px;color:var(--text-secondary);margin:4px 0 8px;">رعاية مفاوضات سلام عالمية (+10 نفوذ و+5% شعبية)</p>
+            <button class="btn btn-success btn-sm btn-block" onclick="orgAction('peace')">إطلاق مبادرة السلام ($5B)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🤝 العلاقات الثنائية والتحالفات العسكرية</div>
+          <button class="btn btn-gold btn-sm" onclick="hostGlobalSummit()">استضافة قمة دولية ($5B)</button>
+        </div>
+        <div class="grid-2" id="relationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 10. مجلس الوزراء والحاشية والبرلمان -->
+    <section class="view-section" id="view-cabinet">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏛️ مجلس الوزراء والحكومة</div>
+          <button class="btn btn-gold btn-sm" onclick="holdCabinetMeeting()">اجتماع طارئ لمجلس الوزراء ($3B)</button>
+        </div>
+        <div class="grid-2" id="cabinetGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👑 الحاشية ومراكز القوى ومكافحة الفساد</div>
+          <span class="badge badge-amber" id="corruptionBadge">مؤشر الفساد: 18%</span>
+        </div>
+        <div class="grid-3">
+          <div class="kpi-box">
+            <span>ولاء قادة الجيش والحرس</span>
+            <strong class="val-green" id="armyLoyaltyVal">88%</strong>
+            <button class="btn btn-dark btn-sm btn-block" style="margin-top:8px;" onclick="courtOp('armyBonus')">منح أوسمة ومكافآت ($3B)</button>
+          </div>
+          <div class="kpi-box">
+            <span>ولاء كبار رجال الأعمال</span>
+            <strong class="val-gold" id="tycoonLoyaltyVal">82%</strong>
+            <button class="btn btn-dark btn-sm btn-block" style="margin-top:8px;" onclick="courtOp('tycoonSummit')">مجلس الشراكة الاقتصادية ($2B)</button>
+          </div>
+          <div class="kpi-box">
+            <span>هيئة النزاهة ومكافحة الفساد</span>
+            <strong class="val-blue" id="antiCorruptVal">نشطة</strong>
+            <button class="btn btn-success btn-sm btn-block" style="margin-top:8px;" onclick="courtOp('purgeCorrupt')">حملة تطهير ومحاسبة كبرى ($3B)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. الإرث والأوسمة (40 وساماً) والتحديات الخاصة -->
+    <section class="view-section" id="view-legacy">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔥 وضع التحديات التاريخية والسيناريوهات القصوى</div>
+            <p style="font-size:12px;color:var(--text-secondary);">ابدأ تحدياً خاصاً يختبر مهاراتك في أصعب الظروف العالمية.</p>
+          </div>
+        </div>
+        <div class="grid-3" id="challengesGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏆 متحف الإرث الرئاسي والأوسمة (40 وساماً)</div>
+          <span class="badge badge-gold" id="achievementsProgress">0 / 40</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:12px;" id="legacyStatsGrid"></div>
+        <div class="grid-2" id="achievementsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 12. تبويب الحفظ والنسخ الاحتياطي الشامل (6 خانات + JSON) -->
+    <section class="view-section" id="view-saves">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">💾 نظام الحفظ السحابي المحلي والنسخ الاحتياطي (6 خانات)</div>
+            <p style="font-size:12px;color:var(--text-secondary);margin-top:3px;">
+              تُحفظ لعبتك تلقائياً في الخانة النشطة بعد كل قرار وشهر، بالإضافة إلى نسخة احتياطية تلقائية كل 3 أشهر.
+            </p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="manualSaveNow()">💾 حفظ فوري الآن</button>
+        </div>
+
+        <div class="grid-2" id="saveSlotsFullGrid" style="margin-bottom:14px;"></div>
+
+        <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;">
+          <strong style="font-size:14px;color:var(--gold-light);display:block;margin-bottom:6px;">📤 تصدير واستيراد ملف أو كود الحفظ (لنقل التقدم بين الأجهزة):</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn btn-gold btn-sm" onclick="downloadSaveJsonFile()">⬇️ تحميل ملف الحفظ (.json)</button>
+            <label class="btn btn-dark btn-sm" style="cursor:pointer;">
+              ⬆️ استيراد ملف حفظ (.json)
+              <input type="file" accept=".json" style="display:none;" onchange="importSaveJsonFile(event)" />
+            </label>
+            <button class="btn btn-dark btn-sm" onclick="exportBackupText()">📋 توليد ونسخ الكود النصي</button>
+            <button class="btn btn-success btn-sm" onclick="importBackupText()">📥 استعادة من الكود النصي</button>
+          </div>
+          <textarea id="backupCodeArea" placeholder="انسخ كود الحفظ من هنا للاحتفاظ به، أو الصق كوداً سابقاً واضغط استعادة..." style="width:100%;height:90px;color:#f8da78;"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- شاشة الترحيب / متابعة الحكم عند فتح اللعبة -->
+  <div class="modal-backdrop" id="welcomeResumeModal">
+    <div class="modal-box" style="max-width:560px;text-align:center;">
+      <div style="font-size:44px;margin-bottom:6px;">♛</div>
+      <h2 style="font-size:22px;color:var(--gold-light);font-weight:900;margin-bottom:4px;">السيادة العليا — الإصدار الإمبراطوري الأسطوري</h2>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:16px;">نظام الحفظ التلقائي نشط ومؤمّن بالكامل</p>
+      <div id="welcomeResumeBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة اختيار الدولة -->
+  <div class="modal-backdrop" id="countryModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">🌍 اختر الدولة لبدء حملة رئاسية جديدة</div>
+        <button class="btn btn-dark btn-sm" onclick="closeModal('countryModal')">إغلاق</button>
+      </div>
+      <input type="text" id="countrySearchInput" placeholder="ابحث باسم الدولة أو القارة..." oninput="renderCountrySelection()" style="width:100%;margin-bottom:12px;" />
+      <div class="grid-2" id="countrySelectionGrid"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تعيين وزير -->
+  <div class="modal-backdrop" id="ministerModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title" id="ministerModalTitle">تعيين وزير</div>
+        <button class="btn btn-dark btn-sm" onclick="closeModal('ministerModal')">إغلاق</button>
+      </div>
+      <div id="ministerCandidatesList"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الانتخابات -->
+  <div class="modal-backdrop" id="electionModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">🗳️ الانتخابات الرئاسية العامة</div>
+        <span class="badge badge-gold" id="electionTermBadge">نهاية الولاية</span>
+      </div>
+      <div id="electionModalBody"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. الصوتيات التوليدية (Web Audio API)
+   ============================================================================ */
+let soundEnabled = true;
+let audioCtx = null;
+
+function playTone(freq = 540, duration = 0.08, type = "sine", vol = 0.055) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("audioToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
+  if (soundEnabled) playTone(660, 0.09);
+}
+
+/* ============================================================================
+   2. قاعدة بيانات الدول (32 دولة كاملة)
+   ============================================================================ */
+const COUNTRIES_DATA = [
+  { id: "sa", name: "المملكة العربية السعودية", region: "الشرق الأوسط", color1: "#006c35", color2: "#d4af37", gdp: 1110, treasury: 115, approval: 68, stability: 78, military: 76, influence: 75, intel: 68, pop: "36M", trait: "قوة طاقة عالمية وتحول اقتصادي وصناعي متسارع", res: { oil: 95, gas: 82, uranium: 45, minerals: 74, water: 48, food: 55 }, regions: ["الرياض والوسطى", "مكة والحجاز", "المنطقة الشرقية", "عسير والجنوب", "الشمال ونيوم", "القصيم وحائل"] },
+  { id: "ae", name: "الإمارات العربية المتحدة", region: "الشرق الأوسط", color1: "#00732f", color2: "#ef4444", gdp: 515, treasury: 95, approval: 72, stability: 84, military: 66, influence: 73, intel: 72, pop: "10M", trait: "مركز مالي ولوجستي وتقني رائد عالمياً", res: { oil: 84, gas: 76, uranium: 40, minerals: 52, water: 46, food: 50 }, regions: ["أبوظبي", "دبي", "الشارقة", "رأس الخيمة", "الفجيرة", "عجمان وأم القيوين"] },
+  { id: "eg", name: "جمهورية مصر العربية", region: "الشرق الأوسط", color1: "#ce1126", color2: "#d4af37", gdp: 405, treasury: 36, approval: 55, stability: 60, military: 77, influence: 68, intel: 70, pop: "112M", trait: "ثقل سكاني وموقع استراتيجي وممر تجاري عالمي", res: { oil: 52, gas: 74, uranium: 35, minerals: 60, water: 58, food: 66 }, regions: ["القاهرة الكبرى", "الإسكندرية والدلتا", "قناة السويس وسيناء", "صعيد مصر", "البحر الأحمر", "الصحراء الغربية"] },
+  { id: "jo", name: "المملكة الأردنية الهاشمية", region: "الشرق الأوسط", color1: "#007a3d", color2: "#ce1126", gdp: 52, treasury: 20, approval: 57, stability: 65, military: 56, influence: 55, intel: 66, pop: "11M", trait: "استقرار دبلوماسي وموارد بشرية متعلمة", res: { oil: 20, gas: 25, uranium: 58, minerals: 62, water: 36, food: 52 } },
+  { id: "ma", name: "المملكة المغربية", region: "شمال أفريقيا", color1: "#c1272d", color2: "#006233", gdp: 148, treasury: 30, approval: 60, stability: 68, military: 60, influence: 60, intel: 62, pop: "38M", trait: "بوابة أفريقيا وأوروبا في الطاقة المتجددة والصناعة", res: { oil: 24, gas: 30, uranium: 42, minerals: 85, water: 54, food: 72 } },
+  { id: "kw", name: "دولة الكويت", region: "الشرق الأوسط", color1: "#007a3d", color2: "#ce1126", gdp: 165, treasury: 86, approval: 62, stability: 74, military: 52, influence: 58, intel: 56, pop: "4.5M", trait: "احتياطي سيادي ضخم وفوائض نفطية مستقرة", res: { oil: 92, gas: 70, uranium: 20, minerals: 30, water: 44, food: 46 } },
+  { id: "qa", name: "دولة قطر", region: "الشرق الأوسط", color1: "#8d1b3d", color2: "#f1f5f9", gdp: 225, treasury: 90, approval: 70, stability: 82, military: 54, influence: 71, intel: 64, pop: "3M", trait: "عملاق الغاز الطبيعي والوساطة الدبلوماسية", res: { oil: 78, gas: 98, uranium: 22, minerals: 32, water: 45, food: 48 } },
+  { id: "om", name: "سلطنة عُمان", region: "الشرق الأوسط", color1: "#db161b", color2: "#008000", gdp: 112, treasury: 42, approval: 66, stability: 80, military: 55, influence: 58, intel: 58, pop: "5M", trait: "سياسة الحياد المتوازن وموانئ المحيط الهندي", res: { oil: 74, gas: 72, uranium: 30, minerals: 64, water: 50, food: 54 } },
+  { id: "us", name: "الولايات المتحدة الأمريكية", region: "أمريكا الشمالية", color1: "#1d4ed8", color2: "#dc2626", gdp: 27400, treasury: 205, approval: 51, stability: 64, military: 98, influence: 96, intel: 95, pop: "336M", trait: "أكبر اقتصاد وقوة عسكرية وتقنية في العالم", res: { oil: 92, gas: 94, uranium: 78, minerals: 82, water: 86, food: 95 } },
+  { id: "uk", name: "المملكة المتحدة", region: "أوروبا", color1: "#1e3a8a", color2: "#dc2626", gdp: 3340, treasury: 85, approval: 52, stability: 67, military: 81, influence: 85, intel: 88, pop: "68M", trait: "مركز مالي عالمي وتاريخ دبلوماسي وعلمي عريق", res: { oil: 62, gas: 60, uranium: 48, minerals: 54, water: 85, food: 74 } },
+  { id: "fr", name: "الجمهورية الفرنسية", region: "أوروبا", color1: "#1d4ed8", color2: "#ef4444", gdp: 3050, treasury: 80, approval: 49, stability: 62, military: 82, influence: 84, intel: 84, pop: "68M", trait: "قوة صناعية وطاقة نووية وطيران متقدم", res: { oil: 32, gas: 36, uranium: 68, minerals: 58, water: 84, food: 86 } },
+  { id: "de", name: "جمهورية ألمانيا الاتحادية", region: "أوروبا", color1: "#111827", color2: "#eab308", gdp: 4460, treasury: 120, approval: 55, stability: 73, military: 73, influence: 83, intel: 80, pop: "84M", trait: "قاطرة الصناعة الأوروبية والتصدير الهندسي", res: { oil: 28, gas: 34, uranium: 44, minerals: 66, water: 86, food: 82 } },
+  { id: "jp", name: "اليابان", region: "آسيا", color1: "#ffffff", color2: "#dc2626", gdp: 4230, treasury: 115, approval: 54, stability: 85, military: 76, influence: 80, intel: 79, pop: "124M", trait: "تكنولوجيا فائقة وانضباط مؤسسي وصناعي", res: { oil: 18, gas: 22, uranium: 40, minerals: 55, water: 88, food: 68 } },
+  { id: "cn", name: "جمهورية الصين الشعبية", region: "آسيا", color1: "#dc2626", color2: "#facc15", gdp: 17900, treasury: 215, approval: 65, stability: 76, military: 93, influence: 92, intel: 90, pop: "1.41B", trait: "مصنع العالم وعملاق البنية التحتية والتجارة", res: { oil: 64, gas: 68, uranium: 76, minerals: 96, water: 72, food: 84 } },
+  { id: "ru", name: "الاتحاد الروسي", region: "أوراسيا", color1: "#2563eb", color2: "#dc2626", gdp: 2020, treasury: 98, approval: 59, stability: 65, military: 92, influence: 83, intel: 91, pop: "144M", trait: "موارد طبيعية هائلة وترسانة استراتيجية كبرى", res: { oil: 96, gas: 98, uranium: 92, minerals: 94, water: 92, food: 88 } },
+  { id: "tr", name: "الجمهورية التركية", region: "أوراسيا", color1: "#dc2626", color2: "#f8fafc", gdp: 1110, treasury: 50, approval: 54, stability: 62, military: 79, influence: 75, intel: 77, pop: "86M", trait: "صناعات دفاعية صاعدة وموقع يربط القارات", res: { oil: 36, gas: 44, uranium: 42, minerals: 74, water: 76, food: 82 } },
+  { id: "in", name: "جمهورية الهند", region: "آسيا", color1: "#f97316", color2: "#16a34a", gdp: 3730, treasury: 92, approval: 63, stability: 64, military: 84, influence: 79, intel: 78, pop: "1.43B", trait: "أسرع الاقتصادات الكبرى نمواً ومركز برمجيات عالمي", res: { oil: 46, gas: 50, uranium: 66, minerals: 82, water: 68, food: 84 } },
+  { id: "kr", name: "كوريا الجنوبية", region: "آسيا", color1: "#1d4ed8", color2: "#dc2626", gdp: 1720, treasury: 86, approval: 56, stability: 77, military: 78, influence: 74, intel: 76, pop: "52M", trait: "ريادة في أشباه الموصلات والسفن والإلكترونيات", res: { oil: 16, gas: 20, uranium: 42, minerals: 52, water: 80, food: 66 } },
+  { id: "br", name: "جمهورية البرازيل الاتحادية", region: "أمريكا الجنوبية", color1: "#16a34a", color2: "#facc15", gdp: 2130, treasury: 64, approval: 53, stability: 60, military: 69, influence: 70, intel: 64, pop: "216M", trait: "عملاق الزراعة والموارد الطبيعية في أمريكا اللاتينية", res: { oil: 76, gas: 68, uranium: 72, minerals: 88, water: 96, food: 96 } },
+  { id: "es", name: "مملكة إسبانيا", region: "أوروبا", color1: "#dc2626", color2: "#facc15", gdp: 1580, treasury: 58, approval: 54, stability: 69, military: 67, influence: 69, intel: 66, pop: "48M", trait: "قوة سياحية وطاقة متجددة وبنية نقل متطورة", res: { oil: 24, gas: 28, uranium: 46, minerals: 60, water: 72, food: 80 } },
+  { id: "it", name: "الجمهورية الإيطالية", region: "أوروبا", color1: "#16a34a", color2: "#dc2626", gdp: 2250, treasury: 64, approval: 51, stability: 64, military: 72, influence: 74, intel: 70, pop: "59M", trait: "ثاني أكبر قاعدة تصنيع في أوروبا وتراث ثقافي", res: { oil: 26, gas: 32, uranium: 36, minerals: 56, water: 78, food: 82 } },
+  { id: "ca", name: "كندا", region: "أمريكا الشمالية", color1: "#dc2626", color2: "#f8fafc", gdp: 2140, treasury: 82, approval: 56, stability: 82, military: 66, influence: 75, intel: 74, pop: "40M", trait: "ثروات معدنية ونفطية ومستوى معيشة مرتفع", res: { oil: 88, gas: 84, uranium: 92, minerals: 90, water: 98, food: 90 } },
+  { id: "au", name: "أستراليا", region: "أوقيانوسيا", color1: "#1e3a8a", color2: "#eab308", gdp: 1700, treasury: 78, approval: 58, stability: 83, military: 68, influence: 72, intel: 73, pop: "27M", trait: "مُصدّر رئيسي للمعادن والطاقة في المحيط الهادئ", res: { oil: 62, gas: 82, uranium: 95, minerals: 94, water: 70, food: 86 } },
+  { id: "id", name: "جمهورية إندونيسيا", region: "آسيا", color1: "#dc2626", color2: "#f8fafc", gdp: 1390, treasury: 60, approval: 62, stability: 67, military: 67, influence: 68, intel: 63, pop: "279M", trait: "أكبر اقتصاد في جنوب شرق آسيا وغنية بالمعادن", res: { oil: 68, gas: 74, uranium: 45, minerals: 88, water: 86, food: 82 } },
+  { id: "my", name: "ماليزيا", region: "آسيا", color1: "#1d4ed8", color2: "#facc15", gdp: 430, treasury: 46, approval: 61, stability: 74, military: 57, influence: 61, intel: 60, pop: "34M", trait: "مركز تصنيع إلكتروني وتجارة بحرية مزدهرة", res: { oil: 66, gas: 72, uranium: 34, minerals: 70, water: 88, food: 78 } },
+  { id: "sg", name: "جمهورية سنغافورة", region: "آسيا", color1: "#dc2626", color2: "#f8fafc", gdp: 505, treasury: 96, approval: 73, stability: 91, military: 64, influence: 72, intel: 78, pop: "6M", trait: "أذكى مدينة-دولة مالية وميناء عالمي فائق الكفاءة", res: { oil: 20, gas: 24, uranium: 15, minerals: 25, water: 62, food: 48 } },
+  { id: "za", name: "جنوب أفريقيا", region: "أفريقيا", color1: "#16a34a", color2: "#facc15", gdp: 380, treasury: 34, approval: 50, stability: 56, military: 60, influence: 62, intel: 61, pop: "62M", trait: "أكثر اقتصادات أفريقيا تنوعاً وغنى بالذهب والمعادن", res: { oil: 32, gas: 38, uranium: 78, minerals: 94, water: 64, food: 74 } },
+  { id: "ng", name: "جمهورية نيجيريا الاتحادية", region: "أفريقيا", color1: "#16a34a", color2: "#f8fafc", gdp: 475, treasury: 38, approval: 52, stability: 54, military: 61, influence: 63, intel: 58, pop: "225M", trait: "أكبر كتلة سكانية واقتصادية في غرب أفريقيا", res: { oil: 86, gas: 82, uranium: 46, minerals: 72, water: 74, food: 72 } },
+  { id: "pk", name: "جمهورية باكستان الإسلامية", region: "آسيا", color1: "#006600", color2: "#f8fafc", gdp: 375, treasury: 30, approval: 51, stability: 55, military: 78, influence: 62, intel: 76, pop: "242M", trait: "موقع جيوسياسي محوري وقدرات دفاعية استراتيجية", res: { oil: 34, gas: 44, uranium: 68, minerals: 70, water: 64, food: 76 } },
+  { id: "mx", name: "الولايات المتحدة المكسيكية", region: "أمريكا الشمالية", color1: "#006847", color2: "#ce1126", gdp: 1790, treasury: 56, approval: 57, stability: 59, military: 59, influence: 65, intel: 60, pop: "129M", trait: "مركز سلاسل الإمداد الصناعية في أمريكا الشمالية", res: { oil: 74, gas: 66, uranium: 44, minerals: 82, water: 72, food: 80 } },
+  { id: "ar", name: "جمهورية الأرجنتين", region: "أمريكا الجنوبية", color1: "#38bdf8", color2: "#facc15", gdp: 640, treasury: 31, approval: 48, stability: 55, military: 57, influence: 59, intel: 57, pop: "46M", trait: "ثروات زراعية وليثيوم وطاقة هائلة تحتاج لإصلاح مالي", res: { oil: 64, gas: 70, uranium: 60, minerals: 86, water: 86, food: 94 } },
+  { id: "se", name: "مملكة السويد", region: "أوروبا", color1: "#006aa7", color2: "#fecc02", gdp: 610, treasury: 72, approval: 64, stability: 86, military: 66, influence: 69, intel: 72, pop: "10.5M", trait: "ابتكار صناعي وتقني رفيع ورعاية اجتماعية متقدمة", res: { oil: 22, gas: 26, uranium: 64, minerals: 84, water: 94, food: 78 } }
+];
+
+/* ============================================================================
+   3. البيانات الضخمة للـ 100 ميزة (بورصة، فضاء، تقنية، مشاريع، أوسمة، تحديات)
+   ============================================================================ */
+const STOCKS_DATA = [
+  { id: "stk1", name: "شركة الطاقة الوطنية العملاقة", sector: "طاقة", price: 120, div: 0.015 },
+  { id: "stk2", name: "مجموعة السيادة القابضة للبنوك", sector: "مالية", price: 85, div: 0.012 },
+  { id: "stk3", name: "شركة الفضاء والأقمار الصناعية", sector: "فضاء", price: 145, div: 0.010 },
+  { id: "stk4", name: "مجمع الصناعات الدفاعية المتقدمة", sector: "دفاع", price: 110, div: 0.014 },
+  { id: "stk5", name: "شركة الذكاء الاصطناعي والرقائق", sector: "تقنية", price: 165, div: 0.009 },
+  { id: "stk6", name: "الشبكة القارية للموانئ واللوجستيات", sector: "نقل", price: 75, div: 0.013 },
+  { id: "stk7", name: "شركة التعدين والمعادن النادرة", sector: "تعدين", price: 95, div: 0.014 },
+  { id: "stk8", name: "المجموعة الدوائية والتقنية الحيوية", sector: "صحة", price: 105, div: 0.011 },
+  { id: "stk9", name: "صندوق العقار والمدن الذكية", sector: "عقار", price: 65, div: 0.016 },
+  { id: "stk10", name: "شركة الهيدروجين الأخضر والطاقة النظيفة", sector: "طاقة", price: 90, div: 0.012 }
+];
+
+const SPACE_PROGRAMS = [
+  { id: "sp1", name: "وكالة الفضاء الوطنية ومركز الإطلاق", cost: 10, desc: "+8 تقنية، +5 نفوذ دولي", fx: { tech: 8, influence: 5 } },
+  { id: "sp2", name: "منظومة أقمار التجسس والاستطلاع", cost: 14, desc: "+12 مخابرات، +6 قوة عسكرية", fx: { intel: 12, military: 6, tech: 6 } },
+  { id: "sp3", name: "شبكة أقمار الاتصالات والإنترنت السيادي", cost: 12, desc: "+1.8B$/شهر، +5% شعبية", fx: { monthly: 1.8, approval: 5, tech: 6 } },
+  { id: "sp4", name: "المحطة المدارية للأبحاث الفضائية", cost: 22, desc: "+15 تقنية، +12 نفوذ عالمي", fx: { tech: 15, influence: 12 } },
+  { id: "sp5", name: "الدرع المداري المضاد للصواريخ", cost: 26, desc: "+16 قوة عسكرية، +8% استقرار", fx: { military: 16, stability: 8, tech: 8 } },
+  { id: "sp6", name: "قاعدة القمر واستخراج الهيليوم-3", cost: 34, desc: "+4.2B$/شهر، +20 نفوذ عالمي", fx: { monthly: 4.2, influence: 20, tech: 15 } }
+];
+
+const TECH_TREE = [
+  { id: "t1", name: "الحكومة الذكية والبيانات الضخمة", cost: 4, desc: "+3 تقنية، +2% استقرار", fx: { tech: 3, stability: 2 } },
+  { id: "t2", name: "الأمن السيبراني الكمومي", cost: 6, desc: "+5 مخابرات، +3 تقنية", fx: { intel: 5, tech: 3 } },
+  { id: "t3", name: "الذكاء الاصطناعي السيادي", cost: 8, desc: "+0.5% نمو، +6 تقنية", fx: { growth: 0.5, tech: 6 } },
+  { id: "t4", name: "المسيّرات القتالية ذاتية القيادة", cost: 7, desc: "+6 قوة عسكرية، +4 تقنية", fx: { military: 6, tech: 4 } },
+  { id: "t5", name: "تحلية المياه بالنانو", cost: 5, desc: "+12% أمن مائي، +3% شعبية", fx: { resWater: 12, approval: 3, tech: 3 } },
+  { id: "t6", name: "الزراعة العمودية والهندسة الوراثية", cost: 6, desc: "+15% أمن غذائي، -0.3% تضخم", fx: { resFood: 15, inflation: -0.3, tech: 3 } },
+  { id: "t7", name: "البطاريات الصلبة وتخزين الطاقة", cost: 7, desc: "+1.2B$/شهر، +4 تقنية", fx: { monthly: 1.2, tech: 4 } },
+  { id: "t8", name: "الصواريخ الفرط صوتية", cost: 11, desc: "+9 قوة عسكرية، +5 نفوذ", fx: { military: 9, influence: 5, tech: 5 } },
+  { id: "t9", name: "الحوسبة الكمومية المتقدمة", cost: 12, desc: "+8 تقنية، +6 مخابرات", fx: { tech: 8, intel: 6 } },
+  { id: "t10", name: "الطب الجيني والعلاج الخلوي", cost: 8, desc: "+6% شعبية، +4 تقنية", fx: { approval: 6, tech: 4 } },
+  { id: "t11", name: "الروبوتات الصناعية الكاملة", cost: 9, desc: "+0.6% نمو اقتصادي، +5 تقنية", fx: { growth: 0.6, tech: 5 } },
+  { id: "t12", name: "الدرع الليزري المضاد للمسيّرات", cost: 9, desc: "+7 قوة عسكرية، +4% استقرار", fx: { military: 7, stability: 4, tech: 4 } },
+  { id: "t13", name: "تكرير المعادن النادرة محلياً", cost: 8, desc: "+15% معادن، +1.5B$/شهر", fx: { resMin: 15, monthly: 1.5, tech: 4 } },
+  { id: "t14", name: "القطارات المغناطيسية فائقة السرعة", cost: 10, desc: "+5% شعبية، +0.4% نمو", fx: { approval: 5, growth: 0.4, tech: 4 } },
+  { id: "t15", name: "المفاعلات النووية المعيارية الصغيرة", cost: 13, desc: "+2.2B$/شهر، +6 تقنية", fx: { monthly: 2.2, tech: 6 } },
+  { id: "t16", name: "الإنترنت الكمي فائق الأمان", cost: 10, desc: "+6 مخابرات، +5 تقنية", fx: { intel: 6, tech: 5 } },
+  { id: "t17", name: "الطائرات الشبحية من الجيل السادس", cost: 15, desc: "+11 قوة عسكرية، +6 نفوذ", fx: { military: 11, influence: 6, tech: 6 } },
+  { id: "t18", name: "المدن الذكية ذاتية الإدارة", cost: 11, desc: "+5% استقرار، +5% شعبية", fx: { stability: 5, approval: 5, tech: 5 } },
+  { id: "t19", name: "استخلاص الليثيوم من مياه البحر", cost: 9, desc: "+1.8B$/شهر، +10% معادن", fx: { monthly: 1.8, resMin: 10, tech: 5 } },
+  { id: "t20", name: "أنظمة الحرب الإلكترونية الفضائية", cost: 12, desc: "+8 قوة عسكرية، +5 مخابرات", fx: { military: 8, intel: 5, tech: 6 } },
+  { id: "t21", name: "الوقود الحيوي والطيران النظيف", cost: 7, desc: "+4 نفوذ، -0.3% تضخم", fx: { influence: 4, inflation: -0.3, tech: 3 } },
+  { id: "t22", name: "الطباعة ثلاثية الأبعاد للمباني", cost: 6, desc: "+4% شعبية، +0.3% نمو", fx: { approval: 4, growth: 0.3, tech: 3 } },
+  { id: "t23", name: "الغواصات المسيرة أعماق المحيط", cost: 11, desc: "+8 قوة عسكرية، +4 تقنية", fx: { military: 8, tech: 4 } },
+  { id: "t24", name: "تكنولوجيا احتجاز الكربون الصناعي", cost: 8, desc: "+6 نفوذ دولي، +3 تقنية", fx: { influence: 6, tech: 3 } },
+  { id: "t25", name: "الرقائق الإلكترونية بدقة 2 نانومتر", cost: 16, desc: "+3.2B$/شهر، +10 تقنية", fx: { monthly: 3.2, tech: 10 } },
+  { id: "t26", name: "الهيكل الخارجي الذكي للجنود", cost: 10, desc: "+7 قوة عسكرية، +4 تقنية", fx: { military: 7, tech: 4 } },
+  { id: "t27", name: "شبكة الكهرباء الذكية العابرة للمدن", cost: 8, desc: "+1.4B$/شهر، +3% استقرار", fx: { monthly: 1.4, stability: 3, tech: 4 } },
+  { id: "t28", name: "الأقمار الصناعية ذاتية الإصلاح", cost: 13, desc: "+8 تقنية، +6 نفوذ", fx: { tech: 8, influence: 6 } },
+  { id: "t29", name: "الاندماج النووي التجاري النظيف", cost: 22, desc: "+5.0B$/شهر، +15 تقنية", fx: { monthly: 5.0, tech: 15 } },
+  { id: "t30", name: "الذكاء الاصطناعي الاستراتيجي العام", cost: 25, desc: "+1.2% نمو، +15 تقنية، +10 نفوذ", fx: { growth: 1.2, tech: 15, influence: 10 } }
+];
+
+const CHALLENGES_LIST = [
+  { id: "ch_none", title: "الوضع القياسي الحر", desc: "قيادة متوازنة مع كامل الصلاحيات والأنظمة.", badge: "قياسي" },
+  { id: "ch_depression", title: "تحدي الكساد العظيم", desc: "تبدأ بخزينة منخفضة ($12B) وتضخم 11% ودين عام مرتفع. أنقذ الاقتصاد!", badge: "صعب 🔥" },
+  { id: "ch_brink", title: "تحدي شفا الحرب الكبرى", desc: "تبدأ بتوترات حدودية حادة وعلاقات متوترة مع القوى الكبرى.", badge: "عسكري ⚔️" },
+  { id: "ch_tiger", title: "تحدي نهضة النمور", desc: "حقق ناتجاً محلياً يتجاوز 150% من البداية و80 تقنية خلال 5 سنوات.", badge: "اقتصادي 🚀" }
+];
+
+const SCENARIO_DOMAINS = [
+  { id: "econ", name: "الاقتصاد والبورصة والبنك المركزي", icon: "🏦" },
+  { id: "war", name: "الحروب والأمن القومي", icon: "⚔️" },
+  { id: "nuke", name: "البرنامج النووي والردع", icon: "☢️" },
+  { id: "intel", name: "المخابرات والحاشية والفساد", icon: "🕵️" },
+  { id: "soc", name: "الإعلام والرأي العام والأقاليم", icon: "📺" },
+  { id: "diplo", name: "الخارجية ومجلس الأمن", icon: "🌍" },
+  { id: "tech", name: "الفضاء والتقنية والطاقة", icon: "🛰️" },
+  { id: "crisis", name: "الكوارث والطوارئ وسلاسل الإمداد", icon: "🌪️" }
+];
+
+const SCENARIO_BLUEPRINTS = [
+  {
+    domain: "econ",
+    subjects: [
+      { name: "محافظ البنك المركزي", detail: "يحذر من تقلبات أسعار الصرف ويقترح تدخلاً نقدياً عاجلاً", scale: 1.1 },
+      { name: "هيئة سوق المال والبورصة", detail: "ترصد تدفق استثمارات أجنبية ضخمة وتطلب تسهيلات إدراج", scale: 1.2 },
+      { name: "صندوق الثروة السيادي", detail: "يعرض فرصة استحواذ عالمية على شركة طاقة وتعدين كبرى", scale: 1.3 },
+      { name: "اتحاد المصارف والغرف التجارية", detail: "يطالب بخفض الفائدة وتسهيل الائتمان للمصانع الوطنية", scale: 1.0 },
+      { name: "وكالات التصنيف الائتماني", detail: "تراجع ملف الدين العام واحتياطيات الذهب للبلاد", scale: 1.1 },
+      { name: "نقابات العمال والموظفين", detail: "تطالب برفع الحد الأدنى للأجور لمواجهة تكاليف المعيشة", scale: 1.2 }
+    ],
+    contexts: [
+      "في ظل تقلبات أسواق المال العالمية وارتفاع تكاليف الطاقة.",
+      "بالتزامن مع إعلان نتائج الربع المالي للخزينة العامة.",
+      "وسط ترقب كبار المستثمرين الدوليين لقرارات حكومتك.",
+      "مع تزايد التنافس الإقليمي لجذب المقرات الإقليمية للشركات.",
+      "في لحظة مفصلية لتعزيز قوة العملة الوطنية."
+    ],
+    buildChoices: (s) => [
+      { label: `ضخ حزمة سيولة واستثمار مباشر (${Math.round(8 * s.scale)}B$)`, effects: { treasury: -Math.round(8 * s.scale), approval: 5, stability: 3, growth: 0.6, inflation: 0.4 }, report: "انتعشت البورصة والأسواق المحلية وارتفعت ثقة المستثمرين والمواطنين." },
+      { label: "تطبيق انضباط مالي صارم وتعزيز احتياطي الذهب", effects: { treasury: Math.round(7 * s.scale), approval: -3, inflation: -0.5, influence: 3 }, report: "ارتفع التصنيف الائتماني للدولة وتدعمت احتياطيات الخزينة." },
+      { label: "إطلاق شراكة تمويلية مع القطاع الخاص بضمانات ذكية", effects: { treasury: -Math.round(2 * s.scale), approval: 2, stability: 2, growth: 0.4 }, report: "نجحت الشراكة في تحفيز النمو دون إرهاق الميزانية العامة." }
+    ]
+  },
+  {
+    domain: "war",
+    subjects: [
+      { name: "قيادة الأركان المشتركة", detail: "ترصد تحركات عسكرية قرب الممرات البحرية وتوصي برفع الجاهزية", scale: 1.3 },
+      { name: "سلاح الجو والدفاع الصاروخي", detail: "يطلب تمويلاً لتحديث أسراب المقاتلات ومنظومات الاعتراض", scale: 1.4 },
+      { name: "هيئة التصنيع الحربي الوطني", detail: "تنجح في تطوير صاروخ باليستي دقيق وتطلب اعتماد الإنتاج الكمي", scale: 1.2 },
+      { name: "القوات البحرية وخفر السواحل", detail: "توصي بتأمين خطوط الملاحة وموانئ التصدير الاستراتيجية", scale: 1.1 },
+      { name: "قوات النخبة والتدخل السريع", detail: "تطلب صلاحيات لتنفيذ تمرين تعبئة شامل في الأقاليم الحدودية", scale: 1.0 }
+    ],
+    contexts: [
+      "وسط تصاعد التوترات الإقليمية وسباق التسلح المتسارع.",
+      "بناءً على صور الأقمار الصناعية وتقارير الاستطلاع.",
+      "لحماية أمن الطاقة والموانئ التجارية الحيوية للبلاد.",
+      "في ظل اختبار الخصوم لمدى جاهزية جيشك وقدرته على الردع.",
+      "استعداداً لأي مواجهة عسكرية محتملة."
+    ],
+    buildChoices: (s) => [
+      { label: `اعتماد صفقة تسليح وتعبئة عاجلة (${Math.round(10 * s.scale)}B$)`, effects: { treasury: -Math.round(10 * s.scale), military: 8, stability: 4, arsenalBoost: 12 }, report: "تسلّمت القوات المسلحة دفعة حديثة من الأسلحة وارتفعت الجاهزية القتالية." },
+      { label: "نشر قوات ردع وإرسال رسالة دبلوماسية حازمة", effects: { treasury: -Math.round(3 * s.scale), military: 3, influence: 4, approval: 3 }, report: "أظهرت الدولة حزماً أجبر الخصوم على التراجع دون اندلاع مواجهة." },
+      { label: "تفعيل قنوات التهدئة وتوجيه الميزانية للتقنية", effects: { treasury: 3, tech: 3, military: -1 }, report: "وفرت الخزينة أموالاً واستثمرتها في التطوير التقني." }
+    ]
+  },
+  {
+    domain: "nuke",
+    subjects: [
+      { name: "هيئة الطاقة الذرية والعلماء", detail: "تبلغ عن تقدم كبير في تخصيب الوقود وتقليص حجم الرأس النووي", scale: 1.4 },
+      { name: "وكالة الرقابة النووية الدولية", detail: "تطالب بتقارير إضافية حول المنشآت البحثية تحت الأرض", scale: 1.2 },
+      { name: "وحدة الصواريخ الاستراتيجية", detail: "تقترح ربط منظومة الردع بالأقمار الصناعية والغواصات", scale: 1.5 },
+      { name: "الاستخبارات المضادة للمنشآت النووية", detail: "تحبط محاولة تجسس سيبراني استهدفت مفاعلات الأبحاث", scale: 1.1 }
+    ],
+    contexts: [
+      "في سرية تامة داخل المجمعات المحصنة.",
+      "وسط تسريبات إعلامية دولية حول قدراتك الاستراتيجية.",
+      "في لحظة مفصلية تحدد معادلة الردع الإقليمي.",
+      "مع تزايد التحديات الأمنية في المحيط الدولي."
+    ],
+    buildChoices: (s) => [
+      { label: `تسريع البرنامج النووي المحصن (${Math.round(11 * s.scale)}B$)`, effects: { treasury: -Math.round(11 * s.scale), nukeProg: 14, nukeSuspicion: 7, tech: 4 }, report: "حقق العلماء قفزة نوعية في البرنامج الاستراتيجي." },
+      { label: "تعزيز التمويه وتضليل أجهزة الرصد الفضائية", effects: { treasury: -Math.round(5 * s.scale), nukeStealth: 15, nukeSuspicion: -12, intel: 3 }, report: "نجحت خطة التمويه في إخفاء النشاط وتقليص الضغوط الدولية." },
+      { label: "إطلاق مبادرة طاقة نووية سلمية لتوليد الكهرباء", effects: { treasury: 3, nukeSuspicion: -15, influence: 5, approval: 2 }, report: "خفتت الضغوط الدولية وتحسنت صورة البلاد الدبلوماسية." }
+    ]
+  },
+  {
+    domain: "intel",
+    subjects: [
+      { name: "رئيس جهاز المخابرات العامة", detail: "يكشف شبكة فساد وتجسس حاولت التأثير على كبار المسؤولين", scale: 1.1 },
+      { name: "وحدة الحرب السيبرانية", detail: "ترصد ثغرة خطيرة في شبكات الاتصالات لدولة منافسة", scale: 1.2 },
+      { name: "هيئة النزاهة ومكافحة الفساد", detail: "تقدم ملفات تجاوزات مالية في بعض العقود الحكومية", scale: 1.0 },
+      { name: "مستشار شؤون الحاشية والقصر", detail: "يحذر من تنافس خفي بين بعض الوزراء وكبار رجال الأعمال", scale: 1.0 }
+    ],
+    contexts: [
+      "بناءً على تقرير سري للغاية وُضع على مكتبك صباح اليوم.",
+      "في إطار حرب المعلومات والنفوذ الخفي.",
+      "قبل أن تتسرب التفاصيل إلى منصات التواصل الاجتماعي.",
+      "لضمان تماسك الجبهة الداخلية ونزاهة مؤسسات الدولة."
+    ],
+    buildChoices: (s) => [
+      { label: `تنفيذ عملية استخباراتية حاسمة واستغلال المعلومات (${Math.round(5 * s.scale)}B$)`, effects: { treasury: -Math.round(5 * s.scale), intel: 8, influence: 4, stability: 3 }, report: "حققت المخابرات اختراقاً نوعياً عزز أمن الدولة ونفوذها." },
+      { label: "حملة تطهير ومحاسبة علنية لتعزيز ثقة الشعب", effects: { treasury: 2, approval: 7, stability: 4, corruption: -6 }, report: "حظيت حملة النزاهة بتأييد شعبي جارف وارتفعت كفاءة الإدارة." },
+      { label: "احتواء الملف بصمت وإعادة ترتيب المناصب بهدوء", effects: { treasury: 1, stability: 3, intel: 3 }, report: "تمت معالجة الملف بهدوء دون إثارة أي بلبلة إعلامية." }
+    ]
+  },
+  {
+    domain: "soc",
+    subjects: [
+      { name: "هيئة الإعلام والرأي العام", detail: "ترصد تراجعاً في رضا فئة الشباب بسبب أسعار السكن والوظائف", scale: 1.1 },
+      { name: "حكام الأقاليم والمحافظات", detail: "يطالبون بميزانية إضافية لتطوير البنية التحتية والخدمات في الأقاليم", scale: 1.2 },
+      { name: "وزارة الصحة والتعليم", detail: "تعرض مشروع بناء مدن طبية وجامعات ذكية في جميع المناطق", scale: 1.2 },
+      { name: "البرلمان والكتل السياسية", detail: "يناقش حزمة إصلاحات إعلامية واجتماعية واسعة", scale: 1.0 }
+    ],
+    contexts: [
+      "بالتزامن مع استطلاعات الرأي الفئوية الشهرية.",
+      "وسط تطلعات متزايدة لتحسين جودة الحياة والخدمات.",
+      "مع اقتراب موعد مراجعة خطط التنمية الإقليمية.",
+      "في وقت تسعى فيه الحكومة لتعزيز التلاحم الوطني."
+    ],
+    buildChoices: (s) => [
+      { label: `إطلاق حزمة تنمية للأقاليم ودعم للشباب (${Math.round(8 * s.scale)}B$)`, effects: { treasury: -Math.round(8 * s.scale), approval: 8, stability: 6, regionBoost: 8 }, report: "انتعشت الأقاليم وارتفعت شعبية الرئاسة لدى الشباب والعمال." },
+      { label: "إطلاق حوار مجتمعي وحملة إعلامية شاملة", effects: { treasury: -2, approval: 4, stability: 4 }, report: "ساد جو من التوافق الإيجابي وتحسنت مؤشرات الرأي العام." },
+      { label: "التركيز على ضبط الميزانية وتأجيل التوسع", effects: { treasury: 5, approval: -4, stability: -2 }, report: "تحسن رصيد الخزينة رغم مطالبات الأقاليم بمزيد من الدعم." }
+    ]
+  },
+  {
+    domain: "diplo",
+    subjects: [
+      { name: "مجلس الأمن العالمي", detail: "يناقش مشروع قرار دولي حول أمن الممرات البحرية والطاقة", scale: 1.2 },
+      { name: "منظمة الدول المصدرة للطاقة", detail: "تدعو لاجتماع طارئ لتنسيق حصص الإنتاج والأسعار", scale: 1.2 },
+      { name: "تحالف القوى الصاعدة", detail: "يدعو دولتك للانضمام إلى بنك التنمية المشترك ومنطقة التجارة", scale: 1.3 },
+      { name: "مبعوث الأمم المتحدة للسلام", detail: "يطلب من دولتك رعاية مفاوضات سلام بين دولتين متنازعتين", scale: 1.1 }
+    ],
+    contexts: [
+      "في ظل إعادة تشكيل النظام الاقتصادي والسياسي العالمي.",
+      "وسط تنافس القوى الكبرى لكسب تحالف دولتك.",
+      "قبيل انعقاد القمة الدولية السنوية.",
+      "مع تنامي ثقل دولتك كمركز وساطة وتأثير عالمي."
+    ],
+    buildChoices: (s) => [
+      { label: "قيادة المبادرة وتوقيع اتفاقيات شراكة وتجارة", effects: { treasury: Math.round(5 * s.scale), influence: 9, approval: 3 }, report: "رسخت دولتك مكانتها الدولية وحصدت مكاسب تجارية واستثمارية." },
+      { label: `تمويل صندوق السلام والتنمية الإقليمي (${Math.round(5 * s.scale)}B$)`, effects: { treasury: -Math.round(5 * s.scale), influence: 12, approval: 4 }, report: "نالت دولتك إشادة دولية واسعة وارتفع رصيدها الدبلوماسي." },
+      { label: "التمسك بالحياد الإيجابي وحماية المصالح الوطنية", effects: { treasury: 2, stability: 3, influence: 3 }, report: "حافظت سياسة الحياد المتوازن على استقرار البلاد وعلاقاتها." }
+    ]
+  },
+  {
+    domain: "tech",
+    subjects: [
+      { name: "وكالة الفضاء الوطنية", detail: "تستعد لإطلاق قمر صناعي سيادي للاتصالات والاستشعار", scale: 1.2 },
+      { name: "مركز أبحاث الذكاء الاصطناعي والكم", detail: "يطلب تمويلاً لبناء حاسوب فائق وتوطين صناعة الرقائق", scale: 1.3 },
+      { name: "وزارة الطاقة والثروات المعدنية", detail: "تكتشف احتياطيات ضخمة من الليثيوم والغاز الطبيعي", scale: 1.2 },
+      { name: "هيئة الابتكار والصناعات المستقبلية", detail: "تقترح تأسيس وادي تقني عالمي يجذب كبرى الشركات", scale: 1.1 }
+    ],
+    contexts: [
+      "في سباق عالمي للسيطرة على تقنيات المستقبل.",
+      "بهدف مضاعفة الإيرادات غير النفطية والصادرات التقنية.",
+      "مع تزايد الطلب العالمي على الرقائق الإلكترونية والطاقة النظيفة.",
+      "لتحقيق الريادة العلمية والصناعية في المنطقة."
+    ],
+    buildChoices: (s) => [
+      { label: `استثمار ضخم في الفضاء والتقنية (${Math.round(9 * s.scale)}B$)`, effects: { treasury: -Math.round(9 * s.scale), tech: 10, growth: 0.8, influence: 6 }, report: "قفزت قدرات الدولة التقنية والفضائية إلى مصاف الدول المتقدمة." },
+      { label: "منح حوافز للشركات العالمية لنقل التقنية وتدريب الكوادر", effects: { treasury: Math.round(4 * s.scale), tech: 5, growth: 0.4 }, report: "تدفق رأس المال التقني الأجنبي مع نقل المعرفة للكوادر الوطنية." },
+      { label: "البدء بمختبرات بحثية تدريجية", effects: { treasury: 1, tech: 2 }, report: "تقدم البحث العلمي بوتيرة هادئة ومنضبطة." }
+    ]
+  },
+  {
+    domain: "crisis",
+    subjects: [
+      { name: "سلاسل الإمداد والموانئ البحرية", detail: "تواجه أزمة شحن عالمية تهدد برفع أسعار الغذاء والوقود", scale: 1.2 },
+      { name: "المركز الوطني لإدارة الكوارث", detail: "يحذر من موجة جفاف وفيضانات موسمية في عدة أقاليم", scale: 1.2 },
+      { name: "هيئة الأمن الغذائي والدوائي", detail: "توصي بمضاعفة المخزون الاستراتيجي تحسباً لأي طارئ", scale: 1.1 },
+      { name: "الشبكة الوطنية للطاقة والاتصالات", detail: "تتعرض لهجوم رقمي وضغط أحمال قياسي", scale: 1.1 }
+    ],
+    contexts: [
+      "في اختبار حقيقي لمرونة البنية التحتية وسرعة الاستجابة.",
+      "وسط متابعة شعبية وإعلامية دقيقة لإدارة الأزمة.",
+      "مع استنفار فرق الطوارئ والدفاع المدني.",
+      "في وقت تتطلب فيه الظروف قرارات حاسمة."
+    ],
+    buildChoices: (s) => [
+      { label: `تفعيل خطة الطوارئ وصرف دعم فوري (${Math.round(8 * s.scale)}B$)`, effects: { treasury: -Math.round(8 * s.scale), approval: 8, stability: 7, inflation: -0.3 }, report: "أدارت الدولة الأزمة باحترافية عالية وحمت المواطنين من تداعياتها." },
+      { label: "تعبئة الجيش والاحتياطي الاستراتيجي لإدارة الميدان", effects: { treasury: -Math.round(3 * s.scale), stability: 5, approval: 4 }, report: "نجحت القوات المسلحة والأجهزة المدنية في السيطرة السريعة على الموقف." },
+      { label: "الإبقاء على الأسواق مفتوحة مع رقابة سعرية", effects: { treasury: 2, approval: -3, stability: -2 }, report: "استمر النشاط الاقتصادي رغم تذمر بعض المستهلكين." }
+    ]
+  }
+];
+
+function computeTotalScenarioCombinations() {
+  let total = 0;
+  SCENARIO_BLUEPRINTS.forEach(bp => {
+    total += bp.subjects.length * bp.contexts.length * 24;
+  });
+  return total; // = 4,800+ سيناريو
+}
+
+const INTL_PROJECTS = [
+  { id: "ip1", name: "خط أنابيب الطاقة والهيدروجين القاري", partnerId: "rel_eu", minScore: 62, yourCost: 18, months: 7, monthlyGain: 3.6, desc: "+3.6B$/شهر • +8 نفوذ", reward: { influence: 8, approval: 4 } },
+  { id: "ip2", name: "محطة الفضاء المدارية والأبحاث المشتركة", partnerId: "rel_us", minScore: 68, yourCost: 24, months: 9, monthlyGain: 2.4, desc: "+14 نفوذ • +10 تقنية", reward: { influence: 14, tech: 10, approval: 5 } },
+  { id: "ip3", name: "ممر الحرير السريع والسكك القارية", partnerId: "rel_cn", minScore: 65, yourCost: 20, months: 8, monthlyGain: 4.1, desc: "+4.1B$/شهر • +0.6% نمو", reward: { influence: 9, growth: 0.6, approval: 3 } },
+  { id: "ip4", name: "الدرع الصاروخي والدفاع الجوي المشترك", partnerId: "rel_arab", minScore: 70, yourCost: 22, months: 7, monthlyGain: 0.8, desc: "+16 قوة عسكرية • +8% استقرار", reward: { military: 16, stability: 8, influence: 6 } },
+  { id: "ip5", name: "كابل الألياف الضوئية ومراكز الحوسبة", partnerId: "rel_asia", minScore: 64, yourCost: 15, months: 6, monthlyGain: 2.9, desc: "+2.9B$/شهر • +8 تقنية", reward: { influence: 7, tech: 8 } },
+  { id: "ip6", name: "السوق الاقتصادية والعملة الموحدة", partnerId: "rel_arab", minScore: 75, yourCost: 25, months: 8, monthlyGain: 4.8, desc: "+4.8B$/شهر • -0.8% تضخم", reward: { influence: 12, approval: 6, inflation: -0.8 } },
+  { id: "ip7", name: "مجمع التعدين الاستراتيجي والمعادن النادرة", partnerId: "rel_ru", minScore: 62, yourCost: 19, months: 7, monthlyGain: 3.4, desc: "+3.4B$/شهر • +15% موارد", reward: { military: 5, influence: 6, resBoost: 15 } },
+  { id: "ip8", name: "الشبكة الكهربائية القارية للطاقة النظيفة", partnerId: "rel_eu", minScore: 66, yourCost: 17, months: 6, monthlyGain: 3.0, desc: "+3.0B$/شهر • +5% شعبية", reward: { approval: 5, influence: 7, inflation: -0.4 } }
+];
+
+const MEGA_PROJECTS = [
+  { id: "mp1", name: "مدينة المستقبل الذكية الخالية من الانبعاثات", cost: 28, months: 8, monthlyGain: 3.4, bonusText: "+3.4B$/شهر • +6% شعبية • +8 نفوذ", reward: { approval: 6, influence: 8, stability: 4 } },
+  { id: "mp2", name: "شبكة القطارات فائقة السرعة العابرة للأقاليم", cost: 22, months: 6, monthlyGain: 2.5, bonusText: "+2.5B$/شهر • +5% شعبية", reward: { approval: 5, stability: 4, influence: 3 } },
+  { id: "mp3", name: "درع الدفاع الجوي والصاروخي المتكامل", cost: 26, months: 7, monthlyGain: 0.5, bonusText: "+15 قوة عسكرية • +7% استقرار", reward: { military: 15, stability: 7, influence: 4 } },
+  { id: "mp4", name: "الميناء اللوجستي العالمي والمنطقة الصناعية", cost: 24, months: 6, monthlyGain: 3.2, bonusText: "+3.2B$/شهر • +6 نفوذ تجاري", reward: { influence: 6, approval: 3, stability: 3 } },
+  { id: "mp5", name: "محطة الطاقة الاندماجية والشمسية العملاقة", cost: 30, months: 9, monthlyGain: 3.8, bonusText: "+3.8B$/شهر • -1.2% تضخم", reward: { influence: 7, approval: 4, inflation: -1.2 } },
+  { id: "mp6", name: "برنامج الفضاء الوطني والأقمار السيادية", cost: 25, months: 8, monthlyGain: 1.6, bonusText: "+12 نفوذ • +10 تقنية", reward: { influence: 12, tech: 10, approval: 5 } },
+  { id: "mp7", name: "المدينة الطبية والبحثية العالمية", cost: 18, months: 5, monthlyGain: 1.4, bonusText: "+1.4B$/شهر • +8% شعبية", reward: { approval: 8, stability: 5, influence: 3 } },
+  { id: "mp8", name: "وادي السيليكون الوطني وأشباه الموصلات", cost: 27, months: 7, monthlyGain: 3.6, bonusText: "+3.6B$/شهر • +10 تقنية", reward: { influence: 9, tech: 10, approval: 4 } },
+  { id: "mp9", name: "مشروع النهر الصناعي وتحلية المياه الكبرى", cost: 20, months: 6, monthlyGain: 1.8, bonusText: "+1.8B$/شهر • +7% استقرار", reward: { stability: 7, approval: 5, inflation: -0.5 } },
+  { id: "mp10", name: "مجمع الصناعات الدفاعية والطيران المتقدم", cost: 25, months: 7, monthlyGain: 2.2, bonusText: "+2.2B$/شهر • +14 قوة عسكرية", reward: { military: 14, influence: 5, stability: 3 } },
+  { id: "mp11", name: "المركز المالي الدولي وبورصة السلع", cost: 21, months: 5, monthlyGain: 3.1, bonusText: "+3.1B$/شهر • +7 نفوذ مالي", reward: { influence: 7, approval: 3, stability: 3 } },
+  { id: "mp12", name: "المنتجع السياحي والثقافي العالمي", cost: 16, months: 5, monthlyGain: 2.4, bonusText: "+2.4B$/شهر • +6% شعبية", reward: { approval: 6, influence: 4, stability: 2 } }
+];
+
+const POLICIES_DATA = [
+  { id: "p1", name: "التحول الرقمي الحكومي الشامل", cat: "إدارة", cost: 4, monthly: -0.3, desc: "+0.8% استقرار، +5% إيرادات", fx: { stab: 0.8, rev: 0.05 } },
+  { id: "p2", name: "صندوق الثروة السيادي للأجيال", cat: "اقتصاد", cost: 8, monthly: 1.4, desc: "+1.4B$/شهر و+0.5 نفوذ", fx: { inf: 0.5 } },
+  { id: "p3", name: "التجنيد العسكري الاحترافي", cat: "دفاع", cost: 5, monthly: -0.6, desc: "+1.2 قوة عسكرية شهرياً", fx: { mil: 1.2, stab: 0.5 } },
+  { id: "p4", name: "منطقة التجارة الحرة والجمارك الصفرية", cat: "تجارة", cost: 6, monthly: 1.2, desc: "+1.2B$/شهر و+0.3% نمو", fx: { growth: 0.3 } },
+  { id: "p5", name: "التأمين الصحي الشامل للمواطنين", cat: "مجتمع", cost: 7, monthly: -1.1, desc: "+1.5% شعبية شهرياً", fx: { app: 1.5, stab: 0.7 } },
+  { id: "p6", name: "البرنامج الوطني للطاقة النظيفة", cat: "طاقة", cost: 6, monthly: 0.5, desc: "-0.3% تضخم و+0.8 نفوذ", fx: { inf: 0.8, infl: -0.3 } },
+  { id: "p7", name: "قانون مكافحة الاحتكار وحماية المستهلك", cat: "اقتصاد", cost: 3, monthly: -0.2, desc: "+0.9% شعبية و-0.3% تضخم", fx: { app: 0.9, infl: -0.3 } },
+  { id: "p8", name: "حوافز توطين الصناعات المتقدمة", cat: "صناعة", cost: 7, monthly: 0.9, desc: "+0.4% نمو و+0.5 جيش", fx: { growth: 0.4, mil: 0.5 } },
+  { id: "p9", name: "الشفافية البرلمانية والإفصاح المالي", cat: "سياسة", cost: 2, monthly: 0.2, desc: "+1.0% شعبية و+0.8% استقرار", fx: { app: 1.0, stab: 0.8 } },
+  { id: "p10", name: "أكاديمية الذكاء الاصطناعي والروبوتات", cat: "تقنية", cost: 6, monthly: 0.6, desc: "+0.4% نمو و+0.7 نفوذ", fx: { growth: 0.4, inf: 0.7 } },
+  { id: "p11", name: "إعفاء الشركات الناشئة من الضرائب", cat: "اقتصاد", cost: 4, monthly: -0.4, desc: "+0.5% نمو و+0.6% شعبية", fx: { growth: 0.5, app: 0.6 } },
+  { id: "p12", name: "الأمن الغذائي والزراعة الذكية", cat: "مجتمع", cost: 5, monthly: 0.3, desc: "+0.8% استقرار و-0.2% تضخم", fx: { stab: 0.8, infl: -0.2 } },
+  { id: "p13", name: "قانون السياحة المفتوحة والتأشيرة الفورية", cat: "تجارة", cost: 3, monthly: 1.1, desc: "+1.1B$ دخل سياحي شهري", fx: { inf: 0.4 } },
+  { id: "p14", name: "درع الأمن السيبراني الوطني", cat: "دفاع", cost: 5, monthly: -0.4, desc: "+0.8 قوة عسكرية واستقرار", fx: { mil: 0.8, stab: 0.8 } },
+  { id: "p15", name: "منح الابتعاث الجامعي للنخبة", cat: "تعليم", cost: 4, monthly: -0.5, desc: "+0.7% شعبية و+0.6 نفوذ", fx: { app: 0.7, inf: 0.6 } },
+  { id: "p16", name: "خصخصة الشركات الخاسرة", cat: "اقتصاد", cost: 2, monthly: 1.3, desc: "+1.3B$/شهر، -0.6% شعبية", fx: { app: -0.6, growth: 0.2 } },
+  { id: "p17", name: "دعم الإسكان والتمويل العقاري", cat: "مجتمع", cost: 7, monthly: -0.9, desc: "+1.4% شعبية و+0.6% استقرار", fx: { app: 1.4, stab: 0.6 } },
+  { id: "p18", name: "التعدين الاستراتيجي للمعادن النادرة", cat: "طاقة", cost: 8, monthly: 1.6, desc: "+1.6B$/شهر و+0.7 نفوذ", fx: { inf: 0.7 } },
+  { id: "p19", name: "استقلالية البنك المركزي", cat: "اقتصاد", cost: 3, monthly: 0.2, desc: "-0.4% تضخم و+0.5% استقرار", fx: { infl: -0.4, stab: 0.5 } },
+  { id: "p20", name: "دبلوماسية القوة الناعمة والإعلام", cat: "خارجية", cost: 4, monthly: -0.4, desc: "+1.3 نفوذ سياسي شهرياً", fx: { inf: 1.3 } },
+  { id: "p21", name: "تحديث السكك الحديدية والنقل العام", cat: "بنية", cost: 6, monthly: -0.4, desc: "+0.8% شعبية و+0.3% نمو", fx: { app: 0.8, growth: 0.3 } },
+  { id: "p22", name: "المحاكم التجارية السريعة", cat: "قضاء", cost: 3, monthly: 0.4, desc: "+0.7% استقرار و+0.3% نمو", fx: { stab: 0.7, growth: 0.3 } },
+  { id: "p23", name: "احتياطي الطوارئ للوقود والغذاء", cat: "أمن", cost: 5, monthly: -0.3, desc: "+1.1% استقرار ضد الأزمات", fx: { stab: 1.1 } },
+  { id: "p24", name: "الضريبة التصاعدية على الثروات الكبرى", cat: "اقتصاد", cost: 2, monthly: 1.5, desc: "+1.5B$/شهر و+0.5% شعبية", fx: { app: 0.5, growth: -0.2 } }
+];
+
+const CABINET_ROLES = [
+  {
+    id: "finance", title: "وزير المالية والاقتصاد", icon: "💰",
+    candidates: [
+      { id: "fin_1", name: "د. طارق المنصور", skill: 89, loyalty: 84, salary: 0.4, perk: "+12% إيرادات ضريبية واستقرار العملة", bonus: { revMult: 0.12, inflationMod: -0.2 } },
+      { id: "fin_2", name: "سارة العبدالله", skill: 84, loyalty: 91, salary: 0.3, perk: "+0.4% نمو اقتصادي وجذب الاستثمار", bonus: { growthMod: 0.4, revMult: 0.06 } },
+      { id: "fin_3", name: "فهد الشايع", skill: 76, loyalty: 96, salary: 0.2, perk: "خفض الهدر الحكومي بنسبة 10%", bonus: { expMult: -0.10 } }
+    ]
+  },
+  {
+    id: "defense", title: "وزير الدفاع والأمن القومي", icon: "🎖️",
+    candidates: [
+      { id: "def_1", name: "الفريق أول خالد الحربي", skill: 92, loyalty: 88, salary: 0.4, perk: "+1.2 قوة عسكرية شهرياً وردع مرتفع", bonus: { milMonthly: 1.2, stabMonthly: 0.5 } },
+      { id: "def_2", name: "اللواء ماجد الدوسري", skill: 85, loyalty: 93, salary: 0.3, perk: "تقليص تكلفة صيانة الجيش 15%", bonus: { expMult: -0.08, milMonthly: 0.6 } },
+      { id: "def_3", name: "د. ريم القحطاني", skill: 82, loyalty: 90, salary: 0.3, perk: "تفوق سيبراني واستخباراتي (+1.2 نفوذ)", bonus: { infMonthly: 1.2, stabMonthly: 0.5 } }
+    ]
+  },
+  {
+    id: "interior", title: "وزير الداخلية والعدل", icon: "⚖️",
+    candidates: [
+      { id: "int_1", name: "المستشار ناصر السالم", skill: 88, loyalty: 90, salary: 0.3, perk: "+1.3% استقرار داخلي شهرياً", bonus: { stabMonthly: 1.3 } },
+      { id: "int_2", name: "د. ليلى الخطيب", skill: 86, loyalty: 85, salary: 0.3, perk: "+0.9% شعبية و+0.6% استقرار شهرياً", bonus: { appMonthly: 0.9, stabMonthly: 0.6 } },
+      { id: "int_3", name: "عمر الزهراني", skill: 80, loyalty: 97, salary: 0.2, perk: "حماية كاملة من الفضائح الوزارية", bonus: { stabMonthly: 0.8 } }
+    ]
+  },
+  {
+    id: "foreign", title: "وزير الخارجية والدبلوماسية", icon: "🌐",
+    candidates: [
+      { id: "for_1", name: "السفير فيصل الراشد", skill: 91, loyalty: 86, salary: 0.4, perk: "+1.6 نفوذ سياسي وتحسن العلاقات", bonus: { infMonthly: 1.6, diploBonus: 1 } },
+      { id: "for_2", name: "د. نورة الفهد", skill: 87, loyalty: 92, salary: 0.3, perk: "+8% عوائد التجارة الدولية", bonus: { revMult: 0.08, infMonthly: 0.8 } },
+      { id: "for_3", name: "زياد البركات", skill: 80, loyalty: 94, salary: 0.2, perk: "تخفيف التوترات والأزمات الحدودية", bonus: { stabMonthly: 0.6, infMonthly: 0.6 } }
+    ]
+  },
+  {
+    id: "health", title: "وزير الصحة والتعليم", icon: "🏥",
+    candidates: [
+      { id: "hea_1", name: "د. هدى البدر", skill: 90, loyalty: 89, salary: 0.3, perk: "+1.3% شعبية شهرياً ورضا مجتمعي", bonus: { appMonthly: 1.3 } },
+      { id: "hea_2", name: "أ.د. سامي الجابر", skill: 86, loyalty: 87, salary: 0.3, perk: "+0.35% نمو اقتصادي عبر تأهيل الكوادر", bonus: { growthMod: 0.35, appMonthly: 0.6 } },
+      { id: "hea_3", name: "د. منى العتيبي", skill: 81, loyalty: 95, salary: 0.2, perk: "رفع كفاءة المستشفيات والمدارس", bonus: { appMonthly: 0.9, stabMonthly: 0.4 } }
+    ]
+  },
+  {
+    id: "energy", title: "وزير الطاقة والتقنية", icon: "⚡",
+    candidates: [
+      { id: "ene_1", name: "م. بندر السديري", skill: 93, loyalty: 88, salary: 0.4, perk: "+10% إيرادات الطاقة والتقنية", bonus: { revMult: 0.10, growthMod: 0.3 } },
+      { id: "ene_2", name: "د. دانة الماجد", skill: 88, loyalty: 91, salary: 0.3, perk: "تسريع إنجاز المشاريع القومية والدولية", bonus: { projSpeed: 1, infMonthly: 0.5 } },
+      { id: "ene_3", name: "م. كمال النجار", skill: 82, loyalty: 93, salary: 0.2, perk: "خفض تكلفة الطاقة والتضخم", bonus: { inflationMod: -0.3, revMult: 0.05 } }
+    ]
+  }
+];
+
+const NUCLEAR_STAGES = [
+  { stage: 1, title: "الأبحاث النووية السلمية", cost: 10, desc: "تأسيس مفاعلات الأبحاث وتدريب الفيزيائيين النوويين." },
+  { stage: 2, title: "تخصيب اليورانيوم المنخفض (5%)", cost: 14, desc: "بناء سلسلة أجهزة الطرد المركزي لإنتاج الوقود النووي." },
+  { stage: 3, title: "التخصيب عالي النقاء (90%)", cost: 18, desc: "الوصول إلى المادة الانشطارية المخصصة للردع الاستراتيجي." },
+  { stage: 4, title: "تصميم وتصنيع الرأس النووي", cost: 22, desc: "تصغير الرأس الانشطاري لتركيبه على المنصات الصاروخية." },
+  { stage: 5, title: "الصواريخ الباليستية العابرة للقارات", cost: 26, desc: "مدى يتجاوز 10,000 كم مع رؤوس متعددة التوجيه." },
+  { stage: 6, title: "الغواصات النووية والردع الكامل", cost: 32, desc: "قدرة الضربة الثانية من أعماق المحيطات وردع لا يُقهر." }
+];
+
+// 40 وساماً وإنجازاً
+const ACHIEVEMENTS_LIST = [
+  { id: "a1", title: "الخزينة الذهبية", desc: "الوصول بالخزينة إلى $250B", check: s => s.treasury >= 250 },
+  { id: "a2", title: "الإمبراطورية المالية", desc: "الوصول بالخزينة إلى $600B", check: s => s.treasury >= 600 },
+  { id: "a3", title: "معشوق الجماهير", desc: "شعبية 88% أو أكثر", check: s => s.approval >= 88 },
+  { id: "a4", title: "الإجماع الشعبي", desc: "شعبية 96% أو أكثر", check: s => s.approval >= 96 },
+  { id: "a5", title: "حصن الاستقرار", desc: "استقرار داخلي 92%", check: s => s.stability >= 92 },
+  { id: "a6", title: "القوة العظمى", desc: "قوة عسكرية 96 نقطة", check: s => s.military >= 96 },
+  { id: "a7", title: "مهندس التحالفات", desc: "نفوذ دولي 92 نقطة", check: s => s.influence >= 92 },
+  { id: "a8", title: "الولاية الثانية", desc: "الفوز بانتخابات الولاية الثانية", check: s => s.term >= 2 },
+  { id: "a9", title: "الزعيم التاريخي", desc: "الفوز بالولاية الثالثة", check: s => s.term >= 3 },
+  { id: "a10", title: "عقد في الحكم", desc: "إكمال 10 سنوات (120 شهراً)", check: s => s.totalMonths >= 120 },
+  { id: "a11", title: "باني النهضة", desc: "إنجاز 3 مشاريع قومية", check: s => Object.values(s.projects).filter(p => p.completed).length >= 3 },
+  { id: "a12", title: "معجزة البناء", desc: "إنجاز 8 مشاريع قومية", check: s => Object.values(s.projects).filter(p => p.completed).length >= 8 },
+  { id: "a13", title: "المشرّع الإصلاحي", desc: "تفعيل 8 قوانين وطنية", check: s => s.activePolicies.length >= 8 },
+  { id: "a14", title: "الدستور الذهبي", desc: "تفعيل 16 قانوناً وطنياً", check: s => s.activePolicies.length >= 16 },
+  { id: "a15", title: "سيد الحرب", desc: "الانتصار في أول حرب", check: s => s.warsWon >= 1 },
+  { id: "a16", title: "الفاتح الإمبراطوري", desc: "الانتصار في 4 حروب", check: s => s.warsWon >= 4 },
+  { id: "a17", title: "النادي النووي", desc: "امتلاك أول رأس نووي", check: s => s.nuclear.warheads >= 1 },
+  { id: "a18", title: "الردع المطلق", desc: "إتمام مراحل النووي الست", check: s => s.nuclear.stage >= 6 },
+  { id: "a19", title: "قائد المشاريع القارية", desc: "إكمال مشروع دولي مشترك", check: s => Object.values(s.intlProjects).filter(p => p.completed).length >= 1 },
+  { id: "a20", title: "مهندس التكامل الدولي", desc: "إكمال 4 مشاريع دولية مشتركة", check: s => Object.values(s.intlProjects).filter(p => p.completed).length >= 4 },
+  { id: "a21", title: "إمبراطورية الوصاية", desc: "إخضاع دولتين للوصاية", check: s => s.vassals.length >= 2 },
+  { id: "a22", title: "سيد الظل", desc: "رفع المخابرات إلى 90", check: s => s.intel >= 90 },
+  { id: "a23", title: "احتياطي الذهب", desc: "امتلاك 500 طن ذهب", check: s => s.goldReserve >= 500 },
+  { id: "a24", title: "خزائن السبائك", desc: "امتلاك 1,000 طن ذهب", check: s => s.goldReserve >= 1000 },
+  { id: "a25", title: "حاسم الأزمات", desc: "اتخاذ 30 قراراً رئاسياً", check: s => s.decisionsCount >= 30 },
+  { id: "a26", title: "الحكيم المخضرم", desc: "اتخاذ 80 قراراً رئاسياً", check: s => s.decisionsCount >= 80 },
+  { id: "a27", title: "مستثمر البورصة", desc: "محفظة أسهم بقيمة $50B+", check: s => getStockPortfolioValue(s) >= 50 },
+  { id: "a28", title: "حوت الأسواق العالمية", desc: "محفظة أسهم بقيمة $150B+", check: s => getStockPortfolioValue(s) >= 150 },
+  { id: "a29", title: "رائد الفضاء", desc: "إطلاق 3 برامج فضائية", check: s => s.spaceUnlocked.length >= 3 },
+  { id: "a30", title: "سيد المدار والقمر", desc: "إتمام جميع برامج الفضاء الستة", check: s => s.spaceUnlocked.length >= 6 },
+  { id: "a31", title: "العصر الذهبي للعلم", desc: "اكتشاف 10 تقنيات في الشجرة", check: s => s.techUnlocked.length >= 10 },
+  { id: "a32", title: "حضارة المستقبل", desc: "اكتشاف 25 تقنية في الشجرة", check: s => s.techUnlocked.length >= 25 },
+  { id: "a33", title: "مقعد الفيتو الدائم", desc: "الحصول على مقعد الفيتو بمجلس الأمن", check: s => s.hasVeto },
+  { id: "a34", title: "العملة الرقمية", desc: "إطلاق العملة الرقمية الوطنية CBDC", check: s => s.cbdcLaunched },
+  { id: "a35", title: "دولة بلا ديون", desc: "تصفير الدين العام السيادي", check: s => s.publicDebt <= 0 },
+  { id: "a36", title: "التصنيف الأعلى AAA", desc: "الحصول على تصنيف AAA", check: s => s.creditRating === "AAA" },
+  { id: "a37", title: "نزاهة الحكم", desc: "خفض الفساد إلى 5% أو أقل", check: s => s.corruption <= 5 },
+  { id: "a38", title: "وحدة الأقاليم", desc: "رفع ولاء جميع الأقاليم فوق 85%", check: s => s.regions.every(r => r.loyalty >= 85) },
+  { id: "a39", title: "التحالف العالمي", desc: "توقيع 4 تحالفات عسكرية", check: s => s.relations.filter(r => r.pact).length >= 4 },
+  { id: "a40", title: "الأسطورة الخالدة", desc: "جمع 25 وساماً رئاسياً", check: s => s.unlockedAchievements.length >= 25 }
+];
+
+const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const SLOT_PREFIX = "supreme_sovereignty_legend_slot_";
+const META_KEY = "supreme_sovereignty_legend_meta";
+let currentSlot = 1;
+let state = null;
+let memoryFallbackStore = {};
+
+/* ============================================================================
+   4. نظام الحفظ المقاوم للأخطاء (Bulletproof Save System + 6 Slots + AutoBackup)
+   ============================================================================ */
+function storageSet(key, val) {
+  memoryFallbackStore[key] = val;
+  try { localStorage.setItem(key, val); } catch (e) {}
+}
+
+function storageGet(key) {
+  try {
+    const v = localStorage.getItem(key);
+    if (v !== null) return v;
+  } catch (e) {}
+  return memoryFallbackStore[key] || null;
+}
+
+function updateSaveIndicator(text = "✓ محفوظ تلقائياً") {
+  const el = document.getElementById("liveSaveStatus");
+  if (!el) return;
+  const now = new Date();
+  const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  el.textContent = `${text} (${timeStr})`;
+}
+
+function saveGame(isManual = false) {
+  if (!state) return;
+  state.lastSavedAt = Date.now();
+  const serialized = JSON.stringify(state);
+  storageSet(SLOT_PREFIX + currentSlot, serialized);
+  // حفظ نسخة احتياطية تلقائية في الخانة 6 كل 3 أشهر
+  if (state.totalMonths % 3 === 0 && currentSlot !== 6) {
+    storageSet(SLOT_PREFIX + "6", serialized);
+  }
+  storageSet(META_KEY, JSON.stringify({ lastSlot: currentSlot, updatedAt: Date.now() }));
+  updateSaveIndicator(isManual ? "✓ تم الحفظ يدوياً" : "✓ محفوظ تلقائياً");
+}
+
+function manualSaveNow() {
+  saveGame(true);
+  playTone(720, 0.1, "triangle");
+  showToast(`💾 تم حفظ تقدمك بنجاح في الخانة #${currentSlot}!`);
+  if (document.getElementById("view-saves").classList.contains("active")) {
+    renderSavesView();
+  }
+}
+
+function loadGameFromSlot(slot) {
+  const raw = storageGet(SLOT_PREFIX + slot);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.countryId) return parsed;
+    } catch (e) {}
+  }
+  return null;
+}
+
+function hasAnySavedGame() {
+  for (let i = 1; i <= 6; i++) {
+    if (loadGameFromSlot(i)) return true;
+  }
+  return false;
+}
+
+function openWelcomeResumeModal() {
+  const body = document.getElementById("welcomeResumeBody");
+  const saved = loadGameFromSlot(currentSlot) || [1,2,3,4,5,6].map(loadGameFromSlot).find(Boolean);
+
+  if (saved) {
+    const c = getCountry(saved.countryId);
+    const y = Math.floor((saved.totalMonths - 1) / 12) + 1;
+    const m = MONTHS_AR[(saved.totalMonths - 1) % 12];
+    body.innerHTML = `
+      <div class="card" style="text-align:right;border-color:var(--border-strong);margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          ${renderCountryEmblemSvg(c)}
+          <div>
+            <span class="badge badge-green" style="margin-bottom:4px;">حفظ جاهز للمتابعة • خانة #${currentSlot}</span>
+            <h3 style="font-size:17px;color:#fff;">${c.name}</h3>
+            <div style="font-size:12px;color:var(--gold-light);">${m} • السنة ${y} • الولاية ${saved.term}</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="kpi-box"><span>الخزينة</span><strong class="val-gold">$${saved.treasury.toFixed(1)}B</strong></div>
+          <div class="kpi-box"><span>الشعبية</span><strong class="val-green">${saved.approval}%</strong></div>
+          <div class="kpi-box"><span>القوة العسكرية</span><strong class="val-red">${saved.military}</strong></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button class="btn btn-gold btn-block" onclick="closeModal('welcomeResumeModal');showToast('أهلاً بعودتك فخامة الرئيس!');">▶ متابعة الحكم من حيث توقفت</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-dark" style="flex:1;" onclick="closeModal('welcomeResumeModal');openCountryModal();">🌍 بدء حملة جديدة</button>
+          <button class="btn btn-dark" style="flex:1;" onclick="closeModal('welcomeResumeModal');switchView('saves');">📂 إدارة الخانات (6)</button>
+        </div>
+      </div>
+    `;
+  } else {
+    body.innerHTML = `
+      <p style="font-size:13.5px;color:#cbd5e1;margin-bottom:14px;">ابدأ مسيرتك الرئاسية واختر دولتك لقيادتها نحو القمة العالمية.</p>
+      <button class="btn btn-gold btn-block" onclick="closeModal('welcomeResumeModal');openCountryModal();">🌍 اختيار الدولة وبدء الحكم</button>
+    `;
+  }
+  document.getElementById("welcomeResumeModal").classList.add("open");
+}
+
+/* ============================================================================
+   5. تهيئة الحالة (State)
+   ============================================================================ */
+function createInitialState(countryId = "sa", challengeId = "ch_none") {
+  const c = COUNTRIES_DATA.find(x => x.id === countryId) || COUNTRIES_DATA[0];
+  const initialCabinet = {};
+  CABINET_ROLES.forEach(role => { initialCabinet[role.id] = role.candidates[0].id; });
+
+  const regNames = c.regions || ["إقليم العاصمة", "الإقليم الشمالي", "الإقليم الجنوبي", "الإقليم الشرقي", "الإقليم الغربي", "الإقليم الساحلي"];
+  const regions = regNames.map((name, idx) => ({
+    id: "reg_" + idx,
+    name,
+    loyalty: clamp(c.stability + (idx === 0 ? 6 : (idx % 2 === 0 ? -3 : 2)), 35, 95),
+    prosperity: clamp(65 + (idx === 0 ? 12 : -idx * 2), 40, 95),
+    risk: clamp(18 + idx * 3, 5, 55)
+  }));
+
+  const stocks = {};
+  STOCKS_DATA.forEach(s => {
+    stocks[s.id] = { price: s.price, prevPrice: s.price, shares: 0 };
+  });
+
+  const st = {
+    countryId: c.id,
+    challengeId,
+    totalMonths: 1,
+    term: 1,
+    monthsToElection: 48,
+    treasury: challengeId === "ch_depression" ? 12 : c.treasury,
+    gdp: c.gdp,
+    approval: c.approval,
+    stability: challengeId === "ch_brink" ? Math.max(40, c.stability - 15) : c.stability,
+    military: c.military,
+    influence: c.influence,
+    intel: c.intel,
+    tech: 12,
+    inflation: challengeId === "ch_depression" ? 11.2 : 2.4,
+    growth: challengeId === "ch_depression" ? -1.4 : 3.7,
+    interestRate: 4.5,
+    goldReserve: 320,
+    publicDebt: challengeId === "ch_depression" ? Math.round(c.gdp * 0.45) : Math.round(c.gdp * 0.08),
+    creditRating: challengeId === "ch_depression" ? "BB" : "AA+",
+    cbdcLaunched: false,
+    hasVeto: false,
+    tariffRate: 10,
+    emergencyActive: false,
+    corruption: 18,
+    armyLoyalty: 88,
+    tycoonLoyalty: 82,
+    demographics: {
+      youth: clamp(c.approval - 3, 20, 95),
+      workers: clamp(c.approval + 2, 20, 95),
+      military: clamp(c.military + 4, 20, 98),
+      business: clamp(c.stability + 3, 20, 95),
+      elites: clamp(c.influence, 20, 95)
+    },
+    resources: { ...c.res },
+    arsenal: {
+      infantry: Math.round(c.military * 2400),
+      tanks: Math.round(c.military * 28),
+      aircraft: Math.round(c.military * 5.5),
+      navy: Math.round(c.military * 1.4),
+      missiles: Math.round(c.military * 4.2)
+    },
+    nuclear: { stage: 0, progress: 0, warheads: 0, stealth: 85, suspicion: 0 },
+    spaceUnlocked: [],
+    techUnlocked: ["t1"],
+    stocks,
+    regions,
+    activeWars: [],
+    vassals: [],
+    warsWon: 0,
+    budget: { incomeTax: 18, corpTax: 20, subsidies: 35, defenseSpend: 32, welfareSpend: 40 },
+    cabinet: initialCabinet,
+    activePolicies: ["p1", "p9"],
+    projects: {},
+    intlProjects: {},
+    relations: [
+      { id: "rel_us", name: "الولايات المتحدة", score: challengeId === "ch_brink" ? 38 : 62, pact: false, trade: false, milPower: 98 },
+      { id: "rel_cn", name: "جمهورية الصين", score: 66, pact: false, trade: true, milPower: 93 },
+      { id: "rel_eu", name: "الاتحاد الأوروبي", score: 61, pact: false, trade: false, milPower: 84 },
+      { id: "rel_ru", name: "الاتحاد الروسي", score: challengeId === "ch_brink" ? 35 : 57, pact: false, trade: false, milPower: 92 },
+      { id: "rel_arab", name: "التكتل العربي والخليجي", score: 76, pact: true, trade: true, milPower: 82 },
+      { id: "rel_asia", name: "نمور آسيا واليابان", score: 66, pact: false, trade: false, milPower: 78 }
+    ],
+    usedScenarioKeys: [],
+    currentScenario: null,
+    decisionsCount: 0,
+    unlockedAchievements: [],
+    history: [{ approval: c.approval, stability: c.stability, military: c.military }],
+    timeline: [{ date: "يناير • السنة 1", text: `أداء اليمين الدستورية وتولّي قيادة ${c.name}.` }]
+  };
+
+  st.currentScenario = buildDynamicScenario(st);
+  return st;
+}
+
+/* ============================================================================
+   6. محرك السيناريوهات (+4,800 سيناريو)
+   ============================================================================ */
+function buildDynamicScenario(st) {
+  const c = getCountry(st.countryId);
+  let domainPool = [...SCENARIO_BLUEPRINTS];
+  if (st.activeWars.length > 0) domainPool.push(SCENARIO_BLUEPRINTS[1], SCENARIO_BLUEPRINTS[1]);
+  if (st.nuclear.stage > 0) domainPool.push(SCENARIO_BLUEPRINTS[2]);
+  if (st.treasury < 30) domainPool.push(SCENARIO_BLUEPRINTS[0], SCENARIO_BLUEPRINTS[0]);
+
+  let picked = null;
+  let uniqueKey = "";
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const bp = domainPool[Math.floor(Math.random() * domainPool.length)];
+    const sIdx = Math.floor(Math.random() * bp.subjects.length);
+    const cIdx = Math.floor(Math.random() * bp.contexts.length);
+    uniqueKey = `${bp.domain}_${sIdx}_${cIdx}_${st.countryId}_${st.term}`;
+    if (!st.usedScenarioKeys.includes(uniqueKey)) {
+      picked = { bp, subj: bp.subjects[sIdx], ctx: bp.contexts[cIdx], key: uniqueKey };
+      break;
+    }
+  }
+  if (!picked) {
+    const bp = SCENARIO_BLUEPRINTS[Math.floor(Math.random() * SCENARIO_BLUEPRINTS.length)];
+    picked = { bp, subj: bp.subjects[0], ctx: bp.contexts[0], key: `${bp.domain}_${Date.now()}` };
+  }
+
+  const domMeta = SCENARIO_DOMAINS.find(d => d.id === picked.bp.domain);
+  const yearNum = Math.floor((st.totalMonths - 1) / 12) + 1;
+  const monthName = MONTHS_AR[(st.totalMonths - 1) % 12];
+
+  return {
+    key: picked.key,
+    domainName: `${domMeta.icon} ${domMeta.name}`,
+    title: `ملف ${picked.subj.name} — ${c.name}`,
+    desc: `في ${monthName} (السنة ${yearNum})، تفيد التقارير أن ${picked.subj.name} ${picked.subj.detail}، وذلك ${picked.ctx} ما هو قراركم السيادي؟`,
+    choices: picked.bp.buildChoices(picked.subj)
+  };
+}
+
+/* ============================================================================
+   7. الحسابات الاقتصادية والتقدم الشهري
+   ============================================================================ */
+function getCountry(id) { return COUNTRIES_DATA.find(c => c.id === id) || COUNTRIES_DATA[0]; }
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+function getStockPortfolioValue(st) {
+  if (!st || !st.stocks) return 0;
+  return +Object.values(st.stocks).reduce((acc, s) => acc + (s.shares * s.price) / 100, 0).toFixed(2);
+}
+
+function getCabinetModifiers(st) {
+  const mods = { revMult: 0, expMult: 0, growthMod: 0, inflationMod: 0, milMonthly: 0, stabMonthly: 0, appMonthly: 0, infMonthly: 0, projSpeed: 0, salaryTotal: 0 };
+  CABINET_ROLES.forEach(role => {
+    const cand = role.candidates.find(x => x.id === st.cabinet[role.id]);
+    if (cand) {
+      mods.salaryTotal += cand.salary;
+      Object.keys(cand.bonus).forEach(k => { mods[k] = (mods[k] || 0) + cand.bonus[k]; });
+    }
+  });
+  return mods;
+}
+
+function calculateMonthlyEconomy(st) {
+  const c = getCountry(st.countryId);
+  const cab = getCabinetModifiers(st);
+
+  const gdpFactor = Math.max(4.5, Math.sqrt(c.gdp) * 0.44);
+  const taxIncome = gdpFactor * ((st.budget.incomeTax * 0.023) + (st.budget.corpTax * 0.026));
+  const tariffIncome = gdpFactor * (st.tariffRate * 0.008);
+
+  let policyNet = 0, policyRevBoost = 0;
+  st.activePolicies.forEach(pid => {
+    const p = POLICIES_DATA.find(x => x.id === pid);
+    if (p) { policyNet += p.monthly; if (p.fx.rev) policyRevBoost += p.fx.rev; }
+  });
+
+  let projectIncome = 0;
+  Object.keys(st.projects).forEach(id => { if (st.projects[id]?.completed) projectIncome += MEGA_PROJECTS.find(m => m.id === id)?.monthlyGain || 0; });
+  Object.keys(st.intlProjects).forEach(id => { if (st.intlProjects[id]?.completed) projectIncome += INTL_PROJECTS.find(m => m.id === id)?.monthlyGain || 0; });
+  st.spaceUnlocked.forEach(id => { projectIncome += SPACE_PROGRAMS.find(x => x.id === id)?.fx.monthly || 0; });
+  st.techUnlocked.forEach(id => { projectIncome += TECH_TREE.find(x => x.id === id)?.fx.monthly || 0; });
+
+  const stockDividends = +(getStockPortfolioValue(st) * 0.015).toFixed(2);
+  const tradeIncome = st.relations.filter(r => r.trade).length * 1.15;
+  const vassalTribute = st.vassals.reduce((acc, v) => acc + v.tribute, 0);
+  const resourceExports = ((st.resources.oil + st.resources.gas + st.resources.minerals) / 300) * 3.8;
+  const cbdcBonus = st.cbdcLaunched ? 1.4 : 0;
+
+  const grossRevenue = (taxIncome + tariffIncome + projectIncome + stockDividends + tradeIncome + vassalTribute + resourceExports + cbdcBonus + Math.max(0, policyNet)) * (1 + cab.revMult + policyRevBoost);
+
+  const subCost = gdpFactor * (st.budget.subsidies * 0.014);
+  const defCost = gdpFactor * (st.budget.defenseSpend * 0.013);
+  const welCost = gdpFactor * (st.budget.welfareSpend * 0.015);
+  const policyCost = Math.abs(Math.min(0, policyNet));
+  const debtInterest = +(st.publicDebt * (st.interestRate / 1200)).toFixed(2);
+  const warUpkeep = st.activeWars.reduce((acc, w) => acc + w.monthlyCost, 0);
+  const nukeUpkeep = st.nuclear.stage * 0.45 + st.nuclear.warheads * 0.15;
+
+  const grossExpense = (subCost + defCost + welCost + policyCost + debtInterest + warUpkeep + nukeUpkeep + cab.salaryTotal) * Math.max(0.7, 1 + cab.expMult);
+  const net = +(grossRevenue - grossExpense).toFixed(2);
+
+  return { revenue: +grossRevenue.toFixed(2), expense: +grossExpense.toFixed(2), net };
+}
+
+function applyEffects(effects) {
+  if (effects.treasury) state.treasury = +(state.treasury + effects.treasury).toFixed(2);
+  if (effects.approval) state.approval = clamp(Math.round(state.approval + effects.approval), 0, 100);
+  if (effects.stability) state.stability = clamp(Math.round(state.stability + effects.stability), 0, 100);
+  if (effects.military) state.military = clamp(Math.round(state.military + effects.military), 10, 100);
+  if (effects.influence) state.influence = clamp(Math.round(state.influence + effects.influence), 0, 100);
+  if (effects.intel) state.intel = clamp(Math.round(state.intel + effects.intel), 10, 100);
+  if (effects.tech) state.tech = clamp(Math.round(state.tech + effects.tech), 0, 200);
+  if (effects.growth) state.growth = +clamp(state.growth + effects.growth, -4, 14).toFixed(1);
+  if (effects.inflation) state.inflation = +clamp(state.inflation + effects.inflation, 0.3, 25).toFixed(1);
+  if (effects.corruption) state.corruption = clamp(state.corruption + effects.corruption, 0, 100);
+  if (effects.nukeProg && state.nuclear.stage > 0) state.nuclear.progress = clamp(state.nuclear.progress + effects.nukeProg, 0, 100);
+  if (effects.nukeSuspicion) state.nuclear.suspicion = clamp(state.nuclear.suspicion + effects.nukeSuspicion, 0, 100);
+  if (effects.nukeStealth) state.nuclear.stealth = clamp(state.nuclear.stealth + effects.nukeStealth, 0, 100);
+  if (effects.arsenalBoost) {
+    state.arsenal.tanks += effects.arsenalBoost * 8;
+    state.arsenal.aircraft += effects.arsenalBoost * 2;
+    state.arsenal.missiles += effects.arsenalBoost * 3;
+  }
+  if (effects.resBoost) Object.keys(state.resources).forEach(k => { state.resources[k] = clamp(state.resources[k] + effects.resBoost, 0, 100); });
+  if (effects.resWater) state.resources.water = clamp(state.resources.water + effects.resWater, 0, 100);
+  if (effects.resFood) state.resources.food = clamp(state.resources.food + effects.resFood, 0, 100);
+  if (effects.resMin) state.resources.minerals = clamp(state.resources.minerals + effects.resMin, 0, 100);
+  if (effects.regionBoost) state.regions.forEach(r => { r.loyalty = clamp(r.loyalty + effects.regionBoost, 0, 100); r.risk = clamp(r.risk - 4, 0, 100); });
+}
+
+function resolveScenarioChoice(idx) {
+  if (!state.currentScenario) return;
+  const choice = state.currentScenario.choices[idx];
+  if (!choice) return;
+
+  playTone(580, 0.1, "triangle");
+  applyEffects(choice.effects);
+  state.usedScenarioKeys.push(state.currentScenario.key);
+  if (state.usedScenarioKeys.length > 2000) state.usedScenarioKeys.shift();
+  state.decisionsCount += 1;
+
+  const y = Math.floor((state.totalMonths - 1) / 12) + 1;
+  const m = MONTHS_AR[(state.totalMonths - 1) % 12];
+  addTimeline(`${m} (السنة ${y}): ${choice.label}`);
+
+  const consCard = document.getElementById("lastConsequenceCard");
+  consCard.style.display = "block";
+  document.getElementById("lastConsequenceText").textContent = choice.report;
+
+  state.currentScenario = null;
+  checkAchievements();
+  saveGame();
+  renderAll();
+  showToast("تم تنفيذ القرار الرئاسي وحفظ التقدم تلقائياً.");
+}
+
+function generateImmediateScenario() {
+  if (state.currentScenario && state.influence < 4) return showToast("تحتاج إلى 4 نقاط نفوذ لاستدعاء ملف إضافي.");
+  if (state.currentScenario) state.influence = Math.max(0, state.influence - 4);
+  playTone(640, 0.08);
+  state.currentScenario = buildDynamicScenario(state);
+  saveGame();
+  renderAll();
+  showToast("وصل ملف طارئ جديد إلى غرفة القرارات.");
+}
+
+function advanceMonths(count = 1) {
+  for (let step = 0; step < count; step++) {
+    processSingleMonth();
+    if (state.monthsToElection <= 0) break;
+  }
+  playTone(520, 0.09, "sine");
+  saveGame();
+  renderAll();
+  const y = Math.floor((state.totalMonths - 1) / 12) + 1;
+  const m = MONTHS_AR[(state.totalMonths - 1) % 12];
+  showToast(`تقدمت البلاد إلى ${m} — السنة ${y} (تم الحفظ تلقائياً)`);
+}
+
+function processSingleMonth() {
+  const eco = calculateMonthlyEconomy(state);
+  const cab = getCabinetModifiers(state);
+
+  state.treasury = +(state.treasury + eco.net).toFixed(2);
+  state.totalMonths += 1;
+  state.monthsToElection -= 1;
+
+  let appDelta = cab.appMonthly + ((state.budget.subsidies - 35) * 0.04) + ((state.budget.welfareSpend - 40) * 0.04) - ((state.budget.incomeTax - 18) * 0.06);
+  let stabDelta = cab.stabMonthly + ((state.budget.defenseSpend - 32) * 0.03) + (state.emergencyActive ? 0.8 : 0);
+  let milDelta = cab.milMonthly + ((state.budget.defenseSpend - 32) * 0.04);
+  let infDelta = cab.infMonthly;
+  let growthDelta = cab.growthMod * 0.12 - ((state.budget.corpTax - 20) * 0.02) - ((state.interestRate - 4.5) * 0.08);
+  let inflDelta = cab.inflationMod * 0.1 + ((state.budget.subsidies - 35) * 0.015) - ((state.interestRate - 4.5) * 0.12);
+
+  state.activePolicies.forEach(pid => {
+    const p = POLICIES_DATA.find(x => x.id === pid);
+    if (p && p.fx) {
+      if (p.fx.app) appDelta += p.fx.app;
+      if (p.fx.stab) stabDelta += p.fx.stab;
+      if (p.fx.mil) milDelta += p.fx.mil;
+      if (p.fx.inf) infDelta += p.fx.inf;
+      if (p.fx.growth) growthDelta += p.fx.growth * 0.1;
+      if (p.fx.infl) inflDelta += p.fx.infl * 0.15;
+    }
+  });
+
+  if (state.treasury < 0) { appDelta -= 2.2; stabDelta -= 1.8; state.creditRating = "BBB-"; }
+  else if (state.treasury > 150 && state.publicDebt < state.gdp * 0.15) { state.creditRating = "AAA"; }
+  else { state.creditRating = "AA+"; }
+
+  state.approval = clamp(Math.round(state.approval + appDelta), 2, 100);
+  state.stability = clamp(Math.round(state.stability + stabDelta), 2, 100);
+  state.military = clamp(Math.round(state.military + milDelta), 10, 100);
+  state.influence = clamp(Math.round(state.influence + infDelta), 0, 100);
+  state.growth = +clamp(state.growth + growthDelta, -3.5, 13.5).toFixed(1);
+  state.inflation = +clamp(state.inflation + inflDelta, 0.4, 24).toFixed(1);
+  state.gdp = Math.round(state.gdp * (1 + (state.growth / 1200)));
+
+  // تحديث الفئات السكانية
+  state.demographics.youth = clamp(Math.round(state.approval + (state.tech * 0.08) - 2), 10, 100);
+  state.demographics.workers = clamp(Math.round(state.approval + (state.budget.subsidies - 35) * 0.15), 10, 100);
+  state.demographics.military = clamp(Math.round(state.armyLoyalty * 0.6 + state.military * 0.4), 10, 100);
+  state.demographics.business = clamp(Math.round(state.tycoonLoyalty * 0.5 + (45 - state.budget.corpTax) * 1.2), 10, 100);
+  state.demographics.elites = clamp(Math.round(state.influence * 0.6 + state.stability * 0.4), 10, 100);
+
+  // تحديث أسعار البورصة
+  Object.keys(state.stocks).forEach(sid => {
+    const s = state.stocks[sid];
+    s.prevPrice = s.price;
+    const pct = ((state.growth * 0.4) + (Math.random() * 10 - 4.2)) / 100;
+    s.price = Math.max(15, +(s.price * (1 + pct)).toFixed(1));
+  });
+
+  // نمو الترسانة
+  state.arsenal.infantry += Math.round(state.budget.defenseSpend * 8);
+  state.arsenal.tanks += Math.round(state.budget.defenseSpend * 0.12);
+  state.arsenal.aircraft += Math.round(state.budget.defenseSpend * 0.03);
+
+  // تقدم المشاريع
+  Object.keys(state.projects).forEach(mpId => {
+    const pr = state.projects[mpId];
+    const meta = MEGA_PROJECTS.find(m => m.id === mpId);
+    if (pr && !pr.completed && meta) {
+      pr.progress += 1 + (cab.projSpeed ? 0.5 : 0);
+      if (pr.progress >= meta.months) {
+        pr.progress = meta.months;
+        pr.completed = true;
+        applyEffects(meta.reward);
+        addTimeline(`تدشين المشروع القومي "${meta.name}"!`);
+      }
+    }
+  });
+
+  Object.keys(state.intlProjects).forEach(ipId => {
+    const pr = state.intlProjects[ipId];
+    const meta = INTL_PROJECTS.find(m => m.id === ipId);
+    if (pr && !pr.completed && meta) {
+      pr.progress += 1 + (cab.projSpeed ? 0.4 : 0);
+      if (pr.progress >= meta.months) {
+        pr.progress = meta.months;
+        pr.completed = true;
+        applyEffects(meta.reward);
+        addTimeline(`افتتاح المشروع الدولي "${meta.name}"!`);
+      }
+    }
+  });
+
+  processActiveWarsMonthly();
+  state.currentScenario = buildDynamicScenario(state);
+  state.history.push({ approval: state.approval, stability: state.stability, military: state.military });
+  if (state.history.length > 28) state.history.shift();
+  checkAchievements();
+
+  if (state.monthsToElection <= 0) triggerElection();
+}
+
+/* ============================================================================
+   8. الحروب، النووي، البورصة، الفضاء، الأقاليم، المنظمات، والحاشية
+   ============================================================================ */
+function declareNewWar() {
+  const targetId = document.getElementById("warTargetSelect").value;
+  const warType = document.getElementById("warTypeSelect").value;
+  const mobilizePct = Number(document.getElementById("warMobilizeRange").value);
+  if (!targetId) return showToast("اختر دولة مستهدفة.");
+  if (state.activeWars.some(w => w.targetId === targetId)) return showToast("هناك حرب نشطة ضد هذه الدولة!");
+
+  const target = getCountry(targetId);
+  let allySupportPower = 0;
+  const allyNames = [];
+  document.querySelectorAll(".war-ally-chk:checked").forEach(chk => {
+    const rel = state.relations.find(r => r.id === chk.value);
+    if (rel && rel.score >= 70) {
+      allySupportPower += Math.round(rel.milPower * 0.28);
+      allyNames.push(rel.name);
+      rel.score = clamp(rel.score - 6, 0, 100);
+    }
+  });
+
+  const typeLabels = { total: "حرب شاملة", air: "حملة قصف جوي", naval: "حصار بحري", proxy: "حرب بالوكالة" };
+  const yourCombatPower = Math.round((state.military * (mobilizePct / 100) * 1.15) + allySupportPower);
+  const monthlyCost = +((mobilizePct / 100) * (warType === "total" ? 5.5 : 3.2)).toFixed(2);
+
+  state.activeWars.push({
+    id: "war_" + Date.now(), targetId: target.id, targetName: target.name, warType,
+    warTypeLabel: typeLabels[warType], mobilizePct, allies: allyNames, allyBonus: allySupportPower,
+    yourPower: yourCombatPower, enemyPower: target.military, control: 50, months: 0, monthlyCost, prisoners: 0
+  });
+
+  playTone(220, 0.2, "sawtooth");
+  addTimeline(`إعلان ${typeLabels[warType]} ضد ${target.name}${allyNames.length ? ` بمشاركة (${allyNames.join("، ")})` : ""}.`);
+  saveGame(); renderAll();
+  showToast(`⚔️ اندلعت ${typeLabels[warType]} ضد ${target.name}!`);
+}
+
+function processActiveWarsMonthly() {
+  state.activeWars.forEach(war => {
+    war.months += 1;
+    const adv = (war.yourPower - war.enemyPower) * 0.35 + (Math.random() * 14 - 5);
+    war.control = clamp(Math.round(war.control + adv), 0, 100);
+    war.prisoners += Math.max(0, Math.round(adv * 45));
+  });
+}
+
+function warTacticalAction(warId, action) {
+  const war = state.activeWars.find(w => w.id === warId);
+  if (!war) return;
+  if (action === "surge") {
+    if (state.treasury < 6) return showToast("تحتاج إلى $6B.");
+    state.treasury = +(state.treasury - 6).toFixed(2);
+    war.control = clamp(war.control + Math.max(7, Math.round(14 + (state.military - war.enemyPower) * 0.2)), 0, 100);
+    showToast(`🔥 هجوم كاسح! السيطرة الميدانية: ${war.control}%.`);
+  } else if (action === "airstrike") {
+    if (state.treasury < 4) return showToast("تحتاج إلى $4B.");
+    state.treasury = +(state.treasury - 4).toFixed(2);
+    war.enemyPower = Math.max(20, war.enemyPower - 7);
+    war.control = clamp(war.control + 8, 0, 100);
+    showToast(`🚀 قصف جوي ناجح! قوة العدو: ${war.enemyPower}.`);
+  } else if (action === "callAlly") {
+    const readyAlly = state.relations.find(r => r.pact && r.score >= 65 && !war.allies.includes(r.name));
+    if (!readyAlly) return showToast("لا يوجد حليف إضافي متاح بعلاقة 65%+.");
+    readyAlly.score = clamp(readyAlly.score - 8, 0, 100);
+    war.allies.push(readyAlly.name);
+    war.yourPower += Math.round(readyAlly.milPower * 0.25);
+    war.control = clamp(war.control + 9, 0, 100);
+    showToast(`🤝 انضم ${readyAlly.name} إلى الجبهة!`);
+  } else if (action === "nukeStrike") {
+    if (state.nuclear.warheads < 1) return showToast("لا تمتلك رؤوساً نووية.");
+    state.nuclear.warheads -= 1;
+    war.control = 100;
+    state.influence = clamp(state.influence - 25, 0, 100);
+    addTimeline(`☢️ ضربة نووية تكتيكية حاسمة ضد ${war.targetName}!`);
+    showToast("☢️ ضربة نووية حاسمة!");
+  }
+  saveGame(); renderAll();
+}
+
+function concludeWar(warId, outcomeType) {
+  const idx = state.activeWars.findIndex(w => w.id === warId);
+  if (idx < 0) return;
+  const war = state.activeWars[idx];
+  const target = getCountry(war.targetId);
+
+  if (outcomeType === "vassal") {
+    if (war.control < 80) return showToast("يتطلب فرض الوصاية سيطرة 80%+.");
+    const tribute = +Math.max(2.5, Math.sqrt(target.gdp) * 0.16).toFixed(2);
+    state.vassals.push({ id: target.id, name: target.name, tribute, loyalty: 68 });
+    state.warsWon += 1;
+    addTimeline(`فرض الوصاية والجزية الشهرية ($${tribute}B) على ${target.name}!`);
+    showToast(`👑 أصبحت ${target.name} دولة تابعة!`);
+  } else if (outcomeType === "reparations") {
+    if (war.control < 60) return showToast("يتطلب فرض التعويضات سيطرة 60%+.");
+    const loot = +Math.max(15, Math.sqrt(target.gdp) * 0.9).toFixed(1);
+    state.treasury = +(state.treasury + loot).toFixed(2);
+    state.warsWon += 1;
+    addTimeline(`تحصيل $${loot}B تعويضات حربية من ${target.name}.`);
+    showToast(`💰 تم تحصيل $${loot}B غنائم وتعويضات!`);
+  } else {
+    state.stability = clamp(state.stability + 4, 0, 100);
+    addTimeline(`توقيع هدنة سلام مع ${target.name}.`);
+  }
+  state.activeWars.splice(idx, 1);
+  checkAchievements(); saveGame(); renderAll();
+}
+
+function militaryDrill() {
+  if (state.treasury < 4) return showToast("تحتاج إلى $4B.");
+  state.treasury = +(state.treasury - 4).toFixed(2);
+  state.military = clamp(state.military + 4, 0, 100);
+  saveGame(); renderAll();
+  showToast("🎖️ ارتفعت القوة العسكرية (+4)!");
+}
+
+function advanceNuclearStage() {
+  if (state.nuclear.stage >= 6) return showToast("أتممت جميع مراحل البرنامج النووي!");
+  const next = NUCLEAR_STAGES[state.nuclear.stage];
+  if (state.treasury < next.cost) return showToast(`تحتاج إلى $${next.cost}B.`);
+  state.treasury = +(state.treasury - next.cost).toFixed(2);
+  state.nuclear.stage += 1;
+  state.nuclear.progress = Math.round((state.nuclear.stage / 6) * 100);
+  state.nuclear.suspicion = clamp(state.nuclear.suspicion + 10, 0, 100);
+  if (state.nuclear.stage >= 4) { state.nuclear.warheads += 2; state.military = clamp(state.military + 4, 0, 100); }
+  addTimeline(`إنجاز المرحلة النووية (${state.nuclear.stage}/6): ${next.title}.`);
+  checkAchievements(); saveGame(); renderAll();
+  showToast(`⚛️ اكتملت المرحلة ${state.nuclear.stage}: ${next.title}`);
+}
+
+function buildNuclearWarhead() {
+  if (state.nuclear.stage < 4) return showToast("يجب الوصول للمرحلة الرابعة أولاً.");
+  if (state.treasury < 8) return showToast("تحتاج إلى $8B.");
+  state.treasury = +(state.treasury - 8).toFixed(2);
+  state.nuclear.warheads += 1;
+  checkAchievements(); saveGame(); renderAll();
+  showToast(`☢️ تم تصنيع رأس نووي جديد (الإجمالي: ${state.nuclear.warheads}).`);
+}
+
+function boostNuclearStealth() {
+  if (state.treasury < 5) return showToast("تحتاج إلى $5B.");
+  state.treasury = +(state.treasury - 5).toFixed(2);
+  state.nuclear.stealth = clamp(state.nuclear.stealth + 15, 0, 100);
+  state.nuclear.suspicion = clamp(state.nuclear.suspicion - 14, 0, 100);
+  saveGame(); renderAll();
+  showToast("🛡️ تم تعزيز التمويه النووي تحت الأرض.");
+}
+
+function conductNuclearTest() {
+  if (state.nuclear.warheads < 1) return showToast("يجب امتلاك رأس نووي واحد على الأقل.");
+  state.nuclear.warheads -= 1;
+  state.military = clamp(state.military + 8, 0, 100);
+  state.influence = clamp(state.influence + 6, 0, 100);
+  addTimeline("💥 إجراء تجربة تفجير نووي ناجحة!");
+  saveGame(); renderAll();
+  showToast("💥 نجحت التجربة النووية (+8 قوة عسكرية)!");
+}
+
+/* البورصة */
+function tradeStock(sid, action) {
+  const stObj = state.stocks[sid];
+  const blockCost = +(stObj.price * 0.5).toFixed(2); // 50 سهم = price * 0.5 B$
+  if (action === "buy") {
+    if (state.treasury < blockCost) return showToast(`تحتاج إلى $${blockCost}B لشراء الحصة.`);
+    state.treasury = +(state.treasury - blockCost).toFixed(2);
+    stObj.shares += 50;
+    showToast(`📈 تم شراء 50 سهماً بقيمة $${blockCost}B.`);
+  } else {
+    if (stObj.shares < 50) return showToast("لا تمتلك أسهماً كافية للبيع.");
+    stObj.shares -= 50;
+    state.treasury = +(state.treasury + blockCost).toFixed(2);
+    showToast(`💰 تم بيع 50 سهماً وإيداع $${blockCost}B في الخزينة.`);
+  }
+  checkAchievements(); saveGame(); renderAll();
+}
+
+/* الفضاء والتقنية */
+function unlockSpaceProgram(spId) {
+  if (state.spaceUnlocked.includes(spId)) return;
+  const sp = SPACE_PROGRAMS.find(x => x.id === spId);
+  if (state.treasury < sp.cost) return showToast(`تحتاج إلى $${sp.cost}B.`);
+  state.treasury = +(state.treasury - sp.cost).toFixed(2);
+  state.spaceUnlocked.push(spId);
+  applyEffects(sp.fx);
+  addTimeline(`إطلاق البرنامج الفضائي: ${sp.name}.`);
+  checkAchievements(); saveGame(); renderAll();
+  showToast(`🛰️ تم إطلاق: ${sp.name}!`);
+}
+
+function unlockTechNode(tid) {
+  if (state.techUnlocked.includes(tid)) return;
+  const t = TECH_TREE.find(x => x.id === tid);
+  if (state.treasury < t.cost) return showToast(`تحتاج إلى $${t.cost}B.`);
+  state.treasury = +(state.treasury - t.cost).toFixed(2);
+  state.techUnlocked.push(tid);
+  applyEffects(t.fx);
+  checkAchievements(); saveGame(); renderAll();
+  showToast(`🧬 اكتشاف تقني جديد: ${t.name}!`);
+}
+
+/* الأقاليم والأمن */
+function developRegion(regId) {
+  if (state.treasury < 3) return showToast("تحتاج إلى $3B لتنمية الإقليم.");
+  const reg = state.regions.find(r => r.id === regId);
+  if (!reg) return;
+  state.treasury = +(state.treasury - 3).toFixed(2);
+  reg.loyalty = clamp(reg.loyalty + 9, 0, 100);
+  reg.prosperity = clamp(reg.prosperity + 8, 0, 100);
+  reg.risk = clamp(reg.risk - 8, 0, 100);
+  state.stability = clamp(state.stability + 2, 0, 100);
+  checkAchievements(); saveGame(); renderAll();
+  showToast(`🏗️ تم تطوير ${reg.name} وارتفع ولاؤه إلى ${reg.loyalty}%!`);
+}
+
+function toggleEmergencyState() {
+  state.emergencyActive = !state.emergencyActive;
+  if (state.emergencyActive) {
+    state.stability = clamp(state.stability + 8, 0, 100);
+    state.approval = clamp(state.approval - 5, 0, 100);
+    showToast("🚨 تم إعلان حالة الطوارئ الوطنية (+8% استقرار).");
+  } else {
+    state.approval = clamp(state.approval + 4, 0, 100);
+    showToast("✅ تم رفع حالة الطوارئ وعودة الحياة الطبيعية.");
+  }
+  saveGame(); renderAll();
+}
+
+function antiCrimeOp() {
+  if (state.treasury < 3) return showToast("تحتاج إلى $3B.");
+  state.treasury = +(state.treasury - 3).toFixed(2);
+  state.regions.forEach(r => { r.risk = clamp(r.risk - 6, 0, 100); });
+  state.stability = clamp(state.stability + 4, 0, 100);
+  saveGame(); renderAll();
+  showToast("🛡️ نجحت الحملة الأمنية وانخفضت مخاطر جميع الأقاليم.");
+}
+
+/* الإعلام، التجارة، المنظمات، والحاشية */
+function mediaOp(type) {
+  if (type === "globalTv") {
+    if (state.treasury < 4) return showToast("تحتاج إلى $4B.");
+    state.treasury = +(state.treasury - 4).toFixed(2);
+    state.influence = clamp(state.influence + 6, 0, 100);
+    state.approval = clamp(state.approval + 3, 0, 100);
+    showToast("📡 تم إطلاق القناة الفضائية الدولية (+6 نفوذ).");
+  } else if (type === "prCampaign") {
+    if (state.treasury < 3) return showToast("تحتاج إلى $3B.");
+    state.treasury = +(state.treasury - 3).toFixed(2);
+    state.approval = clamp(state.approval + 6, 0, 100);
+    showToast("📺 نجحت حملة العلاقات العامة (+6% شعبية).");
+  } else if (type === "pressFreedom") {
+    state.approval = clamp(state.approval + 4, 0, 100);
+    state.influence = clamp(state.influence + 3, 0, 100);
+    showToast("📰 تم توسيع حرية الصحافة والشفافية الإعلامية.");
+  }
+  saveGame(); renderAll();
+}
+
+function tradeOp(type) {
+  if (type === "tariffUp") {
+    state.tariffRate = clamp(state.tariffRate + 5, 0, 40);
+    showToast(`🚢 ارتفعت الرسوم الجمركية إلى ${state.tariffRate}%.`);
+  } else if (type === "tariffDown") {
+    state.tariffRate = clamp(state.tariffRate - 5, 0, 40);
+    state.growth = +(state.growth + 0.2).toFixed(1);
+    showToast(`🚢 انخفضت الرسوم الجمركية إلى ${state.tariffRate}% (+0.2% نمو).`);
+  } else if (type === "megaPort") {
+    if (state.treasury < 7) return showToast("تحتاج إلى $7B.");
+    state.treasury = +(state.treasury - 7).toFixed(2);
+    state.gdp += 35;
+    state.influence = clamp(state.influence + 4, 0, 100);
+    showToast("⚓ تم تحديث الموانئ وزيادة القدرة التصديرية!");
+  } else if (type === "stockpile") {
+    if (state.treasury < 5) return showToast("تحتاج إلى $5B.");
+    state.treasury = +(state.treasury - 5).toFixed(2);
+    state.resources.food = clamp(state.resources.food + 12, 0, 100);
+    state.resources.water = clamp(state.resources.water + 10, 0, 100);
+    state.resources.oil = clamp(state.resources.oil + 8, 0, 100);
+    showToast("📦 تم تعزيز المخزون الاستراتيجي للغذاء والمياه والوقود.");
+  }
+  saveGame(); renderAll();
+}
+
+function orgAction(type) {
+  if (type === "veto") {
+    if (state.hasVeto) return showToast("تمتلك مقعد الفيتو الدائم بالفعل!");
+    if (state.influence < 85 || state.treasury < 15) return showToast("يتطلب 85 نفوذ و$15B.");
+    state.treasury = +(state.treasury - 15).toFixed(2);
+    state.hasVeto = true;
+    state.influence = clamp(state.influence + 10, 0, 100);
+    addTimeline("🏛️ حصول الدولة على مقعد دائم وحق الفيتو في مجلس الأمن العالمي!");
+    checkAchievements();
+    showToast("👑 مبروك! حصلت دولتك على مقعد الفيتو الدائم!");
+  } else if (type === "opec") {
+    if (state.treasury < 4) return showToast("تحتاج إلى $4B.");
+    state.treasury = +(state.treasury - 4).toFixed(2);
+    state.resources.oil = clamp(state.resources.oil + 6, 0, 100);
+    state.influence = clamp(state.influence + 4, 0, 100);
+    showToast("🛢️ نجح تنسيق حصص الطاقة وارتفعت العوائد.");
+  } else if (type === "peace") {
+    if (state.treasury < 5) return showToast("تحتاج إلى $5B.");
+    state.treasury = +(state.treasury - 5).toFixed(2);
+    state.influence = clamp(state.influence + 10, 0, 100);
+    state.approval = clamp(state.approval + 5, 0, 100);
+    addTimeline("🕊️ رعاية مبادرة سلام دولية كبرى نالت إشادة العالم.");
+    showToast("🕊️ نجحت وساطة السلام (+10 نفوذ و+5% شعبية)!");
+  }
+  saveGame(); renderAll();
+}
+
+function courtOp(type) {
+  if (type === "armyBonus") {
+    if (state.treasury < 3) return showToast("تحتاج إلى $3B.");
+    state.treasury = +(state.treasury - 3).toFixed(2);
+    state.armyLoyalty = clamp(state.armyLoyalty + 8, 0, 100);
+    state.military = clamp(state.military + 2, 0, 100);
+    showToast("🎖️ ارتفع ولاء قادة الجيش إلى " + state.armyLoyalty + "%");
+  } else if (type === "tycoonSummit") {
+    if (state.treasury < 2) return showToast("تحتاج إلى $2B.");
+    state.treasury = +(state.treasury - 2).toFixed(2);
+    state.tycoonLoyalty = clamp(state.tycoonLoyalty + 9, 0, 100);
+    state.growth = +(state.growth + 0.3).toFixed(1);
+    showToast("💼 ارتفع ولاء رجال الأعمال إلى " + state.tycoonLoyalty + "%");
+  } else if (type === "purgeCorrupt") {
+    if (state.treasury < 3) return showToast("تحتاج إلى $3B.");
+    state.treasury = +(state.treasury - 3).toFixed(2);
+    state.corruption = clamp(state.corruption - 7, 0, 100);
+    state.approval = clamp(state.approval + 5, 0, 100);
+    checkAchievements();
+    showToast("⚖️ انخفض مؤشر الفساد إلى " + state.corruption + "%!");
+  }
+  saveGame(); renderAll();
+}
+
+function centralBankOp(op) {
+  if (op === "rateUp") {
+    state.interestRate = +clamp(state.interestRate + 0.5, 0.5, 15).toFixed(1);
+    state.inflation = +clamp(state.inflation - 0.5, 0.3, 25).toFixed(1);
+    showToast(`رفع الفائدة إلى ${state.interestRate}% وكبح التضخم.`);
+  } else if (op === "rateDown") {
+    state.interestRate = +clamp(state.interestRate - 0.5, 0.5, 15).toFixed(1);
+    state.growth = +clamp(state.growth + 0.3, -4, 14).toFixed(1);
+    showToast(`خفض الفائدة إلى ${state.interestRate}% لتحفيز النمو.`);
+  } else if (op === "buyGold") {
+    if (state.treasury < 3.5) return showToast("تحتاج إلى $3.5B.");
+    state.treasury = +(state.treasury - 3.5).toFixed(2);
+    state.goldReserve += 50;
+    checkAchievements();
+    showToast(`تم شراء 50 طن ذهب (الإجمالي: ${state.goldReserve} طن).`);
+  } else if (op === "payDebt") {
+    if (state.publicDebt <= 0) return showToast("الدين العام صفر بالفعل!");
+    const pay = Math.min(15, state.publicDebt);
+    if (state.treasury < pay) return showToast(`تحتاج إلى $${pay}B.`);
+    state.treasury = +(state.treasury - pay).toFixed(2);
+    state.publicDebt = Math.max(0, state.publicDebt - pay);
+    checkAchievements();
+    showToast(`تم سداد $${pay}B من الدين السيادي!`);
+  } else if (op === "issueBond") {
+    state.treasury = +(state.treasury + 20).toFixed(2);
+    state.publicDebt += 22;
+    showToast("تم إصدار سندات سيادية وإيداع +$20B في الخزينة.");
+  } else if (op === "launchCbdc") {
+    if (state.cbdcLaunched) return showToast("العملة الرقمية مُطلقة بالفعل!");
+    if (state.treasury < 6) return showToast("تحتاج إلى $6B.");
+    state.treasury = +(state.treasury - 6).toFixed(2);
+    state.cbdcLaunched = true;
+    state.tech += 5;
+    checkAchievements();
+    showToast("💳 تم إطلاق العملة الرقمية الوطنية CBDC (+1.4B$/شهر)!");
+  } else if (op === "amlSweep") {
+    if (state.treasury < 3) return showToast("تحتاج إلى $3B.");
+    state.treasury = +(state.treasury - 3).toFixed(2);
+    state.corruption = clamp(state.corruption - 4, 0, 100);
+    state.influence = clamp(state.influence + 3, 0, 100);
+    showToast("🏦 نجحت حملة مكافحة غسيل الأموال وتعززت الشفافية المصرفية.");
+  }
+  saveGame(); renderAll();
+}
+
+function runCovertOp(type) {
+  const targetId = document.getElementById("intelTargetSelect").value;
+  if (!targetId) return showToast("اختر دولة مستهدفة.");
+  const target = getCountry(targetId);
+  const costs = { spy: 3, cyber: 4, sabotage: 5, coup: 12 };
+  if (state.treasury < costs[type]) return showToast(`تحتاج إلى $${costs[type]}B.`);
+  state.treasury = +(state.treasury - costs[type]).toFixed(2);
+  const success = Math.random() * 100 < clamp(state.intel - (target.intel * 0.45) + 28, 22, 92);
+
+  if (success) {
+    if (type === "spy") { state.intel = clamp(state.intel + 4, 0, 100); state.tech += 4; showToast(`🔍 سرقة أسرار وتقنيات من ${target.name} (+4 تقنية)!`); }
+    else if (type === "cyber") { target.military = Math.max(20, target.military - 6); showToast(`💻 نجح الهجوم السيبراني على ${target.name}!`); }
+    else if (type === "sabotage") { target.military = Math.max(20, target.military - 9); showToast(`💣 تم تخريب منشآت حيوية في ${target.name}!`); }
+    else if (type === "coup") {
+      const tribute = +Math.max(2.0, Math.sqrt(target.gdp) * 0.12).toFixed(2);
+      if (!state.vassals.some(v => v.id === target.id)) state.vassals.push({ id: target.id, name: target.name, tribute, loyalty: 75 });
+      addTimeline(`🎭 نجاح انقلاب استخباراتي في ${target.name} وتنصيب حكومة موالية!`);
+      showToast(`🎭 نجح الانقلاب في ${target.name}!`);
+    }
+  } else {
+    state.influence = clamp(state.influence - 5, 0, 100);
+    showToast(`⚠️ فشلت العملية السرية في ${target.name}!`);
+  }
+  checkAchievements(); saveGame(); renderAll();
+}
+
+function upgradeIntelAgency() {
+  if (state.treasury < 6) return showToast("تحتاج إلى $6B.");
+  state.treasury = +(state.treasury - 6).toFixed(2);
+  state.intel = clamp(state.intel + 7, 0, 100);
+  checkAchievements(); saveGame(); renderAll();
+  showToast("🕵️ ارتفعت قدرات المخابرات إلى " + state.intel);
+}
+
+function counterIntelSweep() {
+  if (state.treasury < 3) return showToast("تحتاج إلى $3B.");
+  state.treasury = +(state.treasury - 3).toFixed(2);
+  state.stability = clamp(state.stability + 5, 0, 100);
+  state.nuclear.stealth = clamp(state.nuclear.stealth + 8, 0, 100);
+  saveGame(); renderAll();
+  showToast("🛡️ تم تفكيك خلايا التجسس (+5% استقرار).");
+}
+
+function startIntlProject(ipId) {
+  const meta = INTL_PROJECTS.find(x => x.id === ipId);
+  if (!meta || state.intlProjects[ipId]) return;
+  const partner = state.relations.find(r => r.id === meta.partnerId);
+  if (!partner || partner.score < meta.minScore) return showToast(`يتطلب علاقة ${meta.minScore}%+ مع ${partner?.name}.`);
+  if (state.treasury < meta.yourCost) return showToast(`تحتاج إلى $${meta.yourCost}B.`);
+  state.treasury = +(state.treasury - meta.yourCost).toFixed(2);
+  state.intlProjects[ipId] = { progress: 0, completed: false };
+  saveGame(); renderAll();
+  showToast(`🌍 بدأ المشروع الدولي المشترك: ${meta.name}`);
+}
+
+function startMegaProject(mpId) {
+  const meta = MEGA_PROJECTS.find(m => m.id === mpId);
+  if (!meta || state.projects[mpId]) return;
+  if (state.treasury < meta.cost) return showToast(`تحتاج إلى $${meta.cost}B.`);
+  state.treasury = +(state.treasury - meta.cost).toFixed(2);
+  state.projects[mpId] = { progress: 0, completed: false };
+  saveGame(); renderAll();
+  showToast(`🚀 بدأ العمل في: ${meta.name}`);
+}
+
+function togglePolicy(pid) {
+  const p = POLICIES_DATA.find(x => x.id === pid);
+  if (!p) return;
+  const idx = state.activePolicies.indexOf(pid);
+  if (idx >= 0) { state.activePolicies.splice(idx, 1); showToast(`تم إلغاء: ${p.name}`); }
+  else {
+    if (state.treasury < p.cost) return showToast(`تحتاج إلى $${p.cost}B.`);
+    state.treasury = +(state.treasury - p.cost).toFixed(2);
+    state.activePolicies.push(pid);
+    showToast(`تم تفعيل: ${p.name}`);
+  }
+  checkAchievements(); saveGame(); renderAll();
+}
+
+function diploAction(relId, type) {
+  const rel = state.relations.find(r => r.id === relId);
+  if (!rel) return;
+  if (type === "visit") {
+    if (state.treasury < 2) return showToast("تحتاج إلى $2B.");
+    state.treasury = +(state.treasury - 2).toFixed(2);
+    rel.score = clamp(rel.score + 8, 0, 100);
+    state.influence = clamp(state.influence + 3, 0, 100);
+  } else if (type === "trade") {
+    if (rel.trade || rel.score < 60 || state.treasury < 4) return showToast("يتطلب علاقة 60%+ و$4B.");
+    state.treasury = +(state.treasury - 4).toFixed(2);
+    rel.trade = true;
+  } else if (type === "pact") {
+    if (rel.pact || rel.score < 75) return showToast("يتطلب التحالف علاقة 75%+.");
+    rel.pact = true;
+    state.military = clamp(state.military + 4, 0, 100);
+  } else if (type === "aid") {
+    if (!rel.pact || rel.score < 70) return showToast("يتطلب تحالفاً وعلاقة 70%+.");
+    rel.score = clamp(rel.score - 12, 0, 100);
+    state.treasury = +(state.treasury + 10).toFixed(2);
+    state.arsenal.tanks += 60;
+    showToast(`📦 أرسل حلفاؤك في ${rel.name} دعم طوارئ (+$10B و60 مدرعة).`);
+  }
+  checkAchievements(); saveGame(); renderAll();
+}
+
+function hostGlobalSummit() {
+  if (state.treasury < 5) return showToast("تحتاج إلى $5B.");
+  state.treasury = +(state.treasury - 5).toFixed(2);
+  state.influence = clamp(state.influence + 8, 0, 100);
+  state.relations.forEach(r => { r.score = clamp(r.score + 4, 0, 100); });
+  saveGame(); renderAll();
+  showToast("نجحت القمة الدولية: +8 نفوذ و+4% علاقة مع الجميع!");
+}
+
+function openMinisterModal(roleId) {
+  const role = CABINET_ROLES.find(r => r.id === roleId);
+  document.getElementById("ministerModalTitle").textContent = `${role.icon} اختيار ${role.title}`;
+  document.getElementById("ministerCandidatesList").innerHTML = role.candidates.map(cand => {
+    const isCurrent = state.cabinet[roleId] === cand.id;
+    return `
+      <div class="card" style="margin-bottom:9px;border-color:${isCurrent ? 'var(--gold)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:14.5px;color:#fff;">${cand.name}</strong>
+            <div style="font-size:12px;color:var(--gold-light);">${cand.perk}</div>
+            <div style="font-size:11px;color:var(--text-secondary);">الكفاءة: ${cand.skill}% • الولاء: ${cand.loyalty}% • الراتب: $${cand.salary}B/شهر</div>
+          </div>
+          <button class="btn ${isCurrent ? 'btn-success' : 'btn-gold'} btn-sm" ${isCurrent ? 'disabled' : ''} onclick="appointMinister('${roleId}', '${cand.id}')">
+            ${isCurrent ? 'على رأس العمل ✓' : 'تعيين ($1.5B)'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("ministerModal").classList.add("open");
+}
+
+function appointMinister(roleId, candId) {
+  if (state.treasury < 1.5) return showToast("تحتاج إلى $1.5B.");
+  state.treasury = +(state.treasury - 1.5).toFixed(2);
+  state.cabinet[roleId] = candId;
+  closeModal("ministerModal"); saveGame(); renderAll();
+  showToast("تم تعيين الوزير الجديد.");
+}
+
+function holdCabinetMeeting() {
+  if (state.treasury < 3) return showToast("تحتاج إلى $3B.");
+  state.treasury = +(state.treasury - 3).toFixed(2);
+  state.stability = clamp(state.stability + 4, 0, 100);
+  state.approval = clamp(state.approval + 3, 0, 100);
+  saveGame(); renderAll();
+  showToast("نجح اجتماع مجلس الوزراء!");
+}
+
+function updateBudgetSlider(key, val) {
+  state.budget[key] = Number(val);
+  saveGame(); renderMarkets(); renderTopBar();
+}
+
+function triggerElection() {
+  const modal = document.getElementById("electionModal");
+  const body = document.getElementById("electionModalBody");
+  document.getElementById("electionTermBadge").textContent = `نهاية الولاية ${state.term}`;
+  const won = state.approval >= 45 || (Math.random() * 100 < state.approval + 15);
+
+  if (won) {
+    const voteShare = clamp(Math.round(state.approval + (Math.random() * 7 - 2)), 51, 89);
+    state.term += 1;
+    state.monthsToElection = 48;
+    state.influence = clamp(state.influence + 10, 0, 100);
+    addTimeline(`فوز رئاسي بنسبة ${voteShare}% وبداية الولاية رقم ${state.term}.`);
+    checkAchievements(); saveGame();
+    body.innerHTML = `
+      <div style="text-align:center;padding:12px 0;">
+        <div style="font-size:44px;margin-bottom:8px;">🏆</div>
+        <h3 style="font-size:20px;color:var(--gold-light);margin-bottom:6px;">أُعيد انتخابك فخامة الرئيس!</h3>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">حصدت حملتك نسبة <strong>${voteShare}%</strong> من أصوات الناخبين.</p>
+        <button class="btn btn-gold btn-block" onclick="closeModal('electionModal');renderAll();">بدء الولاية الجديدة (48 شهراً)</button>
+      </div>
+    `;
+  } else {
+    body.innerHTML = `
+      <div style="text-align:center;padding:12px 0;">
+        <div style="font-size:44px;margin-bottom:8px;">🗳️</div>
+        <h3 style="font-size:20px;color:var(--red);margin-bottom:6px;">خسارة السباق الانتخابي</h3>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">تراجعت شعبيتك إلى <strong>${state.approval}%</strong>.</p>
+        <div class="actions-row" style="justify-content:center;">
+          <button class="btn btn-gold" onclick="closeModal('electionModal');openCountryModal();">حملة في دولة جديدة</button>
+          <button class="btn btn-dark" onclick="state.monthsToElection=48;state.approval=46;closeModal('electionModal');saveGame();renderAll();">حكومة إنقاذ ومواصلة اللعب</button>
+        </div>
+      </div>
+    `;
+  }
+  modal.classList.add("open");
+}
+
+function checkAchievements() {
+  ACHIEVEMENTS_LIST.forEach(ach => {
+    if (!state.unlockedAchievements.includes(ach.id) && ach.check(state)) {
+      state.unlockedAchievements.push(ach.id);
+      playTone(780, 0.16, "triangle");
+      showToast(`🏅 وسام رئاسي جديد: ${ach.title}`);
+    }
+  });
+}
+
+function addTimeline(text) {
+  const y = Math.floor((state.totalMonths - 1) / 12) + 1;
+  const m = MONTHS_AR[(state.totalMonths - 1) % 12];
+  state.timeline.unshift({ date: `${m} • السنة ${y}`, text });
+  if (state.timeline.length > 45) state.timeline.pop();
+}
+
+/* ============================================================================
+   9. العرض الشامل (Rendering)
+   ============================================================================ */
+function renderCountryEmblemSvg(c) {
+  return `
+    <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="28" fill="${c.color1}" fill-opacity="0.3" stroke="${c.color2}" stroke-width="2.5"/>
+      <path d="M18 36 L24 22 L32 29 L40 22 L46 36 Z" fill="${c.color2}" opacity="0.94"/>
+      <rect x="18" y="39" width="28" height="4" rx="2" fill="${c.color2}"/>
+      <circle cx="32" cy="17" r="2.5" fill="#f8da78"/>
+    </svg>
+  `;
+}
+
+function renderTopBar() {
+  const c = getCountry(state.countryId);
+  const y = Math.floor((state.totalMonths - 1) / 12) + 1;
+  const m = MONTHS_AR[(state.totalMonths - 1) % 12];
+
+  document.getElementById("topCountrySubtitle").textContent = `${c.name} • الولاية ${state.term} • خانة #${currentSlot}`;
+  document.getElementById("topDateText").textContent = `${m} • السنة ${y}`;
+  document.getElementById("topElectionText").textContent = `الانتخابات: ${state.monthsToElection}ش`;
+
+  const trEl = document.getElementById("statTreasury");
+  trEl.textContent = `$${state.treasury.toFixed(1)}B`;
+  trEl.className = `stat-chip-val ${state.treasury >= 0 ? 'val-gold' : 'val-red'}`;
+
+  document.getElementById("statApproval").textContent = `${state.approval}%`;
+  document.getElementById("statStability").textContent = `${state.stability}%`;
+  document.getElementById("statMilitary").textContent = `${state.military}`;
+  document.getElementById("statInfluence").textContent = `${state.influence}`;
+  document.getElementById("statNuclear").textContent = `${state.nuclear.progress}% (${state.nuclear.warheads}☢️)`;
+  document.getElementById("statIntel").textContent = `${state.intel}`;
+  document.getElementById("statTech").textContent = `${state.tech}`;
+
+  const warsBadge = document.getElementById("warsCountBadge");
+  warsBadge.style.display = state.activeWars.length > 0 ? "inline-block" : "none";
+  warsBadge.textContent = state.activeWars.length;
+
+  const evBadge = document.getElementById("eventsCountBadge");
+  evBadge.style.display = state.currentScenario ? "inline-block" : "none";
+}
+
+function renderHome() {
+  const c = getCountry(state.countryId);
+  const eco = calculateMonthlyEconomy(state);
+  document.getElementById("heroFlagSvg").innerHTML = renderCountryEmblemSvg(c);
+  document.getElementById("heroCountryName").textContent = c.name;
+  document.getElementById("heroRegionBadge").textContent = `${c.region} • ${c.pop}`;
+  document.getElementById("heroCreditBadge").textContent = `تصنيف ${state.creditRating}`;
+  document.getElementById("heroCountryTrait").textContent = c.trait;
+
+  const chMeta = CHALLENGES_LIST.find(x => x.id === state.challengeId);
+  const chBadge = document.getElementById("heroChallengeBadge");
+  if (chMeta && chMeta.id !== "ch_none") { chBadge.style.display = "inline-flex"; chBadge.textContent = chMeta.title; }
+  else { chBadge.style.display = "none"; }
+
+  document.getElementById("kpiGdp").textContent = `$${state.gdp.toLocaleString()}B`;
+  const netEl = document.getElementById("kpiNetIncome");
+  netEl.textContent = `${eco.net >= 0 ? '+' : ''}$${eco.net}B/شهر`;
+  netEl.className = eco.net >= 0 ? "val-green" : "val-red";
+  document.getElementById("kpiInflation").textContent = `${state.inflation}% / ${state.interestRate}%`;
+  document.getElementById("kpiPortfolio").textContent = `$${(getStockPortfolioValue(state) + state.goldReserve * 0.07).toFixed(1)}B`;
+  document.getElementById("kpiPoolCount").textContent = `${computeTotalScenarioCombinations().toLocaleString()}+ سيناريو`;
+  document.getElementById("kpiAlliesVassals").textContent = `${state.relations.filter(r => r.pact).length} تحالف • ${state.vassals.length} تابع`;
+
+  const warsAlert = document.getElementById("homeWarsAlert");
+  warsAlert.innerHTML = state.activeWars.length > 0 ? `
+    <div class="card war-front-card">
+      <div class="card-header">
+        <div class="card-title">🔥 جبهات قتالية مشتعلة (${state.activeWars.length})</div>
+        <button class="btn btn-danger btn-sm" onclick="switchView('wars')">إدارة المعارك ⚔️</button>
+      </div>
+      <div style="font-size:13px;color:#fecaca;">تخوض قواتك عمليات ضد: <strong>${state.activeWars.map(w => `${w.targetName} (سيطرة ${w.control}%)`).join(" • ")}</strong></div>
+    </div>
+  ` : "";
+
+  const quickCard = document.getElementById("homeQuickEventCard");
+  quickCard.innerHTML = state.currentScenario ? `
+    <div class="card-header">
+      <div class="card-title">🚨 ملف عاجل بانتظار قرارك</div>
+      <span class="badge badge-gold">${state.currentScenario.domainName}</span>
+    </div>
+    <h3 style="font-size:15.5px;color:#fff;margin-bottom:5px;">${state.currentScenario.title}</h3>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:11px;">${state.currentScenario.desc}</p>
+    <button class="btn btn-gold btn-block" onclick="switchView('events')">فتح الملف واتخاذ القرار ⚖️</button>
+  ` : `
+    <div class="card-header">
+      <div class="card-title">✅ الأوضاع تحت السيطرة</div>
+      <span class="badge badge-green">لا توجد ملفات معلّقة</span>
+    </div>
+    <div class="actions-row" style="margin-top:0;">
+      <button class="btn btn-gold" onclick="advanceMonths(1)">التقدم للشهر القادم ⏭</button>
+      <button class="btn btn-dark" onclick="switchView('events');generateImmediateScenario();">استدعاء ملف طارئ ⚡</button>
+    </div>
+  `;
+
+  // استطلاعات الفئات
+  const d = state.demographics;
+  const demoItems = [
+    { label: "فئة الشباب والطلاب", val: d.youth },
+    { label: "العمال والموظفون", val: d.workers },
+    { label: "القوات المسلحة والأمن", val: d.military },
+    { label: "رجال الأعمال والمستثمرون", val: d.business },
+    { label: "النخبة والمفكرون", val: d.elites }
+  ];
+  document.getElementById("demographicsGrid").innerHTML = demoItems.map(item => `
+    <div class="kpi-box">
+      <div style="display:flex;justify-content:space-between;font-size:12px;">
+        <span>${item.label}</span>
+        <strong style="color:var(--gold-light);display:inline;">${item.val}%</strong>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill ${item.val >= 60 ? 'green' : 'red'}" style="width:${item.val}%;"></div></div>
+    </div>
+  `).join("");
+
+  drawPerfCanvas();
+  document.getElementById("timelineCountBadge").textContent = `${state.timeline.length} سجل`;
+  document.getElementById("timelineList").innerHTML = state.timeline.slice(0, 7).map(item => `
+    <div class="timeline-item"><div class="timeline-date">${item.date}</div><div class="timeline-text">${item.text}</div></div>
+  `).join("");
+}
+
+function drawPerfCanvas() {
+  const canvas = document.getElementById("perfCanvas");
+  if (!canvas) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.max(300, rect.width - 16) * dpr;
+  canvas.height = Math.max(140, rect.height - 16) * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const w = canvas.width / dpr, h = canvas.height / dpr;
+  ctx.clearRect(0, 0, w, h);
+
+  const pts = state.history;
+  if (!pts || pts.length < 2) {
+    ctx.fillStyle = "#94a3b8"; ctx.font = "13px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("تقدم شهراً إضافياً لعرض الرسم البياني للأداء الرئاسي", w / 2, h / 2);
+    return;
+  }
+  const drawLine = (key, color) => {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+    const stepX = (w - 24) / (pts.length - 1);
+    pts.forEach((p, i) => {
+      const x = 12 + i * stepX, y = h - 12 - ((p[key] || 0) / 100) * (h - 24);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  };
+  drawLine("military", "#ef4444"); drawLine("stability", "#38bdf8"); drawLine("approval", "#10b981");
+}
+
+function formatEffectTags(effects) {
+  const labels = {
+    treasury: ["الخزينة", "B$"], approval: ["الشعبية", "%"], stability: ["الاستقرار", "%"],
+    military: ["الجيش", ""], influence: ["النفوذ", ""], intel: ["المخابرات", ""],
+    tech: ["التقنية", ""], growth: ["النمو", "%"], inflation: ["التضخم", "%"],
+    corruption: ["الفساد", "%"], nukeProg: ["تقدم نووي", "%"], nukeStealth: ["تمويه", "%"],
+    nukeSuspicion: ["شكوك", "%"], arsenalBoost: ["عتاد", ""], regionBoost: ["ولاء الأقاليم", "%"]
+  };
+  return Object.keys(effects).map(k => {
+    const val = effects[k];
+    if (!val || !labels[k]) return "";
+    const isGood = (k === "inflation" || k === "nukeSuspicion" || k === "corruption") ? val < 0 : val > 0;
+    return `<span class="eff-tag ${isGood ? "eff-pos" : "eff-neg"}">${labels[k][0]} ${val > 0 ? "+" : ""}${val}${labels[k][1]}</span>`;
+  }).join("");
+}
+
+function renderEvents() {
+  const container = document.getElementById("activeScenarioContainer");
+  if (!state.currentScenario) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:22px 10px;">
+        <div style="font-size:34px;margin-bottom:6px;">🏛️</div>
+        <h3 style="font-size:16px;color:#fff;margin-bottom:6px;">تم البت في ملفات هذا الشهر</h3>
+        <div class="actions-row" style="justify-content:center;">
+          <button class="btn btn-gold" onclick="advanceMonths(1)">تقدم شهر واحد ⏭</button>
+          <button class="btn btn-dark" onclick="generateImmediateScenario()">ملف طارئ جديد ⚡</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  const sc = state.currentScenario;
+  container.innerHTML = `
+    <div class="scenario-card">
+      <div class="scenario-category">${sc.domainName}</div>
+      <h3 class="scenario-title">${sc.title}</h3>
+      <div class="scenario-desc">${sc.desc}</div>
+      <div class="choices-list">
+        ${sc.choices.map((ch, idx) => `
+          <button class="choice-btn" onclick="resolveScenarioChoice(${idx})">
+            <div class="choice-head"><span>${idx + 1}. ${ch.label}</span><span style="color:var(--gold-light);font-size:12px;">اعتماد ◀</span></div>
+            <div class="choice-effects">${formatEffectTags(ch.effects)}</div>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderWars() {
+  const a = state.arsenal;
+  document.getElementById("arsenalGrid").innerHTML = `
+    <div class="kpi-box"><span>القوات البرية</span><strong class="val-gold">${a.infantry.toLocaleString()} جندي</strong></div>
+    <div class="kpi-box"><span>المدرعات</span><strong class="val-blue">${a.tanks.toLocaleString()} دبابة</strong></div>
+    <div class="kpi-box"><span>القوات الجوية</span><strong class="val-green">${a.aircraft.toLocaleString()} مقاتلة</strong></div>
+    <div class="kpi-box"><span>الأسطول البحري</span><strong class="val-purple">${a.navy.toLocaleString()} قطعة</strong></div>
+    <div class="kpi-box"><span>الصواريخ</span><strong class="val-red">${a.missiles.toLocaleString()} صاروخ</strong></div>
+    <div class="kpi-box"><span>الردع النووي</span><strong class="val-amber">${state.nuclear.warheads} رأس نووي</strong></div>
+  `;
+
+  document.getElementById("activeWarsLabel").textContent = `${state.activeWars.length} حروب نشطة`;
+  const listEl = document.getElementById("activeWarsList");
+  listEl.innerHTML = state.activeWars.length === 0
+    ? `<p style="font-size:13px;color:var(--text-secondary);">لا توجد جبهات قتال مشتعلة حالياً.</p>`
+    : state.activeWars.map(w => `
+      <div class="card war-front-card" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <div>
+            <strong style="font-size:15.5px;color:#fff;">⚔️ ${w.warTypeLabel} ضد ${w.targetName}</strong>
+            <div style="font-size:12px;color:#fecaca;">قوتنا: ${w.yourPower} مقابل العدو: ${w.enemyPower} • الأسرى: ${w.prisoners}</div>
+            ${w.allies.length ? `<div style="font-size:11px;color:var(--green);">🤝 الحلفاء: ${w.allies.join("، ")}</div>` : ""}
+          </div>
+          <span class="badge badge-gold">السيطرة: ${w.control}%</span>
+        </div>
+        <div class="progress-wrap" style="margin-bottom:9px;"><div class="progress-fill red" style="width:${w.control}%;"></div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" onclick="warTacticalAction('${w.id}', 'surge')">🔥 هجوم كاسح ($6B)</button>
+          <button class="btn btn-dark btn-sm" onclick="warTacticalAction('${w.id}', 'airstrike')">🚀 قصف جوي ($4B)</button>
+          <button class="btn btn-dark btn-sm" onclick="warTacticalAction('${w.id}', 'callAlly')">🤝 استدعاء حليف</button>
+          ${state.nuclear.warheads > 0 ? `<button class="btn btn-purple btn-sm" onclick="warTacticalAction('${w.id}', 'nukeStrike')">☢️ ضربة نووية</button>` : ""}
+          <button class="btn btn-gold btn-sm" onclick="concludeWar('${w.id}', 'vassal')">👑 وصاية (80%+)</button>
+          <button class="btn btn-success btn-sm" onclick="concludeWar('${w.id}', 'reparations')">💰 تعويضات (60%+)</button>
+          <button class="btn btn-dark btn-sm" onclick="concludeWar('${w.id}', 'peace')">🕊️ هدنة</button>
+        </div>
+      </div>
+    `).join("");
+
+  const targets = COUNTRIES_DATA.filter(c => c.id !== state.countryId && !state.vassals.some(v => v.id === c.id));
+  document.getElementById("warTargetSelect").innerHTML = targets.map(c => `<option value="${c.id}">${c.name} (قوة: ${c.military})</option>`).join("");
+
+  const allies = state.relations.filter(r => r.pact && r.score >= 70);
+  document.getElementById("warAlliesChecklist").innerHTML = allies.length === 0
+    ? `<span style="font-size:12px;color:var(--text-secondary);">لا يوجد حلفاء بعلاقة 70%+ حالياً.</span>`
+    : allies.map(a => `
+      <label style="font-size:12px;color:#fff;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" class="war-ally-chk" value="${a.id}" checked />
+        <span>${a.name} (+${Math.round(a.milPower * 0.28)} قوة)</span>
+      </label>
+    `).join("");
+
+  document.getElementById("vassalsCountBadge").textContent = `${state.vassals.length} دول تابعة`;
+  document.getElementById("vassalsList").innerHTML = state.vassals.length === 0
+    ? `<p style="font-size:13px;color:var(--text-secondary);">لا توجد دول تحت الوصاية حالياً.</p>`
+    : `<div class="grid-3">` + state.vassals.map(v => `
+      <div class="kpi-box" style="border-color:var(--border-strong);">
+        <strong style="color:var(--gold-light);">👑 ${v.name}</strong>
+        <span>الجزية: <strong class="val-green" style="display:inline;">+$${v.tribute}B/شهر</strong></span>
+      </div>
+    `).join("") + `</div>`;
+}
+
+function renderNuclear() {
+  const n = state.nuclear;
+  document.getElementById("nukeStageBadge").textContent = `المرحلة ${n.stage} / 6`;
+  document.getElementById("nukeProgressVal").textContent = `${n.progress}%`;
+  document.getElementById("nukeWarheadsVal").textContent = `${n.warheads} رأس`;
+  document.getElementById("nukeStealthVal").textContent = `${n.stealth}%`;
+  document.getElementById("nukeSuspicionVal").textContent = `${n.suspicion}%`;
+
+  document.getElementById("nuclearStagesGrid").innerHTML = NUCLEAR_STAGES.map(st => {
+    const done = n.stage >= st.stage, isNext = n.stage + 1 === st.stage;
+    return `
+      <div class="card" style="margin-bottom:0;border-color:${done ? 'var(--green)' : isNext ? 'var(--purple)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span class="badge ${done ? 'badge-green' : 'badge-purple'}">المرحلة ${st.stage}</span>
+          <span style="font-size:12px;font-weight:800;color:var(--gold-light);">$${st.cost}B</span>
+        </div>
+        <h4 style="font-size:13.5px;color:#fff;margin-bottom:4px;">${st.title}</h4>
+        <p style="font-size:11.5px;color:var(--text-secondary);">${st.desc}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderMarkets() {
+  const eco = calculateMonthlyEconomy(state);
+  document.getElementById("budRevExp").textContent = `$${eco.revenue}B / $${eco.expense}B`;
+  const netEl = document.getElementById("budNet");
+  netEl.textContent = `${eco.net >= 0 ? "+" : ""}$${eco.net}B`;
+  netEl.className = eco.net >= 0 ? "val-green" : "val-red";
+
+  document.getElementById("interestRateVal").textContent = `${state.interestRate}%`;
+  document.getElementById("goldReserveVal").textContent = `${state.goldReserve} طن`;
+  document.getElementById("publicDebtVal").textContent = `$${state.publicDebt}B`;
+  document.getElementById("cbdcStatusVal").textContent = state.cbdcLaunched ? "مُفعّلة (+1.4B$/ش)" : "غير مُطلقة";
+  document.getElementById("creditRatingBadge").textContent = `التصنيف: ${state.creditRating}`;
+
+  const sliders = [
+    { key: "incomeTax", label: "ضريبة الدخل للأفراد", min: 5, max: 40 },
+    { key: "corpTax", label: "ضريبة الشركات والاستثمار", min: 5, max: 45 },
+    { key: "subsidies", label: "دعم الوقود والسلع الأساسية", min: 0, max: 80 },
+    { key: "defenseSpend", label: "مخصصات الدفاع والتسليح", min: 10, max: 80 },
+    { key: "welfareSpend", label: "مخصصات الصحة والتعليم والخدمات", min: 10, max: 80 }
+  ];
+  document.getElementById("budgetSlidersContainer").innerHTML = sliders.map(sl => `
+    <div class="slider-row">
+      <div class="slider-top"><span>${sl.label}</span><span style="color:var(--gold-light);">${state.budget[sl.key]}%</span></div>
+      <input type="range" min="${sl.min}" max="${sl.max}" value="${state.budget[sl.key]}" oninput="updateBudgetSlider('${sl.key}', this.value)" />
+    </div>
+  `).join("");
+
+  document.getElementById("stockPortfolioTotalBadge").textContent = `قيمة المحفظة: $${getStockPortfolioValue(state)}B`;
+  document.getElementById("stocksGrid").innerHTML = STOCKS_DATA.map(meta => {
+    const stObj = state.stocks[meta.id];
+    const diff = +(stObj.price - stObj.prevPrice).toFixed(1);
+    const blockCost = +(stObj.price * 0.5).toFixed(2);
+    return `
+      <div class="card" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong style="font-size:13.5px;color:#fff;">${meta.name}</strong>
+          <span class="badge ${diff >= 0 ? 'badge-green' : 'badge-red'}">$${stObj.price} (${diff >= 0 ? '+' : ''}${diff})</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px;">
+          القطاع: ${meta.sector} • أسهمك: <strong style="color:var(--gold-light);">${stObj.shares} سهم</strong> ($${((stObj.shares * stObj.price) / 100).toFixed(2)}B)
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-gold btn-sm" style="flex:1;" onclick="tradeStock('${meta.id}', 'buy')">شراء 50 سهم ($${blockCost}B)</button>
+          <button class="btn btn-dark btn-sm" style="flex:1;" ${stObj.shares < 50 ? 'disabled' : ''} onclick="tradeStock('${meta.id}', 'sell')">بيع 50 سهم</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSpaceAndTech() {
+  document.getElementById("spaceLevelBadge").textContent = `نقاط التقنية: ${state.tech}`;
+  document.getElementById("spaceProgramsGrid").innerHTML = SPACE_PROGRAMS.map(sp => {
+    const done = state.spaceUnlocked.includes(sp.id);
+    return `
+      <div class="card" style="margin-bottom:0;border-color:${done ? 'var(--gold)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span class="badge ${done ? 'badge-gold' : 'badge-purple'}">${done ? 'مُطلق في المدار ✓' : 'برنامج فضائي'}</span>
+          <span style="font-size:12px;color:var(--gold-light);font-weight:800;">$${sp.cost}B</span>
+        </div>
+        <h4 style="font-size:14px;color:#fff;margin-bottom:4px;">${sp.name}</h4>
+        <p style="font-size:11.5px;color:var(--green);margin-bottom:9px;">${sp.desc}</p>
+        <button class="btn ${done ? 'btn-success' : 'btn-gold'} btn-sm btn-block" ${done ? 'disabled' : ''} onclick="unlockSpaceProgram('${sp.id}')">
+          ${done ? 'يعمل بنجاح في المدار ✓' : 'تمويل وإطلاق 🚀'}
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("techUnlockedBadge").textContent = `${state.techUnlocked.length} / ${TECH_TREE.length} مكتشفة`;
+  document.getElementById("techTreeGrid").innerHTML = TECH_TREE.map(t => {
+    const done = state.techUnlocked.includes(t.id);
+    return `
+      <div class="card" style="margin-bottom:0;border-color:${done ? 'var(--green)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <strong style="font-size:13px;color:${done ? 'var(--green)' : '#fff'};">${done ? '✅' : '🔬'} ${t.name}</strong>
+          <span style="font-size:11.5px;color:var(--gold-light);font-weight:800;">$${t.cost}B</span>
+        </div>
+        <p style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px;">${t.desc}</p>
+        <button class="btn ${done ? 'btn-dark' : 'btn-gold'} btn-sm btn-block" ${done ? 'disabled' : ''} onclick="unlockTechNode('${t.id}')">
+          ${done ? 'مُفعّلة' : 'بحث وتطوير'}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderRegionsAndIntel() {
+  const emBtn = document.getElementById("emergencyBtn");
+  emBtn.textContent = state.emergencyActive ? "✅ رفع حالة الطوارئ" : "🚨 إعلان حالة الطوارئ";
+
+  document.getElementById("regionsGrid").innerHTML = state.regions.map(r => `
+    <div class="card" style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="font-size:14px;color:#fff;">📍 ${r.name}</strong>
+        <span class="badge ${r.risk <= 25 ? 'badge-green' : 'badge-red'}">مخاطر: ${r.risk}%</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">
+        الولاء: <strong style="color:var(--gold-light);">${r.loyalty}%</strong> • الازدهار: <strong style="color:var(--green);">${r.prosperity}%</strong>
+      </div>
+      <div class="progress-wrap" style="margin-bottom:9px;"><div class="progress-fill green" style="width:${r.loyalty}%;"></div></div>
+      <button class="btn btn-dark btn-sm btn-block" onclick="developRegion('${r.id}')">تنمية الإقليم وخدمات المواطنين ($3B)</button>
+    </div>
+  `).join("");
+
+  const targets = COUNTRIES_DATA.filter(c => c.id !== state.countryId);
+  document.getElementById("intelTargetSelect").innerHTML = targets.map(c => `<option value="${c.id}">${c.name} (مخابرات: ${c.intel})</option>`).join("");
+}
+
+function renderProjectsAndTrade() {
+  document.getElementById("intlProjCountBadge").textContent = `${Object.keys(state.intlProjects).length} / ${INTL_PROJECTS.length} نشطة`;
+  document.getElementById("intlProjectsGrid").innerHTML = INTL_PROJECTS.map(ip => {
+    const pr = state.intlProjects[ip.id];
+    const partner = state.relations.find(r => r.id === ip.partnerId);
+    const pct = pr ? Math.min(100, Math.round((pr.progress / ip.months) * 100)) : 0;
+    return `
+      <div class="card" style="margin-bottom:0;border-color:${pr?.completed ? 'var(--gold)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;flex-wrap:wrap;gap:5px;">
+          <span class="badge badge-blue">الشريك: ${partner?.name} (${ip.minScore}%+)</span>
+          <span style="font-size:12px;color:var(--gold-light);font-weight:800;">حصتك: $${ip.yourCost}B</span>
+        </div>
+        <h4 style="font-size:14.5px;color:#fff;margin-bottom:4px;">${ip.name}</h4>
+        <p style="font-size:12px;color:var(--green);margin-bottom:9px;">${ip.desc}</p>
+        ${pr ? `<div class="progress-wrap"><div class="progress-fill" style="width:${pct}%;"></div></div>` : `<button class="btn btn-gold btn-sm btn-block" onclick="startIntlProject('${ip.id}')">توقيع الشراكة 🌍</button>`}
+      </div>
+    `;
+  }).join("");
+
+  const completedCount = Object.values(state.projects).filter(x => x.completed).length;
+  document.getElementById("completedProjectsCount").textContent = `${completedCount} / ${MEGA_PROJECTS.length} مكتملة`;
+  document.getElementById("projectsGrid").innerHTML = MEGA_PROJECTS.map(mp => {
+    const pr = state.projects[mp.id];
+    const pct = pr ? Math.min(100, Math.round((pr.progress / mp.months) * 100)) : 0;
+    return `
+      <div class="card" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span class="badge badge-gold">المدة: ${mp.months} أشهر</span>
+          <span style="font-size:12px;color:var(--gold-light);font-weight:800;">$${mp.cost}B</span>
+        </div>
+        <h4 style="font-size:14.5px;color:#fff;margin-bottom:4px;">${mp.name}</h4>
+        <p style="font-size:12px;color:var(--green);margin-bottom:9px;">${mp.bonusText}</p>
+        ${pr ? `<div class="progress-wrap"><div class="progress-fill green" style="width:${pct}%;"></div></div>` : `<button class="btn btn-gold btn-sm btn-block" onclick="startMegaProject('${mp.id}')">بدء المشروع 🚀</button>`}
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("tariffBadge").textContent = `الرسوم الجمركية: ${state.tariffRate}%`;
+  const r = state.resources;
+  const resItems = [
+    { label: "احتياطي وإنتاج النفط", val: r.oil },
+    { label: "الغاز الطبيعي المسال", val: r.gas },
+    { label: "اليورانيوم والوقود النووي", val: r.uranium },
+    { label: "المعادن النادرة والليثيوم", val: r.minerals },
+    { label: "الأمن المائي والتحلية", val: r.water },
+    { label: "الأمن الغذائي والمحاصيل", val: r.food }
+  ];
+  document.getElementById("resourcesGrid").innerHTML = resItems.map(item => `
+    <div class="kpi-box">
+      <div style="display:flex;justify-content:space-between;font-size:12px;"><span>${item.label}</span><strong style="color:var(--gold-light);display:inline;">${item.val}%</strong></div>
+      <div class="progress-wrap"><div class="progress-fill green" style="width:${item.val}%;"></div></div>
+    </div>
+  `).join("");
+
+  document.getElementById("activePoliciesCount").textContent = `${state.activePolicies.length} / ${POLICIES_DATA.length} مفعّلة`;
+  document.getElementById("policiesGrid").innerHTML = POLICIES_DATA.map(p => {
+    const active = state.activePolicies.includes(p.id);
+    return `
+      <div class="card" style="margin-bottom:0;border-color:${active ? 'var(--gold)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span class="badge">${p.cat}</span><span style="font-size:12px;color:var(--gold-light);">$${p.cost}B</span></div>
+        <h4 style="font-size:13.5px;color:#fff;margin-bottom:4px;">${p.name}</h4>
+        <p style="font-size:11.5px;color:var(--text-secondary);margin-bottom:9px;">${p.desc}</p>
+        <button class="btn ${active ? 'btn-danger' : 'btn-gold'} btn-sm btn-block" onclick="togglePolicy('${p.id}')">${active ? 'إلغاء ✕' : 'إقرار ✓'}</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderDiplomacy() {
+  document.getElementById("vetoBadge").textContent = state.hasVeto ? "عضو دائم بحق الفيتو 👑" : "عضو بالجمعية العامة";
+  const vBtn = document.getElementById("vetoActionBtn");
+  vBtn.disabled = state.hasVeto;
+  vBtn.textContent = state.hasVeto ? "مقعد الفيتو مُفعّل ✓" : "الترشح لمقعد الفيتو ($15B)";
+
+  document.getElementById("relationsGrid").innerHTML = state.relations.map(r => `
+    <div class="card" style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <h4 style="font-size:14.5px;color:#fff;">${r.name}</h4>
+        <span class="badge ${r.score >= 70 ? 'badge-green' : r.score >= 50 ? 'badge-gold' : 'badge-red'}">${r.score}%</span>
+      </div>
+      <div class="progress-wrap" style="margin-bottom:9px;"><div class="progress-fill" style="width:${r.score}%;"></div></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;">
+        ${r.trade ? '<span class="badge badge-green">اتفاق تجاري</span>' : ''}
+        ${r.pact ? '<span class="badge badge-blue">تحالف عسكري</span>' : ''}
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button class="btn btn-dark btn-sm" onclick="diploAction('${r.id}', 'visit')">زيارة ($2B)</button>
+        <button class="btn btn-dark btn-sm" ${r.trade ? 'disabled' : ''} onclick="diploAction('${r.id}', 'trade')">تجارة (60%+)</button>
+        <button class="btn btn-gold btn-sm" ${r.pact ? 'disabled' : ''} onclick="diploAction('${r.id}', 'pact')">تحالف (75%+)</button>
+        ${r.pact ? `<button class="btn btn-success btn-sm" onclick="diploAction('${r.id}', 'aid')">طلب إمداد</button>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderCabinet() {
+  document.getElementById("cabinetGrid").innerHTML = CABINET_ROLES.map(role => {
+    const cand = role.candidates.find(c => c.id === state.cabinet[role.id]) || role.candidates[0];
+    return `
+      <div class="card" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:5px;">${role.icon} ${role.title}</span>
+            <h3 style="font-size:14.5px;color:#fff;">${cand.name}</h3>
+            <p style="font-size:11.5px;color:var(--green);margin-top:3px;">${cand.perk}</p>
+          </div>
+          <button class="btn btn-dark btn-sm" onclick="openMinisterModal('${role.id}')">تغيير</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("corruptionBadge").textContent = `مؤشر الفساد: ${state.corruption}%`;
+  document.getElementById("armyLoyaltyVal").textContent = `${state.armyLoyalty}%`;
+  document.getElementById("tycoonLoyaltyVal").textContent = `${state.tycoonLoyalty}%`;
+}
+
+function renderLegacy() {
+  document.getElementById("challengesGrid").innerHTML = CHALLENGES_LIST.map(ch => `
+    <div class="card" style="margin-bottom:0;border-color:${state.challengeId === ch.id ? 'var(--gold)' : 'var(--border-subtle)'};">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+        <strong style="font-size:14px;color:#fff;">${ch.title}</strong>
+        <span class="badge badge-purple">${ch.badge}</span>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-secondary);margin-bottom:9px;">${ch.desc}</p>
+      <button class="btn btn-gold btn-sm btn-block" onclick="startChallenge('${ch.id}')">بدء هذا التحدي 🔥</button>
+    </div>
+  `).join("");
+
+  document.getElementById("achievementsProgress").textContent = `${state.unlockedAchievements.length} / ${ACHIEVEMENTS_LIST.length}`;
+  document.getElementById("legacyStatsGrid").innerHTML = `
+    <div class="kpi-box"><span>الأشهر في الحكم</span><strong class="val-gold">${state.totalMonths} شهراً</strong></div>
+    <div class="kpi-box"><span>القرارات المتخذة</span><strong class="val-blue">${state.decisionsCount} قراراً</strong></div>
+    <div class="kpi-box"><span>الحروب المنتصرة</span><strong class="val-green">${state.warsWon} انتصارات</strong></div>
+  `;
+  document.getElementById("achievementsGrid").innerHTML = ACHIEVEMENTS_LIST.map(a => {
+    const unlocked = state.unlockedAchievements.includes(a.id);
+    return `
+      <div class="card" style="margin-bottom:0;opacity:${unlocked ? 1 : 0.62};border-color:${unlocked ? 'var(--gold)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+          <strong style="font-size:13.5px;color:${unlocked ? 'var(--gold-light)' : '#fff'};">${unlocked ? '🏅' : '🔒'} ${a.title}</strong>
+          <span class="badge ${unlocked ? 'badge-gold' : ''}">${unlocked ? 'مُنجز' : 'مقفل'}</span>
+        </div>
+        <p style="font-size:11.5px;color:var(--text-secondary);">${a.desc}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSavesView() {
+  const grid = document.getElementById("saveSlotsFullGrid");
+  grid.innerHTML = [1, 2, 3, 4, 5, 6].map(slot => {
+    const saved = loadGameFromSlot(slot);
+    const isCurrent = currentSlot === slot;
+    let infoHtml = `<div style="font-size:12px;color:var(--text-muted);">خانة فارغة — متاحة للحفظ</div>`;
+    if (saved) {
+      const c = getCountry(saved.countryId);
+      const y = Math.floor((saved.totalMonths - 1) / 12) + 1;
+      const m = MONTHS_AR[(saved.totalMonths - 1) % 12];
+      infoHtml = `
+        <div style="font-size:12.5px;color:#fff;font-weight:700;">${c.name} (${m} • السنة ${y})</div>
+        <div style="font-size:11.5px;color:var(--gold-light);">الخزينة: $${saved.treasury.toFixed(1)}B • الشعبية: ${saved.approval}% • الجيش: ${saved.military}</div>
+      `;
+    }
+    return `
+      <div class="card" style="margin-bottom:0;border-color:${isCurrent ? 'var(--gold)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="color:var(--gold-light);font-size:14px;">خانة الحفظ #${slot} ${slot === 6 ? '(نسخة احتياطية تلقائية)' : ''}</strong>
+          ${isCurrent ? '<span class="badge badge-green">الخانة النشطة ✓</span>' : ''}
+        </div>
+        ${infoHtml}
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" style="flex:1;" ${!saved ? 'disabled' : ''} onclick="switchSaveSlot(${slot})">تحميل ومتابعة ▶</button>
+          <button class="btn btn-dark btn-sm" style="flex:1;" onclick="currentSlot=${slot};saveGame(true);renderAll();showToast('تم الحفظ في الخانة #${slot}');">حفظ هنا 💾</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderAll() {
+  renderTopBar();
+  renderHome();
+  renderEvents();
+  renderWars();
+  renderNuclear();
+  renderMarkets();
+  renderSpaceAndTech();
+  renderRegionsAndIntel();
+  renderProjectsAndTrade();
+  renderDiplomacy();
+  renderCabinet();
+  renderLegacy();
+  renderSavesView();
+}
+
+/* ============================================================================
+   10. التنقل، خانات الحفظ، التصدير، والاستيراد
+   ============================================================================ */
+function switchView(viewName) {
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+  document.querySelectorAll(".main-tab-btn").forEach(btn => btn.classList.remove("active"));
+  document.getElementById(`view-${viewName}`).classList.add("active");
+  document.getElementById(`tab-${viewName}`).classList.add("active");
+  if (viewName === "home") setTimeout(drawPerfCanvas, 30);
+  if (viewName === "saves") renderSavesView();
+}
+
+function switchProjTab(tabName, btn) {
+  ["intl", "local", "trade", "policies"].forEach(t => {
+    document.getElementById(`proj-tab-${t}`).style.display = (t === tabName) ? "block" : "none";
+  });
+  btn.parentElement.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function openCountryModal() {
+  renderCountrySelection();
+  document.getElementById("countryModal").classList.add("open");
+}
+
+function renderCountrySelection() {
+  const q = (document.getElementById("countrySearchInput")?.value || "").trim().toLowerCase();
+  const filtered = COUNTRIES_DATA.filter(c => c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q));
+  document.getElementById("countrySelectionGrid").innerHTML = filtered.map(c => `
+    <div class="country-select-item" onclick="startNewCampaign('${c.id}')">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;">
+        ${renderCountryEmblemSvg(c)}
+        <div>
+          <strong style="font-size:14px;color:#fff;display:block;">${c.name}</strong>
+          <span style="font-size:11px;color:var(--gold-light);">${c.region} • ناتج: $${c.gdp}B</span>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text-secondary);">${c.trait}</p>
+    </div>
+  `).join("");
+}
+
+function startNewCampaign(countryId, challengeId = "ch_none") {
+  state = createInitialState(countryId, challengeId);
+  saveGame(true);
+  closeModal("countryModal");
+  renderAll();
+  showToast(`بدأت حملة قيادة ${getCountry(countryId).name}!`);
+}
+
+function startChallenge(challengeId) {
+  state = createInitialState(state.countryId, challengeId);
+  saveGame(true);
+  switchView("home");
+  renderAll();
+  showToast("🔥 بدأ وضع التحدي الخاص! أظهر مهاراتك القيادية.");
+}
+
+function switchSaveSlot(slot) {
+  currentSlot = slot;
+  const loaded = loadGameFromSlot(slot);
+  state = loaded || createInitialState("sa");
+  saveGame();
+  renderAll();
+  showToast(`تم التحميل والمتابعة من الخانة #${slot}`);
+}
+
+function exportBackupText() {
+  const code = JSON.stringify(state);
+  const area = document.getElementById("backupCodeArea");
+  area.value = code;
+  area.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  showToast("📋 تم توليد ونسخ كود الحفظ الكامل!");
+}
+
+function importBackupText() {
+  const raw = document.getElementById("backupCodeArea").value.trim();
+  if (!raw) return showToast("الصق كود الحفظ في المربع أولاً.");
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed.countryId) throw new Error();
+    state = parsed;
+    saveGame(true);
+    renderAll();
+    showToast("✅ تم استعادة التقدم بنجاح وحفظه!");
+  } catch (e) {
+    showToast("❌ كود الحفظ غير صالح.");
+  }
+}
+
+function downloadSaveJsonFile() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+  const a = document.createElement("a");
+  a.setAttribute("href", dataStr);
+  a.setAttribute("download", `supreme-sovereignty-save-${state.countryId}.json`);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast("⬇️ تم تحميل ملف الحفظ (.json) على جهازك!");
+}
+
+function importSaveJsonFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.countryId) throw new Error();
+      state = parsed;
+      saveGame(true);
+      renderAll();
+      showToast("✅ تم استيراد ملف الحفظ بنجاح!");
+    } catch (err) {
+      showToast("❌ تعذر قراءة ملف الحفظ.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function showToast(msg) {
+  const container = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 220); }, 3000);
+}
+
+window.addEventListener("resize", () => {
+  if (document.getElementById("view-home").classList.contains("active")) drawPerfCanvas();
+});
+
+window.addEventListener("beforeunload", () => {
+  if (state) saveGame();
+});
+
+window.onload = function () {
+  const hadSaveBeforeBoot = hasAnySavedGame();
+  try {
+    const meta = JSON.parse(storageGet(META_KEY) || "{}");
+    if (meta.lastSlot) currentSlot = meta.lastSlot;
+  } catch (e) {}
+
+  state = loadGameFromSlot(currentSlot) || [1,2,3,4,5,6].map(loadGameFromSlot).find(Boolean) || createInitialState("sa");
+  saveGame();
+  renderAll();
+  if (hadSaveBeforeBoot) {
+    openWelcomeResumeModal();
+  }
+};
+</script>
+</body>
+</html>
