@@ -374,6 +374,69 @@
   .kpi-box span { font-size: 11px; color: var(--text-secondary); display: block; }
   .kpi-box strong { font-size: 14px; font-weight: 800; margin-top: 2px; display: block; }
 
+  /* بطاقة توقيع المطور في الصفحة الرئيسية */
+  .creator-signature-card {
+    background: radial-gradient(circle at bottom right, rgba(212, 175, 55, 0.16), transparent 60%),
+                linear-gradient(145deg, #131d34 0%, #090e1a 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 13px 16px;
+    margin-bottom: 13px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .creator-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .creator-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(56,189,248,0.12));
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .creator-name {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+
+  .creator-snap {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    flex-wrap: wrap;
+  }
+
+  .snap-handle {
+    direction: ltr;
+    unicode-bidi: isolate;
+    background: rgba(5, 8, 17, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #fff;
+    padding: 1px 8px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 12px;
+  }
+
   .btn {
     border: 1px solid transparent;
     border-radius: var(--radius-md);
@@ -774,6 +837,24 @@
             غرفة القرارات ⚖️
           </button>
         </div>
+      </div>
+
+      <!-- بطاقة توقيع المطور في الصفحة الرئيسية -->
+      <div class="creator-signature-card">
+        <div class="creator-info">
+          <div class="creator-avatar">👑</div>
+          <div>
+            <div class="creator-name">نواف الغامدي</div>
+            <div class="creator-snap">
+              <span>سناب شات:</span>
+              <span class="snap-handle" id="creatorSnapHandle">n.9e6</span>
+              <span class="badge badge-gold">السيادة العليا</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-gold btn-sm" id="copySnapBtn" onclick="copySnapHandle()">
+          📋 نسخ السناب (n.9e6)
+        </button>
       </div>
 
       <!-- تقرير آخر دور وردود الخصوم -->
@@ -1229,7 +1310,7 @@
     <div class="modal-box" style="max-width:560px;text-align:center;">
       <div style="font-size:42px;margin-bottom:6px;">♛</div>
       <h2 style="font-size:21px;color:var(--gold-light);font-weight:900;margin-bottom:4px;">السيادة العليا — النسخة الواقعية الصارمة</h2>
-      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:16px;">موازين عسكرية وميزانيات واقعية • حد أقصى 4 حركات لكل دور</p>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:16px;">نواف الغامدي • سناب: n.9e6 • حد أقصى 4 حركات لكل دور</p>
       <div id="welcomeResumeBody"></div>
     </div>
   </div>
@@ -1299,12 +1380,29 @@ function toggleSound() {
   if (soundEnabled) playTone(660, 0.09);
 }
 
+/* نسخ سريع لحساب السناب n.9e6 */
+function copySnapHandle() {
+  const handle = "n.9e6";
+  let copied = false;
+  try {
+    const tempInput = document.createElement("input");
+    tempInput.value = handle;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    tempInput.setSelectionRange(0, handle.length);
+    copied = document.execCommand("copy");
+    document.body.removeChild(tempInput);
+  } catch (e) {}
+
+  if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(handle).catch(() => {});
+  }
+  playTone(740, 0.09, "triangle");
+  showToast(`📋 تم نسخ حساب السناب: ${handle}`);
+}
+
 /* ============================================================================
    2. قاعدة بيانات الدول الواقعية (32 دولة بميزانيات وقوات واقعية)
-   - gdp: الناتج المحلي الإجمالي الحقيقي التقريبي (بمليارات الدولارات)
-   - annualBudget: الميزانية العامة السنوية التقريبية (بمليارات الدولارات)
-   - treasury: الاحتياطي النقدي / السيادي المتاح في الخزينة (بمليارات الدولارات)
-   - forces: { troops (آلاف الجنود), tanks, aircraft, naval, carriers, subs, airDef, missiles, warheads, projection (1..100 مدى إسقاط القوة عبر البحار والقارات) }
    ============================================================================ */
 const MAX_ACTIONS_PER_TURN = 4;
 
@@ -1344,7 +1442,7 @@ const COUNTRIES_DATA = [
 ];
 
 /* ============================================================================
-   3. حساب القوة العسكرية الحقيقية وميزان القوى الواقعي (بدون عداد مئوي وهمي)
+   3. حساب القوة العسكرية الحقيقية وميزان القوى الواقعي
    ============================================================================ */
 function computeRealMilitaryPowerIndex(forces, readiness = 80, logistics = 80) {
   if (!forces) return 0;
@@ -1375,16 +1473,14 @@ function evaluateWarMatchup(attackerState, targetCountry, warType, mobilizePct, 
   const allyPI = alliesList.reduce((sum, rel) => sum + Math.round((rel.milPower || 60) * 1.8), 0);
   const totalAttackPI = Math.round(myPI + allyPI);
 
-  // إسقاط القوة عبر المسافات والبحار (واقعية صارمة ضد القوى العظمى البعيدة)
   const sameRegion = attackerState.region === targetCountry.region;
   const targetProj = targetCountry.forces.projection || 50;
   const myProj = attackerState.forces.projection || 45;
 
   let projectionPenalty = 1.0;
   if (!sameRegion) {
-    // إذا كان الخصم قوة عظمى ذات إسقاط عالمي (مثل أمريكا أو الصين أو روسيا) والهجوم من قارة أخرى
     if (targetProj >= 80 && myProj < 85) {
-      projectionPenalty = 0.52; // صعوبة بالغة في إسقاط قوة عظمى عبر المحيطات
+      projectionPenalty = 0.52;
     } else if (myProj < 65) {
       projectionPenalty = 0.65;
     } else {
@@ -1392,7 +1488,6 @@ function evaluateWarMatchup(attackerState, targetCountry, warType, mobilizePct, 
     }
   }
 
-  // معاقبة الهجوم المباشر ضد دولة تمتلك رؤوساً نووية دون ردع مماثل
   const enemyNukes = targetCountry.forces.warheads || 0;
   const myNukes = attackerState.nuclear.warheads || 0;
   let nuclearFactor = 1.0;
@@ -1425,7 +1520,7 @@ function evaluateWarMatchup(attackerState, targetCountry, warType, mobilizePct, 
 }
 
 /* ============================================================================
-   4. بيانات الميزات الموسّعة (+100 ميزة إضافية)
+   4. بيانات الميزات والأنظمة
    ============================================================================ */
 const STOCKS_DATA = [
   { id: "stk1", name: "شركة الطاقة الوطنية العملاقة", sector: "طاقة", price: 120, div: 0.015 },
@@ -1674,7 +1769,7 @@ function computeTotalScenarioCombinations() {
   SCENARIO_BLUEPRINTS.forEach(bp => {
     total += bp.subjects.length * bp.contexts.length * 145;
   });
-  return total; // يتجاوز 5,400 تركيبة وسيناريو
+  return total;
 }
 
 const INTL_PROJECTS = [
@@ -1896,14 +1991,6 @@ function loadGameFromSlot(slot) {
   return null;
 }
 
-function hasAnySavedGame() {
-  for (let i = 1; i <= 6; i++) {
-    if (loadGameFromSlot(i)) return true;
-  }
-  return false;
-}
-
-/* استهلاك حركة واحدة من أصل 4 حركات في الدور الحالي */
 function consumeTurnAction(actionLabel = "حركة سيادية") {
   if (!state) return false;
   if (typeof state.actionsRemaining !== "number") state.actionsRemaining = MAX_ACTIONS_PER_TURN;
@@ -2070,7 +2157,7 @@ function buildDynamicScenario(st) {
 }
 
 /* ============================================================================
-   8. الحسابات الاقتصادية الواقعية وإنهاء الدور (ردود الخصوم والاستنزاف)
+   8. الحسابات الاقتصادية الواقعية وإنهاء الدور
    ============================================================================ */
 function getCountry(id) { return COUNTRIES_DATA.find(c => c.id === id) || COUNTRIES_DATA[16]; }
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
@@ -2092,7 +2179,6 @@ function getCabinetModifiers(st) {
   return mods;
 }
 
-/* معايرة الميزانية الشهرية بناءً على الميزانية السنوية الحقيقية للدولة ومعدلات السياسة */
 function calculateMonthlyEconomy(st) {
   const c = getCountry(st.countryId);
   const cab = getCabinetModifiers(st);
@@ -2197,7 +2283,6 @@ function generateImmediateScenario() {
   showToast("وصل ملف طارئ جديد إلى غرفة القرارات.");
 }
 
-/* تنفيذ نهاية الدور (شهر أو ربع سنة) مع تجديد الحركات الـ 4 وتوليد ردود الخصوم */
 function executeTurnResolution() {
   const steps = state.turnMode === "quarterly" ? 3 : 1;
   const turnReports = [];
@@ -2266,7 +2351,6 @@ function processSingleMonth() {
   state.inflation = +clamp(state.inflation + inflDelta, 0.4, 24).toFixed(1);
   state.gdp = Math.round(state.gdp * (1 + (state.growth / 1200)));
 
-  // تحديث الفئات والبرلمان
   state.demographics.youth = clamp(Math.round(state.approval + (state.tech * 0.08) - 2), 10, 100);
   state.demographics.workers = clamp(Math.round(state.approval + (state.budget.subsidies - 35) * 0.15), 10, 100);
   state.demographics.military = clamp(Math.round(state.armyLoyalty * 0.5 + state.readiness * 0.5), 10, 100);
@@ -2276,7 +2360,6 @@ function processSingleMonth() {
   state.parliamentBlocs[0].support = clamp(Math.round(state.approval * 0.7 + state.stability * 0.3), 15, 98);
   state.parliamentBlocs[1].support = clamp(Math.round(state.demographics.business * 0.8 + 10), 15, 98);
 
-  // تحديث أسعار البورصة
   Object.keys(state.stocks).forEach(sid => {
     const s = state.stocks[sid];
     s.prevPrice = s.price;
@@ -2284,7 +2367,6 @@ function processSingleMonth() {
     s.price = Math.max(15, +(s.price * (1 + pct)).toFixed(1));
   });
 
-  // تقدم المشاريع
   Object.keys(state.projects).forEach(mpId => {
     const pr = state.projects[mpId];
     const meta = MEGA_PROJECTS.find(m => m.id === mpId);
@@ -2315,7 +2397,6 @@ function processSingleMonth() {
     }
   });
 
-  // حلقة الحروب وردود أفعال الخصوم دور بعد دور
   const warLogs = processActiveWarsTurn();
   logs.push(...warLogs);
 
@@ -2329,7 +2410,7 @@ function processSingleMonth() {
 }
 
 /* ============================================================================
-   9. غرفة الحرب الواقعية متعددة المسارح وردود أفعال الخصوم (حد 4 حركات/دور)
+   9. غرفة الحرب الواقعية متعددة المسارح وردود أفعال الخصوم
    ============================================================================ */
 function renderWarBalancePreview() {
   const targetId = document.getElementById("warTargetSelect")?.value;
@@ -2387,8 +2468,6 @@ function declareNewWar() {
 
   const evalRes = evaluateWarMatchup(state, target, warType, mobilizePct, selectedAllies);
   const typeLabels = { total: "حرب شاملة", air: "حملة تفوق جوي", naval: "حصار بحري", proxy: "حرب بالوكالة" };
-
-  // سيطرة أولية واقعية: متفوق يبدأ أعلى قليلاً، والخصم الأقوى يبدأ بأفضلية دفاعية
   const initialControl = clamp(Math.round(35 + (evalRes.ratio - 0.8) * 22), 12, 62);
 
   state.activeWars.push({
@@ -2402,7 +2481,6 @@ function declareNewWar() {
     yourPower: evalRes.effectiveAttackPI,
     enemyPower: evalRes.enemyPI,
     enemyForces: { ...target.forces },
-    // مسارح متعددة واقعية
     theaters: {
       air: clamp(initialControl + 5, 10, 75),
       naval: clamp(initialControl, 10, 75),
@@ -2422,12 +2500,10 @@ function declareNewWar() {
   showToast(`⚔️ بدأت ${typeLabels[warType]} ضد ${target.name} (تبقّت ${state.actionsRemaining} حركات هذا الدور).`);
 }
 
-/* معالجة الدور وردود أفعال الخصوم التلقائية */
 function processActiveWarsTurn() {
   const warLogs = [];
   state.activeWars.forEach(war => {
     war.months += 1;
-    // استنزاف متبادل واقعي
     const ratio = war.yourPower / Math.max(1, war.enemyPower);
     const swing = clamp((ratio - 0.95) * 14 + (Math.random() * 10 - 6), -12, 13);
 
@@ -2437,14 +2513,12 @@ function processActiveWarsTurn() {
     war.theaters.capital = clamp(Math.round((war.theaters.border + war.theaters.air) * 0.42), 0, 100);
     war.control = Math.round((war.theaters.air * 0.25) + (war.theaters.naval * 0.2) + (war.theaters.border * 0.3) + (war.theaters.capital * 0.25));
 
-    // خسائر واستنزاف القوات والجاهزية
     state.forces.troops = Math.max(10, state.forces.troops - Math.round(war.monthlyCost * 0.8));
     state.forces.tanks = Math.max(5, state.forces.tanks - Math.round(war.monthlyCost * 1.2));
     state.readiness = clamp(state.readiness - 2, 25, 100);
     state.logistics = clamp(state.logistics - 2, 25, 100);
     war.prisoners += Math.max(0, Math.round(swing * 120));
 
-    // رد فعل الخصم
     if (swing < -2) {
       war.lastEnemyResponse = `هجوم مضاد من ${war.targetName} أبطأ تقدمك واستنزف الإمدادات (السيطرة الكلية ${war.control}%).`;
       warLogs.push(`رد فعل الخصم (${war.targetName}): شنّ هجوماً مضاداً وتراجعت السيطرة إلى ${war.control}%.`);
@@ -2456,7 +2530,6 @@ function processActiveWarsTurn() {
   return warLogs;
 }
 
-/* تنفيذ حركة تكتيكية في الجبهة (تستهلك 1 حركة من أصل 4 في الدور) */
 function warTacticalAction(warId, action) {
   if (!consumeTurnAction("عملية عسكرية")) return;
   const war = state.activeWars.find(w => w.id === warId);
@@ -3137,7 +3210,6 @@ function renderHome() {
   document.getElementById("kpiPoolCount").textContent = `${computeTotalScenarioCombinations().toLocaleString()}+ تركيبة`;
   document.getElementById("kpiAlliesVassals").textContent = `${state.relations.filter(r => r.pact).length} تحالف • ${state.vassals.length} تابع`;
 
-  // تقرير نهاية الدور وردود الخصوم
   const repCard = document.getElementById("turnReportCard");
   if (state.lastTurnReports && state.lastTurnReports.length > 0) {
     repCard.style.display = "block";
@@ -3238,17 +3310,17 @@ function formatEffectTags(effects) {
   const labels = {
     treasury: ["الخزينة", "B$"], approval: ["الشعبية", "%"], stability: ["الاستقرار", "%"],
     readiness: ["الجاهزية", "%"], logistics: ["اللوجستيات", "%"], influence: ["النفوذ", ""],
-    intel: ["المخابرات", ""], tech: ["التقنية", ""], growth: ["النمو", "%"], inflation: ["التضخم", "%"],
-    corruption: ["الفساد", "%"], tanks: ["دبابات", ""], aircraft: ["مقاتلات", ""],
-    nukeProg: ["التقدم النووي", "%"], nukeSuspicion: ["الشكوك", "%"], nukeStealth: ["التمويه", "%"], regionBoost: ["الأقاليم", "%"]
+    intel: ["المخابرات", ""], tech: ["التقنية", ""], growth: ["النمو", "%"],
+    inflation: ["التضخم", "%"], corruption: ["الفساد", "%"], tanks: ["دبابات", ""],
+    aircraft: ["مقاتلات", ""], airDef: ["دفاع جوي", ""], missiles: ["صواريخ", ""],
+    nukeProg: ["التقدم النووي", "%"], nukeSuspicion: ["الشكوك النووية", "%"], nukeStealth: ["التمويه النووي", "%"],
+    resBoost: ["الموارد", "%"], resWater: ["المياه", "%"], resFood: ["الغذاء", "%"], resMin: ["المعادن", "%"], regionBoost: ["ولاء الأقاليم", "%"]
   };
   return Object.keys(effects).map(k => {
-    const val = effects[k];
-    if (!val || !labels[k]) return "";
-    const [name, unit] = labels[k];
-    const isBadWhenPos = ["inflation", "corruption", "nukeSuspicion"].includes(k);
-    const cls = isBadWhenPos ? (val > 0 ? "eff-neg" : "eff-pos") : (val > 0 ? "eff-pos" : "eff-neg");
-    return `<span class="eff-tag ${cls}">${name} ${val > 0 ? "+" : ""}${val}${unit}</span>`;
+    const val = effects[k], meta = labels[k];
+    if (!meta || val === 0) return "";
+    const isGood = (k === "inflation" || k === "corruption" || k === "nukeSuspicion") ? val < 0 : val > 0;
+    return `<span class="eff-tag ${isGood ? 'eff-pos' : 'eff-neg'}">${val > 0 ? '+' : ''}${val}${meta[1]} ${meta[0]}</span>`;
   }).filter(Boolean).join("");
 }
 
@@ -3256,11 +3328,12 @@ function renderEvents() {
   const container = document.getElementById("activeScenarioContainer");
   if (!state.currentScenario) {
     container.innerHTML = `
-      <div style="text-align:center;padding:18px;">
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">تم البت في ملف هذا الدور (الحركات المتبقية: ${state.actionsRemaining}/${MAX_ACTIONS_PER_TURN}).</p>
-        <div class="actions-row" style="justify-content:center;">
+      <div class="kpi-box" style="text-align:center;padding:22px;">
+        <strong style="font-size:15px;color:var(--gold-light);display:block;margin-bottom:6px;">لا توجد ملفات معلقة حالياً</strong>
+        <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px;">أنهِ الدور الحالي للانتقال للدور التالي، أو استدعِ ملفاً طارئاً الآن.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
           <button class="btn btn-gold" onclick="executeTurnResolution()">إنهاء الدور والانتقال للتالي ⏭</button>
-          <button class="btn btn-dark" onclick="generateImmediateScenario()">استدعاء ملف إضافي (-4 نفوذ)</button>
+          <button class="btn btn-dark" onclick="generateImmediateScenario()">استدعاء ملف طارئ ⚡</button>
         </div>
       </div>
     `;
@@ -3275,7 +3348,7 @@ function renderEvents() {
       <div class="choices-list">
         ${sc.choices.map((ch, idx) => `
           <button class="choice-btn" onclick="resolveScenarioChoice(${idx})">
-            <div class="choice-head"><span>${ch.label}</span><span class="badge badge-gold">1 حركة من 4</span></div>
+            <div class="choice-head"><span>${idx + 1}. ${ch.label}</span><span class="badge badge-gold">تنفيذ</span></div>
             <div class="choice-effects">${formatEffectTags(ch.effects)}</div>
           </button>
         `).join("")}
@@ -3287,70 +3360,76 @@ function renderEvents() {
 function renderWars() {
   const f = state.forces;
   const pi = computeRealMilitaryPowerIndex(f, state.readiness, state.logistics);
-  const arsenalItems = [
-    { label: "القوات النشطة", val: `${f.troops.toLocaleString()} ألف` },
+  const arsenal = [
+    { label: "القوة الفعلية (PI)", val: pi.toLocaleString() + " PI" },
+    { label: "القوات البرية", val: f.troops.toLocaleString() + " ألف" },
     { label: "الدبابات والمدرعات", val: f.tanks.toLocaleString() },
-    { label: "المقاتلات والطائرات", val: f.aircraft.toLocaleString() },
-    { label: "القطع البحرية / الغواصات", val: `${f.naval} / ${f.subs}` },
-    { label: "حاملات الطائرات", val: `${f.carriers}` },
+    { label: "المقاتلات والمسيّرات", val: f.aircraft.toLocaleString() },
+    { label: "القطع البحرية / حاملات", val: `${f.naval} (${f.carriers})` },
+    { label: "الغواصات الهجومية", val: f.subs },
     { label: "الدفاع الجوي / الصواريخ", val: `${f.airDef} / ${f.missiles}` },
-    { label: "الرؤوس النووية", val: `${f.warheads} ☢️` },
-    { label: "مؤشر القوة الفعلي", val: `${pi.toLocaleString()} PI` }
+    { label: "الجاهزية / اللوجستيات", val: `${state.readiness}% / ${state.logistics}%` }
   ];
-  document.getElementById("arsenalGrid").innerHTML = arsenalItems.map(x => `
-    <div class="kpi-box"><span>${x.label}</span><strong class="val-gold">${x.val}</strong></div>
+  document.getElementById("arsenalGrid").innerHTML = arsenal.map(a => `
+    <div class="kpi-box"><span>${a.label}</span><strong class="val-gold">${a.val}</strong></div>
   `).join("");
 
   document.getElementById("activeWarsLabel").textContent = `${state.activeWars.length} حروب نشطة`;
-  document.getElementById("activeWarsList").innerHTML = state.activeWars.length === 0
-    ? `<p style="font-size:13px;color:var(--text-secondary);">لا توجد جبهات قتالية نشطة حالياً. خطط لحملة عسكرية مدروسة من الأسفل.</p>`
-    : state.activeWars.map(war => `
-      <div class="card war-front-card" style="margin-bottom:11px;">
+  const warsList = document.getElementById("activeWarsList");
+  if (state.activeWars.length === 0) {
+    warsList.innerHTML = `<p style="font-size:13px;color:var(--text-secondary);">لا توجد حروب نشطة حالياً. يمكنك التخطيط لحملة جديدة أدناه.</p>`;
+  } else {
+    warsList.innerHTML = state.activeWars.map(war => `
+      <div class="card war-front-card">
         <div class="card-header">
           <div>
-            <div class="card-title">⚔️ حرب ضد ${war.targetName} (${war.warTypeLabel})</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">المدة: ${war.months} أشهر • التكلفة: $${war.monthlyCost}B/شهر • الأسرى: ${war.prisoners.toLocaleString()} • الحلفاء: ${war.allies.length ? war.allies.join("، ") : "منفرد"}</div>
+            <div class="card-title">⚔️ حرب ضد ${war.targetName} — ${war.warTypeLabel}</div>
+            <span style="font-size:11.5px;color:var(--text-secondary);">المدة: ${war.months} أشهر • تكلفة شهرية: $${war.monthlyCost}B • الأسرى: ${war.prisoners} • الحلفاء: ${war.allies.length ? war.allies.join("، ") : "بدون حلفاء"}</span>
           </div>
           <span class="badge badge-red">السيطرة الكلية: ${war.control}%</span>
         </div>
 
         <div class="theater-grid">
-          <div class="theater-box"><span>✈️ السيادة الجوية</span><strong>${war.theaters.air}%</strong><div class="progress-wrap"><div class="progress-fill blue" style="width:${war.theaters.air}%;"></div></div></div>
-          <div class="theater-box"><span>⚓ السيطرة البحرية</span><strong>${war.theaters.naval}%</strong><div class="progress-wrap"><div class="progress-fill" style="width:${war.theaters.naval}%;"></div></div></div>
-          <div class="theater-box"><span>🛡️ الجبهة البرية</span><strong>${war.theaters.border}%</strong><div class="progress-wrap"><div class="progress-fill green" style="width:${war.theaters.border}%;"></div></div></div>
-          <div class="theater-box"><span>🏛️ اقتراب العاصمة</span><strong>${war.theaters.capital}%</strong><div class="progress-wrap"><div class="progress-fill red" style="width:${war.theaters.capital}%;"></div></div></div>
+          <div class="theater-box"><span>✈️ السيادة الجوية</span><strong>${war.theaters.air}%</strong></div>
+          <div class="theater-box"><span>⚓ المسرح البحري</span><strong>${war.theaters.naval}%</strong></div>
+          <div class="theater-box"><span>🛡️ الجبهة الحدودية</span><strong>${war.theaters.border}%</strong></div>
+          <div class="theater-box"><span>🏛️ التقدم نحو العاصمة</span><strong>${war.theaters.capital}%</strong></div>
         </div>
 
-        <div style="font-size:12px;color:#fde68a;background:rgba(5,8,17,0.55);padding:8px 10px;border-radius:8px;margin-bottom:10px;">
-          📡 آخر رد فعل ميداني: ${war.lastEnemyResponse}
+        <div style="font-size:12px;color:#fca5a5;background:rgba(5,8,17,0.55);padding:8px 10px;border-radius:8px;margin-bottom:9px;">
+          📡 آخر رد فعل للخصم: ${war.lastEnemyResponse}
         </div>
 
+        <div class="progress-wrap" style="margin-bottom:11px;"><div class="progress-fill red" style="width:${war.control}%;"></div></div>
         <div class="actions-row" style="margin-top:0;">
-          <button class="btn btn-danger btn-sm" onclick="warTacticalAction('${war.id}', 'surge')">🔥 هجوم بري ($8B)</button>
-          <button class="btn btn-dark btn-sm" onclick="warTacticalAction('${war.id}', 'airstrike')">🚀 قصف جوي وصاروخي ($6B)</button>
-          <button class="btn btn-dark btn-sm" onclick="warTacticalAction('${war.id}', 'callAlly')">🤝 استدعاء حليف</button>
-          ${state.nuclear.warheads > 0 ? `<button class="btn btn-purple btn-sm" onclick="warTacticalAction('${war.id}', 'nukeStrike')">☢️ ضربة نووية تكتيكية</button>` : ""}
-          <button class="btn btn-gold btn-sm" onclick="concludeWar('${war.id}', 'vassal')">👑 فرض وصاية (85%+ وعاصمة 75%+)</button>
-          <button class="btn btn-success btn-sm" onclick="concludeWar('${war.id}', 'reparations')">💰 تعويضات (65%+)</button>
-          <button class="btn btn-dark btn-sm" onclick="concludeWar('${war.id}', 'truce')">🕊️ هدنة</button>
+          <button class="btn btn-danger btn-sm" onclick="warTacticalAction('${war.id}','surge')">هجوم بري منسق ($8B)</button>
+          <button class="btn btn-dark btn-sm" onclick="warTacticalAction('${war.id}','airstrike')">ضربة جوية وصاروخية ($6B)</button>
+          <button class="btn btn-dark btn-sm" onclick="warTacticalAction('${war.id}','callAlly')">استدعاء حليف</button>
+          ${state.nuclear.warheads > 0 ? `<button class="btn btn-purple btn-sm" onclick="warTacticalAction('${war.id}','nukeStrike')">☢️ ضربة نووية تكتيكية</button>` : ""}
+          <button class="btn btn-gold btn-sm" onclick="concludeWar('${war.id}','vassal')">فرض الوصاية والجزية (85%+)</button>
+          <button class="btn btn-success btn-sm" onclick="concludeWar('${war.id}','reparations')">تحصيل تعويضات (65%+)</button>
+          <button class="btn btn-dark btn-sm" onclick="concludeWar('${war.id}','truce')">توقيع هدنة</button>
         </div>
       </div>
     `).join("");
+  }
 
   const sel = document.getElementById("warTargetSelect");
-  const prevVal = sel.value;
-  sel.innerHTML = COUNTRIES_DATA.filter(c => c.id !== state.countryId && !state.vassals.some(v => v.id === c.id))
-    .map(c => `<option value="${c.id}">${c.name} (${c.region} • ميزانية $${c.annualBudget}B)</option>`).join("");
-  if (prevVal && [...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
+  const prevTarget = sel.value;
+  sel.innerHTML = COUNTRIES_DATA.filter(c => c.id !== state.countryId).map(c => {
+    const ePi = computeRealMilitaryPowerIndex(c.forces, 86, 85);
+    return `<option value="${c.id}">${c.name} (${c.region}) — قوة ${ePi.toLocaleString()} PI ${c.forces.warheads ? '☢️' : ''}</option>`;
+  }).join("");
+  if (prevTarget && sel.querySelector(`option[value="${prevTarget}"]`)) sel.value = prevTarget;
 
   const alliesBox = document.getElementById("warAlliesChecklist");
-  const pactRels = state.relations.filter(r => r.pact);
-  alliesBox.innerHTML = pactRels.length === 0
-    ? `<span style="font-size:12px;color:var(--text-secondary);">لا توجد تحالفات عسكرية مفعّلة بعد (يمكن عقدها من قسم الخارجية).</span>`
-    : pactRels.map(r => `
-      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;background:rgba(5,8,17,0.5);padding:7px 10px;border-radius:8px;cursor:pointer;">
-        <input type="checkbox" class="war-ally-chk" value="${r.id}" onchange="renderWarBalancePreview()" ${r.score >= 70 ? "" : "disabled"} />
-        <span>${r.name} (العلاقة: ${r.score}% • قوة ${r.milPower})</span>
+  const pacts = state.relations.filter(r => r.pact);
+  alliesBox.innerHTML = pacts.length === 0
+    ? `<span style="font-size:12px;color:var(--text-secondary);">لا توجد تحالفات عسكرية مفعّلة بعد.</span>`
+    : pacts.map(r => `
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;background:rgba(5,8,17,0.5);padding:7px 9px;border-radius:8px;cursor:pointer;">
+        <input type="checkbox" class="war-ally-chk" value="${r.id}" ${r.score >= 70 ? "checked" : "disabled"} onchange="renderWarBalancePreview()" />
+        <span>${r.name} (علاقة ${r.score}% • قوة ${r.milPower})</span>
       </label>
     `).join("");
 
@@ -3358,31 +3437,32 @@ function renderWars() {
 
   document.getElementById("vassalsCountBadge").textContent = `${state.vassals.length} دول تابعة`;
   document.getElementById("vassalsList").innerHTML = state.vassals.length === 0
-    ? `<p style="font-size:13px;color:var(--text-secondary);">لا توجد دول تابعة تحت وصايتك حالياً.</p>`
-    : state.vassals.map(v => `
-      <div class="kpi-box" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-        <div><strong>👑 ${v.name}</strong><span style="font-size:11.5px;color:var(--text-secondary);">الولاء: ${v.loyalty}%</span></div>
-        <span class="badge badge-gold">جزية: +$${v.tribute}B/شهر</span>
+    ? `<p style="font-size:13px;color:var(--text-secondary);">لا توجد دول تابعة حتى الآن.</p>`
+    : `<div class="grid-2">${state.vassals.map(v => `
+      <div class="kpi-box">
+        <strong style="color:var(--gold-light);font-size:14px;">👑 ${v.name}</strong>
+        <div style="font-size:12px;color:var(--green);margin-top:4px;">الجزية الشهرية: +$${v.tribute}B/شهر</div>
       </div>
-    `).join("");
+    `).join("")}</div>`;
 }
 
 function renderNuclear() {
-  document.getElementById("nukeStageBadge").textContent = `المرحلة ${state.nuclear.stage} / 6`;
-  document.getElementById("nukeProgressVal").textContent = `${state.nuclear.progress}%`;
-  document.getElementById("nukeWarheadsVal").textContent = `${state.nuclear.warheads} رأس`;
-  document.getElementById("nukeStealthVal").textContent = `${state.nuclear.stealth}%`;
-  document.getElementById("nukeSuspicionVal").textContent = `${state.nuclear.suspicion}%`;
+  const n = state.nuclear;
+  document.getElementById("nukeStageBadge").textContent = `المرحلة ${n.stage} / 6`;
+  document.getElementById("nukeProgressVal").textContent = `${n.progress}%`;
+  document.getElementById("nukeWarheadsVal").textContent = `${n.warheads} رأس`;
+  document.getElementById("nukeStealthVal").textContent = `${n.stealth}%`;
+  document.getElementById("nukeSuspicionVal").textContent = `${n.suspicion}%`;
 
   document.getElementById("nuclearStagesGrid").innerHTML = NUCLEAR_STAGES.map(st => {
-    const done = state.nuclear.stage >= st.stage;
+    const done = n.stage >= st.stage;
     return `
-      <div class="kpi-box" style="border-color:${done ? 'rgba(167,139,250,0.55)' : 'rgba(255,255,255,0.07)'};">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <strong style="font-size:13px;color:${done ? '#ddd6fe' : '#fff'};">${st.stage}. ${st.title}</strong>
-          <span class="badge ${done ? 'badge-purple' : ''}">${done ? 'مكتمل ✓' : '$' + st.cost + 'B'}</span>
+      <div class="kpi-box" style="border-color:${done ? 'var(--purple)' : 'rgba(255,255,255,0.06)'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:${done ? 'var(--purple)' : '#fff'};font-size:13px;">${st.stage}. ${st.title}</strong>
+          <span class="badge ${done ? 'badge-purple' : 'badge-gold'}">${done ? 'مكتمل ✓' : '$' + st.cost + 'B'}</span>
         </div>
-        <p style="font-size:11.5px;color:var(--text-secondary);">${st.desc}</p>
+        <p style="font-size:11.5px;color:var(--text-secondary);margin-top:6px;">${st.desc}</p>
       </div>
     `;
   }).join("");
@@ -3392,43 +3472,43 @@ function renderMarkets() {
   const eco = calculateMonthlyEconomy(state);
   document.getElementById("creditRatingBadge").textContent = `التصنيف: ${state.creditRating}`;
   document.getElementById("budRevExp").textContent = `$${eco.revenue}B / $${eco.expense}B`;
-  const netEl = document.getElementById("budNet");
-  netEl.textContent = `${eco.net >= 0 ? '+' : ''}$${eco.net}B`;
-  netEl.className = eco.net >= 0 ? "val-green" : "val-red";
+  const budNetEl = document.getElementById("budNet");
+  budNetEl.textContent = `${eco.net >= 0 ? '+' : ''}$${eco.net}B`;
+  budNetEl.className = eco.net >= 0 ? "val-green" : "val-red";
   document.getElementById("interestRateVal").textContent = `${state.interestRate}%`;
   document.getElementById("goldReserveVal").textContent = `${state.goldReserve} طن`;
   document.getElementById("publicDebtVal").textContent = `$${state.publicDebt}B`;
   document.getElementById("cbdcStatusVal").textContent = state.cbdcLaunched ? "مُطلقة ✓" : "غير مُطلقة";
 
   const sliders = [
-    { key: "incomeTax", label: "ضريبة الدخل الشخصي", val: state.budget.incomeTax, unit: "%" },
-    { key: "corpTax", label: "ضريبة الشركات والأعمال", val: state.budget.corpTax, unit: "%" },
-    { key: "subsidies", label: "الدعم الاجتماعي والغذائي", val: state.budget.subsidies, unit: " نقطة" },
-    { key: "defenseSpend", label: "الإنفاق الدفاعي والصيانة", val: state.budget.defenseSpend, unit: " نقطة" },
-    { key: "welfareSpend", label: "الصحة والتعليم والخدمات", val: state.budget.welfareSpend, unit: " نقطة" }
+    { key: "incomeTax", label: "ضريبة الدخل", val: state.budget.incomeTax, unit: "%", min: 0, max: 45 },
+    { key: "corpTax", label: "ضريبة الشركات", val: state.budget.corpTax, unit: "%", min: 5, max: 40 },
+    { key: "subsidies", label: "الدعم الاجتماعي والغذائي", val: state.budget.subsidies, unit: "%", min: 5, max: 75 },
+    { key: "defenseSpend", label: "الإنفاق الدفاعي والتسليح", val: state.budget.defenseSpend, unit: "%", min: 10, max: 75 },
+    { key: "welfareSpend", label: "الصحة والتعليم والرفاه", val: state.budget.welfareSpend, unit: "%", min: 10, max: 75 }
   ];
   document.getElementById("budgetSlidersContainer").innerHTML = sliders.map(s => `
     <div class="slider-row">
       <div class="slider-top"><span>${s.label}</span><span style="color:var(--gold-light);">${s.val}${s.unit}</span></div>
-      <input type="range" min="5" max="65" value="${s.val}" oninput="updateBudgetSlider('${s.key}', this.value)" />
+      <input type="range" min="${s.min}" max="${s.max}" value="${s.val}" oninput="updateBudgetSlider('${s.key}', this.value)" />
     </div>
   `).join("");
 
-  document.getElementById("stockPortfolioTotalBadge").textContent = `قيمة المحفظة: $${getStockPortfolioValue(state).toFixed(2)}B`;
+  document.getElementById("stockPortfolioTotalBadge").textContent = `قيمة المحفظة: $${getStockPortfolioValue(state)}B`;
   document.getElementById("stocksGrid").innerHTML = STOCKS_DATA.map(sd => {
-    const cur = state.stocks[sd.id];
-    const diff = +(cur.price - cur.prevPrice).toFixed(1);
-    const valB = +((cur.shares * cur.price) / 100).toFixed(2);
-    const blockCost = +(cur.price * 0.5).toFixed(2);
+    const stObj = state.stocks[sd.id];
+    const diff = +(stObj.price - stObj.prevPrice).toFixed(1);
+    const valB = +((stObj.shares * stObj.price) / 100).toFixed(2);
+    const blockCost = +(stObj.price * 0.5).toFixed(2);
     return `
       <div class="kpi-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">${sd.name}</strong>
-          <span class="badge ${diff >= 0 ? 'badge-green' : 'badge-red'}">$${cur.price} (${diff >= 0 ? '+' : ''}${diff})</span>
+          <strong style="color:#fff;font-size:13.5px;">${sd.name}</strong>
+          <span class="badge ${diff >= 0 ? 'badge-green' : 'badge-red'}">$${stObj.price} (${diff >= 0 ? '+' : ''}${diff})</span>
         </div>
-        <div style="font-size:11.5px;color:var(--text-secondary);margin:5px 0;">القطاع: ${sd.sector} • الأسهم: ${cur.shares} ($${valB}B)</div>
+        <div style="font-size:11.5px;color:var(--text-secondary);margin:5px 0 8px;">القطاع: ${sd.sector} • أسهمك: <strong>${stObj.shares}</strong> • القيمة: <strong style="color:var(--gold-light);">$${valB}B</strong></div>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-success btn-sm" style="flex:1;" onclick="tradeStock('${sd.id}','buy')">شراء 50 ($${blockCost}B)</button>
+          <button class="btn btn-gold btn-sm" style="flex:1;" onclick="tradeStock('${sd.id}','buy')">شراء 50 ($${blockCost}B)</button>
           <button class="btn btn-dark btn-sm" style="flex:1;" onclick="tradeStock('${sd.id}','sell')">بيع 50</button>
         </div>
       </div>
@@ -3442,10 +3522,10 @@ function renderSpaceAndTech() {
     const done = state.spaceUnlocked.includes(sp.id);
     return `
       <div class="kpi-box">
-        <strong style="font-size:13px;color:var(--gold-light);">${sp.name}</strong>
-        <p style="font-size:11.5px;color:var(--text-secondary);margin:4px 0 8px;">${sp.desc}</p>
+        <strong style="color:var(--gold-light);font-size:13.5px;">${sp.name}</strong>
+        <p style="font-size:11.5px;color:var(--text-secondary);margin:5px 0 8px;">${sp.desc}</p>
         <button class="btn ${done ? 'btn-success' : 'btn-gold'} btn-sm btn-block" ${done ? 'disabled' : ''} onclick="unlockSpaceProgram('${sp.id}')">
-          ${done ? 'في المدار ✓' : `إطلاق البرنامج ($${sp.cost}B)`}
+          ${done ? 'مُطلق ✓' : `إطلاق ($${sp.cost}B)`}
         </button>
       </div>
     `;
@@ -3456,64 +3536,64 @@ function renderSpaceAndTech() {
     const done = state.techUnlocked.includes(t.id);
     return `
       <div class="kpi-box">
-        <strong style="font-size:12.5px;color:${done ? 'var(--green)' : '#fff'};">${t.name}</strong>
+        <strong style="color:${done ? 'var(--green)' : '#fff'};font-size:13px;">${t.name}</strong>
         <p style="font-size:11px;color:var(--text-secondary);margin:4px 0 7px;">${t.desc}</p>
         <button class="btn ${done ? 'btn-success' : 'btn-dark'} btn-sm btn-block" ${done ? 'disabled' : ''} onclick="unlockTechNode('${t.id}')">
-          ${done ? 'مكتشفة ✓' : `بحث ($${t.cost}B)`}
+          ${done ? 'مكتشف ✓' : `بحث ($${t.cost}B)`}
         </button>
       </div>
     `;
   }).join("");
 }
 
-function renderRegionsAndIntel() {
+function renderRegions() {
   const emBtn = document.getElementById("emergencyBtn");
   emBtn.textContent = state.emergencyActive ? "✅ إنهاء حالة الطوارئ" : "🚨 إعلان حالة الطوارئ";
+  emBtn.className = state.emergencyActive ? "btn btn-success btn-sm" : "btn btn-danger btn-sm";
+
   document.getElementById("regionsGrid").innerHTML = state.regions.map(r => `
     <div class="kpi-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-        <strong style="font-size:13px;">${r.name}</strong>
-        <span class="badge ${r.loyalty >= 65 ? 'badge-green' : 'badge-red'}">ولاء ${r.loyalty}%</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#fff;font-size:13.5px;">${r.name}</strong>
+        <span class="badge ${r.loyalty >= 70 ? 'badge-green' : 'badge-amber'}">الولاء ${r.loyalty}%</span>
       </div>
-      <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:7px;">الازدهار: ${r.prosperity}% • المخاطر: ${r.risk}%</div>
-      <button class="btn btn-gold btn-sm btn-block" onclick="developRegion('${r.id}')">تنمية الإقليم ($4B)</button>
+      <div style="font-size:11.5px;color:var(--text-secondary);margin:6px 0;">الازدهار: ${r.prosperity}% • المخاطر: <span style="color:${r.risk > 35 ? 'var(--red)' : 'var(--green)'};">${r.risk}%</span></div>
+      <div class="progress-wrap" style="margin-bottom:8px;"><div class="progress-fill green" style="width:${r.loyalty}%;"></div></div>
+      <button class="btn btn-dark btn-sm btn-block" onclick="developRegion('${r.id}')">تنمية الإقليم ($4B)</button>
     </div>
   `).join("");
 
   const sel = document.getElementById("intelTargetSelect");
   const prev = sel.value;
-  sel.innerHTML = COUNTRIES_DATA.filter(c => c.id !== state.countryId)
-    .map(c => `<option value="${c.id}">${c.name} (مخابرات ${c.intel})</option>`).join("");
-  if (prev) sel.value = prev;
+  sel.innerHTML = COUNTRIES_DATA.filter(c => c.id !== state.countryId).map(c => `<option value="${c.id}">${c.name} (${c.region})</option>`).join("");
+  if (prev && sel.querySelector(`option[value="${prev}"]`)) sel.value = prev;
 }
 
-function switchProjTab(tab, btn) {
-  ["intl", "local", "trade", "policies"].forEach(t => {
-    document.getElementById("proj-tab-" + t).style.display = (t === tab) ? "block" : "none";
+function switchProjTab(tab, btnEl) {
+  ["intl", "local", "trade", "policies"].forEach(k => {
+    document.getElementById("proj-tab-" + k).style.display = k === tab ? "block" : "none";
   });
-  document.querySelectorAll(".sub-tab").forEach(el => el.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
 }
 
 function renderProjectsAndPolicies() {
-  const intlDone = Object.values(state.intlProjects).filter(p => p.completed).length;
-  document.getElementById("intlProjCountBadge").textContent = `${intlDone} / ${INTL_PROJECTS.length} مكتملة`;
+  const activeIntl = Object.values(state.intlProjects).filter(p => p.completed).length;
+  document.getElementById("intlProjCountBadge").textContent = `${activeIntl} / ${INTL_PROJECTS.length} مكتملة`;
   document.getElementById("intlProjectsGrid").innerHTML = INTL_PROJECTS.map(ip => {
-    const pr = state.intlProjects[ip.id];
     const partner = state.relations.find(r => r.id === ip.partnerId);
-    const scoreOk = partner && partner.score >= ip.minScore;
-    const pct = pr ? Math.min(100, Math.round((pr.progress / ip.months) * 100)) : 0;
+    const pr = state.intlProjects[ip.id];
+    const pct = pr ? Math.round((pr.progress / ip.months) * 100) : 0;
+    const relOk = partner && partner.score >= ip.minScore;
     return `
       <div class="kpi-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">${ip.name}</strong>
-          <span class="badge ${pr?.completed ? 'badge-green' : 'badge-gold'}">${pr?.completed ? 'مكتمل ✓' : ip.months + ' أشهر'}</span>
+          <strong style="color:var(--gold-light);font-size:13.5px;">${ip.name}</strong>
+          <span class="badge ${pr?.completed ? 'badge-green' : 'badge-gold'}">${pr?.completed ? 'مكتمل ✓' : pct + '%'}</span>
         </div>
-        <div style="font-size:11.5px;color:var(--text-secondary);margin:4px 0;">الشريك: ${partner?.name} (${partner?.score}% / مطلوب ${ip.minScore}%) • ${ip.desc}</div>
-        <div class="progress-wrap"><div class="progress-fill ${pr?.completed ? 'green' : ''}" style="width:${pct}%;"></div></div>
-        <button class="btn ${pr?.completed ? 'btn-success' : 'btn-gold'} btn-sm btn-block" style="margin-top:8px;" ${(pr || !scoreOk) ? 'disabled' : ''} onclick="startIntlProject('${ip.id}')">
-          ${pr?.completed ? 'يعمل بكامل طاقته ✓' : pr ? `قيد التنفيذ (${pct}%)` : scoreOk ? `تمويل حصتك ($${ip.yourCost}B)` : `يتطلب علاقة ${ip.minScore}%+`}
-        </button>
+        <div style="font-size:11.5px;color:var(--text-secondary);margin:4px 0;">الشريك: ${partner?.name} (علاقة ${partner?.score}% / مطلوب ${ip.minScore}%) • ${ip.desc}</div>
+        <div class="progress-wrap" style="margin-bottom:8px;"><div class="progress-fill blue" style="width:${pct}%;"></div></div>
+        ${!pr ? `<button class="btn btn-gold btn-sm btn-block" ${!relOk ? 'disabled' : ''} onclick="startIntlProject('${ip.id}')">${relOk ? `بدء المشروع ($${ip.yourCost}B)` : 'العلاقة غير كافية'}</button>` : ""}
       </div>
     `;
   }).join("");
@@ -3522,28 +3602,29 @@ function renderProjectsAndPolicies() {
   document.getElementById("completedProjectsCount").textContent = `${doneCount} / ${MEGA_PROJECTS.length} مكتملة`;
   document.getElementById("projectsGrid").innerHTML = MEGA_PROJECTS.map(mp => {
     const pr = state.projects[mp.id];
-    const pct = pr ? Math.min(100, Math.round((pr.progress / mp.months) * 100)) : 0;
+    const pct = pr ? Math.round((pr.progress / mp.months) * 100) : 0;
     return `
       <div class="kpi-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">${mp.name}</strong>
-          <span class="badge ${pr?.completed ? 'badge-green' : 'badge-gold'}">${pr?.completed ? 'مكتمل ✓' : mp.months + ' أشهر'}</span>
+          <strong style="color:#fff;font-size:13.5px;">${mp.name}</strong>
+          <span class="badge ${pr?.completed ? 'badge-green' : 'badge-gold'}">${pr?.completed ? 'مكتمل ✓' : pct + '%'}</span>
         </div>
-        <div style="font-size:11.5px;color:var(--text-secondary);margin:4px 0;">${mp.bonusText}</div>
-        <div class="progress-wrap"><div class="progress-fill ${pr?.completed ? 'green' : ''}" style="width:${pct}%;"></div></div>
-        <button class="btn ${pr?.completed ? 'btn-success' : 'btn-gold'} btn-sm btn-block" style="margin-top:8px;" ${pr ? 'disabled' : ''} onclick="startMegaProject('${mp.id}')">
-          ${pr?.completed ? 'مُنجز ✓' : pr ? `قيد الإنشاء (${pct}%)` : `بدء المشروع ($${mp.cost}B)`}
-        </button>
+        <div style="font-size:11.5px;color:var(--text-secondary);margin:4px 0 6px;">${mp.bonusText}</div>
+        <div class="progress-wrap" style="margin-bottom:8px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        ${!pr ? `<button class="btn btn-gold btn-sm btn-block" onclick="startMegaProject('${mp.id}')">تدشين ($${mp.cost}B • ${mp.months} أشهر)</button>` : ""}
       </div>
     `;
   }).join("");
 
   document.getElementById("tariffBadge").textContent = `الرسوم الجمركية: ${state.tariffRate}%`;
-  const resNames = { oil: "النفط الخام", gas: "الغاز الطبيعي", uranium: "اليورانيوم والمعادن النووية", minerals: "المعادن والليثيوم", water: "الأمن المائي", food: "الأمن الغذائي" };
-  document.getElementById("resourcesGrid").innerHTML = Object.keys(state.resources).map(k => `
+  const resMeta = [
+    ["النفط الخام", state.resources.oil], ["الغاز الطبيعي", state.resources.gas], ["اليورانيوم", state.resources.uranium],
+    ["المعادن النادرة", state.resources.minerals], ["الأمن المائي", state.resources.water], ["الأمن الغذائي", state.resources.food]
+  ];
+  document.getElementById("resourcesGrid").innerHTML = resMeta.map(([lbl, v]) => `
     <div class="kpi-box">
-      <div style="display:flex;justify-content:space-between;font-size:12px;"><span>${resNames[k]}</span><strong class="val-gold" style="display:inline;">${state.resources[k]}%</strong></div>
-      <div class="progress-wrap"><div class="progress-fill" style="width:${state.resources[k]}%;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;"><span>${lbl}</span><strong style="color:var(--gold-light);display:inline;">${v}%</strong></div>
+      <div class="progress-wrap"><div class="progress-fill ${v >= 60 ? 'green' : 'red'}" style="width:${v}%;"></div></div>
     </div>
   `).join("");
 
@@ -3553,39 +3634,39 @@ function renderProjectsAndPolicies() {
     return `
       <div class="kpi-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">${p.name}</strong>
-          <span class="badge ${active ? 'badge-green' : ''}">${p.cat}</span>
+          <strong style="color:#fff;font-size:13px;">${p.name}</strong>
+          <span class="badge ${p.monthly >= 0 ? 'badge-green' : 'badge-amber'}">${p.monthly >= 0 ? '+' : ''}$${p.monthly}B/ش</span>
         </div>
-        <div style="font-size:11.5px;color:var(--text-secondary);margin:4px 0 8px;">${p.desc} • الأثر: ${p.monthly >= 0 ? '+' : ''}${p.monthly}B$/شهر</div>
-        <button class="btn ${active ? 'btn-danger' : 'btn-gold'} btn-sm btn-block" onclick="togglePolicy('${p.id}')">
-          ${active ? 'إلغاء القانون' : `إقرار القانون ($${p.cost}B)`}
-        </button>
+        <p style="font-size:11px;color:var(--text-secondary);margin:4px 0 8px;">${p.desc}</p>
+        <button class="btn ${active ? 'btn-danger' : 'btn-dark'} btn-sm btn-block" onclick="togglePolicy('${p.id}')">${active ? 'إلغاء القانون' : `تفعيل ($${p.cost}B)`}</button>
       </div>
     `;
   }).join("");
 }
 
 function renderDiplomacy() {
-  document.getElementById("vetoBadge").textContent = state.hasVeto ? "👑 مقعد الفيتو الدائم" : "عضو فاعل";
+  document.getElementById("vetoBadge").textContent = state.hasVeto ? "مقعد الفيتو الدائم ✓" : "عضو فاعل";
   const vetoBtn = document.getElementById("vetoActionBtn");
+  vetoBtn.textContent = state.hasVeto ? "تمتلك الفيتو ✓" : "الترشح لمقعد الفيتو ($18B)";
   vetoBtn.disabled = state.hasVeto;
-  vetoBtn.textContent = state.hasVeto ? "مقعد الفيتو مُفعّل ✓" : "الترشح لمقعد الفيتو ($18B)";
 
-  document.getElementById("relationsGrid").innerHTML = state.relations.map(rel => `
+  document.getElementById("relationsGrid").innerHTML = state.relations.map(r => `
     <div class="kpi-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <strong style="font-size:13.5px;">${rel.name}</strong>
-        <span class="badge ${rel.score >= 70 ? 'badge-green' : rel.score >= 45 ? 'badge-gold' : 'badge-red'}">${rel.score}%</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <strong style="color:#fff;font-size:14px;">${r.name}</strong>
+        <span class="badge ${r.score >= 70 ? 'badge-green' : r.score >= 45 ? 'badge-gold' : 'badge-red'}">${r.score}%</span>
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
-        ${rel.trade ? '<span class="badge badge-blue">تجارة حرة ✓</span>' : ''}
-        ${rel.pact ? '<span class="badge badge-purple">تحالف دفاعي ✓</span>' : ''}
+      <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px;">
+        ${r.pact ? '<span class="badge badge-gold">تحالف عسكري</span>' : ''}
+        ${r.trade ? '<span class="badge badge-green">اتفاقية تجارة</span>' : ''}
+        <span class="badge">قوة التكتل: ${r.milPower}</span>
       </div>
-      <div class="actions-row" style="margin-top:0;">
-        <button class="btn btn-dark btn-sm" onclick="diploAction('${rel.id}','visit')">زيارة ($2B)</button>
-        <button class="btn btn-dark btn-sm" ${rel.trade ? 'disabled' : ''} onclick="diploAction('${rel.id}','trade')">تجارة ($4B)</button>
-        <button class="btn btn-gold btn-sm" ${rel.pact ? 'disabled' : ''} onclick="diploAction('${rel.id}','pact')">تحالف (75%+)</button>
-        ${rel.pact ? `<button class="btn btn-success btn-sm" onclick="diploAction('${rel.id}','aid')">دعم حليف</button>` : ''}
+      <div class="progress-wrap" style="margin-bottom:9px;"><div class="progress-fill ${r.score >= 60 ? 'green' : 'red'}" style="width:${r.score}%;"></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-dark btn-sm" onclick="diploAction('${r.id}','visit')">زيارة ($2B)</button>
+        <button class="btn btn-dark btn-sm" ${r.trade ? 'disabled' : ''} onclick="diploAction('${r.id}','trade')">تجارة ($4B)</button>
+        <button class="btn btn-gold btn-sm" ${r.pact ? 'disabled' : ''} onclick="diploAction('${r.id}','pact')">تحالف (75%+)</button>
+        ${r.pact ? `<button class="btn btn-success btn-sm" onclick="diploAction('${r.id}','aid')">طلب دعم عسكري ومالي</button>` : ""}
       </div>
     </div>
   `).join("");
@@ -3596,25 +3677,24 @@ function renderCabinet() {
     const cand = role.candidates.find(x => x.id === state.cabinet[role.id]) || role.candidates[0];
     return `
       <div class="kpi-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <strong style="font-size:13px;color:var(--gold-light);">${role.icon} ${role.title}</strong>
-          <span class="badge badge-green">كفاءة ${cand.skill}%</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:var(--gold-light);font-size:13.5px;">${role.icon} ${role.title}</strong>
+          <button class="btn btn-dark btn-sm" onclick="openMinisterModal('${role.id}')">تغيير</button>
         </div>
-        <div style="font-size:13.5px;font-weight:800;color:#fff;">${cand.name}</div>
-        <div style="font-size:11.5px;color:var(--text-secondary);margin:3px 0 8px;">${cand.perk}</div>
-        <button class="btn btn-dark btn-sm btn-block" onclick="openMinisterModal('${role.id}')">تغيير الوزير</button>
+        <div style="font-size:13.5px;font-weight:800;color:#fff;margin-top:5px;">${cand.name}</div>
+        <div style="font-size:11.5px;color:var(--green);margin-top:2px;">${cand.perk}</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">الكفاءة: ${cand.skill}% • الولاء: ${cand.loyalty}% • الراتب: $${cand.salary}B/ش</div>
       </div>
     `;
   }).join("");
 
-  const totalSeats = state.parliamentBlocs.reduce((a, b) => a + b.seats, 0);
-  const weightedSupport = Math.round(state.parliamentBlocs.reduce((a, b) => a + (b.seats * b.support), 0) / Math.max(1, totalSeats));
-  document.getElementById("parliamentSupportBadge").textContent = `تأييد البرلمان: ${weightedSupport}%`;
+  const avgSup = Math.round(state.parliamentBlocs.reduce((acc, b) => acc + b.support * (b.seats / 100), 0));
+  document.getElementById("parliamentSupportBadge").textContent = `تأييد البرلمان: ${avgSup}%`;
   document.getElementById("parliamentBlocsGrid").innerHTML = state.parliamentBlocs.map(b => `
     <div class="kpi-box">
-      <strong style="font-size:13px;">${b.name}</strong>
-      <div style="font-size:11.5px;color:var(--text-secondary);margin:4px 0;">المقاعد: ${b.seats} مقعد • التأييد: ${b.support}%</div>
-      <div class="progress-wrap"><div class="progress-fill ${b.support >= 60 ? 'green' : 'red'}" style="width:${b.support}%;"></div></div>
+      <strong style="color:#fff;font-size:13px;">${b.name}</strong>
+      <div style="font-size:11.5px;color:var(--text-secondary);margin:4px 0;">المقاعد: ${b.seats}% • التأييد: <strong style="color:var(--gold-light);display:inline;">${b.support}%</strong></div>
+      <div class="progress-wrap"><div class="progress-fill" style="width:${b.support}%;"></div></div>
     </div>
   `).join("");
 
@@ -3624,35 +3704,30 @@ function renderCabinet() {
 }
 
 function renderLegacy() {
-  document.getElementById("challengesGrid").innerHTML = CHALLENGES_LIST.map(ch => {
-    const active = state.challengeId === ch.id;
-    return `
-      <div class="kpi-box" style="border-color:${active ? 'var(--gold)' : 'rgba(255,255,255,0.07)'};">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-          <strong style="font-size:13.5px;color:var(--gold-light);">${ch.title}</strong>
-          <span class="badge ${active ? 'badge-gold' : ''}">${active ? 'نشط ✓' : ch.badge}</span>
-        </div>
-        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:9px;">${ch.desc}</p>
-        <button class="btn ${active ? 'btn-success' : 'btn-dark'} btn-sm btn-block" onclick="startChallenge('${ch.id}')">
-          ${active ? 'التحدي الحالي' : 'بدء هذا التحدي'}
-        </button>
+  document.getElementById("challengesGrid").innerHTML = CHALLENGES_LIST.map(ch => `
+    <div class="kpi-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:var(--gold-light);font-size:13.5px;">${ch.title}</strong>
+        <span class="badge badge-purple">${ch.badge}</span>
       </div>
-    `;
-  }).join("");
+      <p style="font-size:11.5px;color:var(--text-secondary);margin:6px 0 10px;">${ch.desc}</p>
+      <button class="btn btn-dark btn-sm btn-block" onclick="startChallenge('${ch.id}')">بدء التحدي</button>
+    </div>
+  `).join("");
 
-  const years = Math.floor(state.totalMonths / 12);
+  const pi = computeRealMilitaryPowerIndex(state.forces, state.readiness, state.logistics);
   document.getElementById("legacyStatsGrid").innerHTML = `
-    <div class="kpi-box"><span>المدة في الحكم</span><strong class="val-gold">${years} سنوات (${state.totalMonths} شهر)</strong></div>
-    <div class="kpi-box"><span>القرارات والحركات المنفذة</span><strong class="val-blue">${state.decisionsCount} حركة</strong></div>
-    <div class="kpi-box"><span>الحروب المنتصرة / التابعون</span><strong class="val-green">${state.warsWon} حرب • ${state.vassals.length} تابع</strong></div>
+    <div class="kpi-box"><span>الانتصارات الحربية</span><strong class="val-gold">${state.warsWon}</strong></div>
+    <div class="kpi-box"><span>القرارات الرئاسية المتخذة</span><strong class="val-blue">${state.decisionsCount}</strong></div>
+    <div class="kpi-box"><span>القوة العسكرية الفعلية</span><strong class="val-red">${pi.toLocaleString()} PI</strong></div>
   `;
 
   document.getElementById("achievementsProgress").textContent = `${state.unlockedAchievements.length} / ${ACHIEVEMENTS_LIST.length}`;
   document.getElementById("achievementsGrid").innerHTML = ACHIEVEMENTS_LIST.map(ach => {
     const unlocked = state.unlockedAchievements.includes(ach.id);
     return `
-      <div class="kpi-box" style="opacity:${unlocked ? 1 : 0.52};border-color:${unlocked ? 'var(--border-strong)' : 'rgba(255,255,255,0.06)'};">
-        <strong style="font-size:13px;color:${unlocked ? 'var(--gold-light)' : '#cbd5e1'};">${unlocked ? '🏅' : '🔒'} ${ach.title}</strong>
+      <div class="kpi-box" style="border-color:${unlocked ? 'var(--gold)' : 'rgba(255,255,255,0.05)'};opacity:${unlocked ? '1' : '0.62'};">
+        <strong style="color:${unlocked ? 'var(--gold-light)' : '#fff'};font-size:13px;">${unlocked ? '🏅' : '🔒'} ${ach.title}</strong>
         <p style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">${ach.desc}</p>
       </div>
     `;
@@ -3661,24 +3736,25 @@ function renderLegacy() {
 
 function renderSavesView() {
   const grid = document.getElementById("saveSlotsFullGrid");
+  if (!grid) return;
   let html = "";
   for (let i = 1; i <= 6; i++) {
-    const data = loadGameFromSlot(i);
-    const isCur = currentSlot === i;
-    const label = i === 6 ? "الخانة #6 (نسخة احتياطية دورية)" : `خانة الحفظ #${i}`;
-    if (data) {
-      const c = getCountry(data.countryId);
-      const y = Math.floor((data.totalMonths - 1) / 12) + 1;
+    const saved = loadGameFromSlot(i);
+    const isCurr = currentSlot === i;
+    if (saved) {
+      const c = getCountry(saved.countryId);
+      const y = Math.floor((saved.totalMonths - 1) / 12) + 1;
+      const m = MONTHS_AR[(saved.totalMonths - 1) % 12];
       html += `
-        <div class="kpi-box" style="border-color:${isCur ? 'var(--gold)' : 'rgba(255,255,255,0.08)'};">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="font-size:13px;color:var(--gold-light);">${label}</strong>
-            ${isCur ? '<span class="badge badge-green">نشطة</span>' : ''}
+        <div class="kpi-box" style="border-color:${isCurr ? 'var(--gold)' : 'rgba(255,255,255,0.08)'};">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:var(--gold-light);font-size:13.5px;">${i === 6 ? '🛡️ الخانة #6 (احتياطي تلقائي)' : 'خانة الحفظ #' + i}</strong>
+            <span class="badge ${isCurr ? 'badge-gold' : 'badge-green'}">${isCurr ? 'نشطة' : 'محفوظة'}</span>
           </div>
-          <div style="font-size:12.5px;font-weight:800;">${c.name} — السنة ${y}</div>
-          <div style="font-size:11px;color:var(--text-secondary);margin:3px 0 8px;">الخزينة: $${Number(data.treasury).toFixed(1)}B • الشعبية: ${data.approval}% • حركات الدور: ${data.actionsRemaining ?? 4}/4</div>
+          <div style="font-size:12.5px;color:#fff;margin-top:4px;">${c.name} — ${m} (السنة ${y})</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin:3px 0 8px;">الخزينة: $${Number(saved.treasury).toFixed(1)}B • الشعبية: ${saved.approval}% • الحركات: ${saved.actionsRemaining ?? 4}/4</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-gold btn-sm" onclick="switchToSlot(${i})">تحميل</button>
+            <button class="btn btn-gold btn-sm" onclick="switchToSlot(${i}, true)">تحميل ولعب</button>
             <button class="btn btn-dark btn-sm" onclick="overwriteSlot(${i})">حفظ هنا</button>
             <button class="btn btn-danger btn-sm" onclick="deleteSlot(${i})">حذف</button>
           </div>
@@ -3687,8 +3763,8 @@ function renderSavesView() {
     } else {
       html += `
         <div class="kpi-box">
-          <strong style="font-size:13px;color:var(--text-secondary);">${label}</strong>
-          <div style="font-size:12px;color:var(--text-muted);margin:6px 0 10px;">خانة فارغة</div>
+          <strong style="color:var(--text-secondary);font-size:13.5px;">${i === 6 ? '🛡️ الخانة #6 (احتياطي)' : 'خانة الحفظ #' + i} — فارغة</strong>
+          <div style="font-size:11px;color:var(--text-muted);margin:5px 0 9px;">لا يوجد ملف محفوظ في هذه الخانة</div>
           <button class="btn btn-dark btn-sm btn-block" onclick="overwriteSlot(${i})">حفظ التقدم الحالي هنا</button>
         </div>
       `;
@@ -3697,27 +3773,32 @@ function renderSavesView() {
   grid.innerHTML = html;
 }
 
-function switchToSlot(slot) {
-  const loaded = loadGameFromSlot(slot);
-  if (!loaded) return showToast("هذه الخانة فارغة.");
+function switchToSlot(slot, closeWelcome = false) {
   currentSlot = slot;
-  state = loaded;
-  if (typeof state.actionsRemaining !== "number") state.actionsRemaining = MAX_ACTIONS_PER_TURN;
-  saveGame(true); renderAll();
-  showToast(`تم تحميل الخانة #${slot} بنجاح.`);
+  const loaded = loadGameFromSlot(slot);
+  if (loaded) {
+    if (typeof loaded.actionsRemaining !== "number") loaded.actionsRemaining = MAX_ACTIONS_PER_TURN;
+    state = loaded;
+    saveGame(true);
+    if (closeWelcome) closeModal("welcomeResumeModal");
+    renderAll();
+    showToast(`📂 تم تحميل الخانة #${slot} بنجاح!`);
+  }
 }
 
 function overwriteSlot(slot) {
   currentSlot = slot;
-  saveGame(true); renderSavesView(); renderTopBar();
-  showToast(`تم حفظ اللعبة في الخانة #${slot}.`);
+  saveGame(true);
+  renderSavesView();
+  renderTopBar();
+  showToast(`💾 تم حفظ تقدمك في الخانة #${slot}.`);
 }
 
 function deleteSlot(slot) {
   memoryFallbackStore[SLOT_PREFIX + slot] = null;
   try { localStorage.removeItem(SLOT_PREFIX + slot); } catch (e) {}
   renderSavesView();
-  showToast(`تم مسح الخانة #${slot}.`);
+  showToast(`🗑️ تم مسح الخانة #${slot}.`);
 }
 
 function downloadSaveJsonFile() {
@@ -3726,35 +3807,40 @@ function downloadSaveJsonFile() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `sovereignty_${state.countryId}_y${Math.floor((state.totalMonths - 1) / 12) + 1}.json`;
+  a.download = `sovereignty_${state.countryId}_year${Math.floor((state.totalMonths - 1) / 12) + 1}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  showToast("تم تنزيل ملف الحفظ (.json).");
+  showToast("⬇️ تم تحميل ملف الحفظ بصيغة JSON.");
 }
 
 function importSaveJsonFile(event) {
   const file = event.target.files?.[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = function (e) {
+  reader.onload = (e) => {
     try {
       const parsed = JSON.parse(e.target.result);
-      if (!parsed || !parsed.countryId || !parsed.forces) return showToast("ملف حفظ غير صالح.");
+      if (!parsed || !parsed.countryId || !parsed.forces) return showToast("⚠️ ملف الحفظ غير صالح.");
+      if (typeof parsed.actionsRemaining !== "number") parsed.actionsRemaining = MAX_ACTIONS_PER_TURN;
       state = parsed;
-      saveGame(true); renderAll(); renderSavesView();
-      showToast("تم استيراد ملف الحفظ بنجاح!");
-    } catch (err) { showToast("تعذر قراءة ملف الحفظ."); }
+      saveGame(true);
+      renderAll();
+      renderSavesView();
+      showToast("✅ تم استيراد ملف الحفظ وتشغيله بنجاح!");
+    } catch (err) {
+      showToast("⚠️ تعذر قراءة ملف JSON.");
+    }
   };
   reader.readAsText(file);
 }
 
 function exportBackupText() {
   saveGame(true);
-  const area = document.getElementById("backupCodeArea");
-  area.value = JSON.stringify(state);
-  area.select();
+  const ta = document.getElementById("backupCodeArea");
+  ta.value = JSON.stringify(state);
+  ta.select();
   try { document.execCommand("copy"); } catch (e) {}
-  showToast("تم توليد كود الحفظ ونسخه.");
+  showToast("📋 تم توليد ونسخ كود الحفظ النصي!");
 }
 
 function importBackupText() {
@@ -3763,17 +3849,44 @@ function importBackupText() {
   try {
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.countryId) return showToast("كود الحفظ غير صالح.");
+    if (typeof parsed.actionsRemaining !== "number") parsed.actionsRemaining = MAX_ACTIONS_PER_TURN;
     state = parsed;
-    saveGame(true); renderAll(); renderSavesView();
-    showToast("تمت استعادة التقدم من الكود النصي!");
-  } catch (e) { showToast("صيغة الكود غير صحيحة."); }
+    saveGame(true);
+    renderAll();
+    renderSavesView();
+    showToast("✅ تم استعادة التقدم من الكود النصي!");
+  } catch (e) {
+    showToast("⚠️ فشل تحليل كود الحفظ.");
+  }
 }
 
-function startChallenge(challengeId) {
-  state = createInitialState(state.countryId, challengeId);
-  addTimeline(`بدء التحدي: ${CHALLENGES_LIST.find(c => c.id === challengeId)?.title}`);
-  saveGame(true); renderAll(); switchView("home");
-  showToast("تم بدء التحدي الجديد!");
+function renderAll() {
+  renderTopBar();
+  renderHome();
+  renderEvents();
+  renderWars();
+  renderNuclear();
+  renderMarkets();
+  renderSpaceAndTech();
+  renderRegions();
+  renderProjectsAndPolicies();
+  renderDiplomacy();
+  renderCabinet();
+  renderLegacy();
+  if (document.getElementById("view-saves").classList.contains("active")) renderSavesView();
+}
+
+function switchView(viewName) {
+  playTone(500, 0.05);
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+  document.querySelectorAll(".main-tab-btn").forEach(btn => btn.classList.remove("active"));
+  const targetSec = document.getElementById("view-" + viewName);
+  const targetBtn = document.getElementById("tab-" + viewName);
+  if (targetSec) targetSec.classList.add("active");
+  if (targetBtn) targetBtn.classList.add("active");
+  if (viewName === "home") drawPerfCanvas();
+  if (viewName === "saves") renderSavesView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function openCountryModal() {
@@ -3784,133 +3897,109 @@ function openCountryModal() {
 
 function renderCountrySelection() {
   const q = (document.getElementById("countrySearchInput")?.value || "").trim().toLowerCase();
-  const list = COUNTRIES_DATA.filter(c => !q || c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q));
+  const list = COUNTRIES_DATA.filter(c => c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q));
   document.getElementById("countrySelectionGrid").innerHTML = list.map(c => {
     const pi = computeRealMilitaryPowerIndex(c.forces, 82, 80);
     return `
       <div class="country-select-item" onclick="selectNewCountry('${c.id}')">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-          ${renderCountryEmblemSvg(c)}
-          <div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div>${renderCountryEmblemSvg(c)}</div>
+          <div style="flex:1;">
             <strong style="font-size:14px;color:#fff;">${c.name}</strong>
-            <div style="font-size:11px;color:var(--gold-light);">${c.region} • ميزانية $${c.annualBudget}B/سنة • قوة ${pi.toLocaleString()} PI</div>
+            <div style="font-size:11px;color:var(--gold-light);">${c.region} • GDP $${c.gdp.toLocaleString()}B • قوة ${pi.toLocaleString()} PI</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${c.trait}</div>
           </div>
         </div>
-        <p style="font-size:11.5px;color:var(--text-secondary);">${c.trait}</p>
       </div>
     `;
   }).join("");
 }
 
 function selectNewCountry(countryId) {
+  playTone(620, 0.12, "triangle");
   state = createInitialState(countryId, "ch_none");
-  closeModal("countryModal"); closeModal("welcomeResumeModal");
-  saveGame(true); renderAll(); switchView("home");
-  showToast(`تم تولي قيادة ${getCountry(countryId).name}!`);
+  closeModal("countryModal");
+  closeModal("welcomeResumeModal");
+  saveGame(true);
+  renderAll();
+  showToast(`تم بدء القيادة في ${getCountry(countryId).name}!`);
+}
+
+function startChallenge(chId) {
+  state = createInitialState(state.countryId, chId);
+  switchView("home");
+  saveGame(true);
+  renderAll();
+  showToast("🔥 بدأ التحدي الجديد!");
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function showToast(msg) {
+  const box = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s ease"; setTimeout(() => el.remove(), 260); }, 3200);
 }
 
 function openWelcomeResumeModal() {
-  const modal = document.getElementById("welcomeResumeModal");
   const body = document.getElementById("welcomeResumeBody");
-  let slotsHtml = "";
+  let savedSlotsHtml = "";
   for (let i = 1; i <= 6; i++) {
-    const d = loadGameFromSlot(i);
-    if (d) {
-      const c = getCountry(d.countryId);
-      const y = Math.floor((d.totalMonths - 1) / 12) + 1;
-      slotsHtml += `
-        <button class="btn btn-dark btn-sm" style="justify-content:space-between;" onclick="switchToSlot(${i});closeModal('welcomeResumeModal');">
-          <span>#${i} ${c.name} (السنة ${y})</span>
-          <span style="color:var(--gold-light);">$${Number(d.treasury).toFixed(0)}B • حركات ${d.actionsRemaining ?? 4}/4</span>
+    const s = loadGameFromSlot(i);
+    if (s) {
+      const c = getCountry(s.countryId);
+      const y = Math.floor((s.totalMonths - 1) / 12) + 1;
+      const m = MONTHS_AR[(s.totalMonths - 1) % 12];
+      savedSlotsHtml += `
+        <button class="btn btn-gold btn-block" style="margin-bottom:7px;justify-content:space-between;" onclick="switchToSlot(${i}, true)">
+          <span>▶ متابعة الخانة #${i}: ${c.name}</span>
+          <span style="font-size:11px;">${m} • س${y} • $${Number(s.treasury).toFixed(1)}B</span>
         </button>
       `;
     }
   }
   body.innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-      <button class="btn btn-gold" onclick="closeModal('welcomeResumeModal');renderAll();">متابعة الجلسة الحالية ▶</button>
-      ${slotsHtml}
-      <button class="btn btn-dark" onclick="closeModal('welcomeResumeModal');openCountryModal();">بدء حملة في دولة جديدة 🌍</button>
-    </div>
+    ${savedSlotsHtml ? `<div style="text-align:right;margin-bottom:12px;"><strong style="font-size:12.5px;color:var(--gold-light);display:block;margin-bottom:6px;">📂 الخانات المحفوظة:</strong>${savedSlotsHtml}</div>` : ""}
+    <button class="btn btn-dark btn-block" style="margin-bottom:8px;" onclick="closeModal('welcomeResumeModal');openCountryModal();">🌍 بدء حملة جديدة في دولة أخرى</button>
+    <button class="btn btn-success btn-block" onclick="closeModal('welcomeResumeModal');renderAll();">الاستمرار في الجلسة الحالية</button>
   `;
-  modal.classList.add("open");
+  document.getElementById("welcomeResumeModal").classList.add("open");
 }
 
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-function switchView(viewName) {
-  playTone(480, 0.05);
-  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
-  document.querySelectorAll(".main-tab-btn").forEach(btn => btn.classList.remove("active"));
-  const target = document.getElementById("view-" + viewName);
-  if (target) target.classList.add("active");
-  const tabBtn = document.getElementById("tab-" + viewName);
-  if (tabBtn) tabBtn.classList.add("active");
-  if (viewName === "saves") renderSavesView();
-  if (viewName === "home") setTimeout(drawPerfCanvas, 40);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function showToast(msg) {
-  const cont = document.getElementById("toastContainer");
-  const el = document.createElement("div");
-  el.className = "toast";
-  el.textContent = msg;
-  cont.appendChild(el);
-  setTimeout(() => el.remove(), 3400);
-}
-
-function renderAll() {
-  if (!state) return;
-  renderTopBar();
-  renderHome();
-  renderEvents();
-  renderWars();
-  renderNuclear();
-  renderMarkets();
-  renderSpaceAndTech();
-  renderRegionsAndIntel();
-  renderProjectsAndPolicies();
-  renderDiplomacy();
-  renderCabinet();
-  renderLegacy();
-}
-
-window.addEventListener("resize", () => {
-  if (document.getElementById("view-home").classList.contains("active")) drawPerfCanvas();
-});
-
-(function initApp() {
-  let resumedSlot = 1;
-  let loadedState = null;
+(function init() {
+  let foundSlot = 1;
+  let foundState = null;
   try {
     const metaRaw = storageGet(META_KEY);
     if (metaRaw) {
       const meta = JSON.parse(metaRaw);
-      if (meta && meta.lastSlot) resumedSlot = meta.lastSlot;
+      if (meta?.lastSlot) foundSlot = meta.lastSlot;
     }
   } catch (e) {}
 
-  loadedState = loadGameFromSlot(resumedSlot);
-  if (!loadedState) {
+  foundState = loadGameFromSlot(foundSlot);
+  if (!foundState) {
     for (let i = 1; i <= 6; i++) {
       const candidate = loadGameFromSlot(i);
-      if (candidate) { loadedState = candidate; resumedSlot = i; break; }
+      if (candidate) { foundSlot = i; foundState = candidate; break; }
     }
   }
 
-  if (loadedState) {
-    currentSlot = resumedSlot;
-    state = loadedState;
-    if (typeof state.actionsRemaining !== "number") state.actionsRemaining = MAX_ACTIONS_PER_TURN;
+  currentSlot = foundSlot;
+  if (foundState) {
+    if (typeof foundState.actionsRemaining !== "number") foundState.actionsRemaining = MAX_ACTIONS_PER_TURN;
+    state = foundState;
     renderAll();
-    updateSaveIndicator("✓ تم استئناف الحفظ");
-    setTimeout(() => openWelcomeResumeModal(), 180);
+    openWelcomeResumeModal();
   } else {
     state = createInitialState("sa", "ch_none");
     saveGame(true);
     renderAll();
   }
+  window.addEventListener("resize", () => { if (document.getElementById("view-home").classList.contains("active")) drawPerfCanvas(); });
 })();
 </script>
 </body>
