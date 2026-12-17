@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'Nabd-City-V11-Web.zip'
+      - 'patch_renderer.py'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -81,14 +82,40 @@ jobs:
           PY
           cp -a extracted/. _site/
 
+      - name: Upgrade 3D renderer for city assets and iPhone performance
+        run: |
+          python3 patch_renderer.py extracted/city-renderer.js
+          node --input-type=module --check < extracted/city-renderer.js
+          grep -q 'NABD_CITY_RENDERER_V12' extracted/city-renderer.js
+          cp extracted/city-renderer.js _site/city-renderer.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          root = Path("_site")
+          manifest = json.loads((root / "assets/manifest.json").read_text())
+          required = {
+              "roads": ["road-crossroad", "road-intersection", "road-straight", "road-bend", "road-end", "road-square", "light-curved", "traffic-light", "road-sign-street", "electricity-pole"],
+              "commercial": ["detail-awning", "detail-awning-wide", "detail-overhang-wide", "detail-parasol-a", "detail-parasol-b"],
+              "industrial": ["chimney-small", "detail-tank", "solar-panel-landscape", "water-tower", "windmill-low"],
+              "nature": ["tree_detailed", "tree_oak", "tree_palmDetailedTall", "plant_bushDetailed", "flower_yellowA", "flower_redA"],
+              "watercraft": ["ship-small", "boat-speed-a", "cargo-container-a"],
+          }
+          for group, names in required.items():
+              for name in names:
+                  if name not in manifest.get(group, []) or not (root / "assets" / group / (name + ".glb")).is_file():
+                      raise SystemExit(f"Missing original city asset: {group}/{name}.glb")
+          print("Validated road, building-detail, vegetation and watercraft assets")
+          PY
+
       - name: Bust Safari renderer cache
         run: |
           # The page query alone does not invalidate cached ES modules on iOS Safari.
           # Version the renderer entry point and its manifest request for this deployment.
-          sed -i 's#src="./city-renderer.js"#src="./city-renderer.js?v=11.1"#g' _site/index.html
-          sed -i "s#fetch('./assets/manifest.json')#fetch('./assets/manifest.json?v=11.1')#g" _site/city-renderer.js
-          grep -q 'city-renderer.js?v=11.1' _site/index.html
-          grep -q 'manifest.json?v=11.1' _site/city-renderer.js
+          sed -i 's#src="./city-renderer.js"#src="./city-renderer.js?v=11.2"#g' _site/index.html
+          sed -i "s#fetch('./assets/manifest.json')#fetch('./assets/manifest.json?v=11.2')#g" _site/city-renderer.js
+          grep -q 'city-renderer.js?v=11.2' _site/index.html
+          grep -q 'manifest.json?v=11.2' _site/city-renderer.js
+          grep -q 'NABD_CITY_RENDERER_V12' _site/city-renderer.js
           test -s _site/assets/manifest.json
           test -s _site/src/three/three.core.min.js
           test -s _site/src/three/three.module.min.js
