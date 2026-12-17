@@ -1,0 +1,73 @@
+name: Deploy Nabd City
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Nabd-City-V11-Web.zip'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate V11 archive
+        run: |
+          test -f Nabd-City-V11-Web.zip
+          unzip -tq Nabd-City-V11-Web.zip
+
+      - name: Extract and validate game
+        run: |
+          mkdir -p extracted _site
+          unzip -q Nabd-City-V11-Web.zip -d extracted
+          test -s extracted/index.html
+          test -s extracted/city-renderer.js
+          test -s extracted/src/three/three.module.min.js
+          test -s extracted/src/jsm/loaders/GLTFLoader.js
+          test -s extracted/assets/manifest.json
+          node --input-type=module --check < extracted/city-renderer.js
+          python3 - <<'PY'
+          import pathlib, re, subprocess, tempfile
+          html = pathlib.Path("extracted/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script\\b(?![^>]*\\bsrc=)[^>]*>(.*?)</script>', html, re.I | re.S)
+          if not scripts:
+              raise SystemExit("No inline game script found")
+          with tempfile.TemporaryDirectory() as d:
+              for i, script in enumerate(scripts):
+                  path = pathlib.Path(d) / f"inline-{i}.js"
+                  path.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(path)], check=True)
+          print(f"Validated {len(scripts)} inline script block(s)")
+          PY
+          cp -a extracted/. _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
