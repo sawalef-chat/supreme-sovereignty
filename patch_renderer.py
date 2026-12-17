@@ -34,7 +34,7 @@ s,n=re.subn(pat,new_place,s,count=1,flags=re.S)
 if n!=1: raise SystemExit('patch failed: place helper block')
 
 # Replace building placement with original asset-pack details and invisible hit proxies.
-pat=r"function building\(parent,t,d,x,z,i\)\{.*?\}\nfunction rebuild\(\)\{"
+pat=r"function building\(parent,t,d,x,z,i\)\{.*?function updateCamera\(\)\{"
 new_building=r'''const pickMaterial=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0,depthWrite:false,colorWrite:false});
 function registerPick(i,x,z,size,height=1){let g=new T.Group(),proxy=new T.Mesh(boxGeo,pickMaterial);g.position.set(x,0,z);proxy.position.y=.025+height/2;proxy.scale.set(size*.9,height,size*.9);g.add(proxy);g.userData.tile=i;world.add(g);pick.push(g);}
 function building(parent,t,d,x,z,i){let size=d.size||1,st=d.style||'';box(world,x,0,z,size*.96,.025,size*.96,'#c4c4b3');let pickHeight=.95;
